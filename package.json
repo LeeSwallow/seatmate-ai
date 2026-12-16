@@ -1,0 +1,31 @@
+{
+  "name": "seatmate-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "tsc && vite build",
+    "start": "node server/index.ts",
+    "check": "tsc",
+    "test": "tsc && node --test tests/*.test.ts",
+    "metrics": "node scripts/metrics.ts",
+    "eval": "node scripts/eval.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@fontsource/gowun-dodum": "^5.3.1",
+    "@pixiv/three-vrm": "^3.6.1",
+    "onnxruntime-web": "^1.31.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

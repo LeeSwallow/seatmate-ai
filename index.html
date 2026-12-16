@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>SeatMate AI</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body data-mode="idle" data-light="day">
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13L18.5 12z" fill="currentColor" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6.5v11M15.5 6.5v11" stroke-width="3" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6.5v11l8.5-5.5z" fill="currentColor" /><path d="M18 6.5v11" stroke-width="2.2" /></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6.5v11L9.5 12z" fill="currentColor" /><path d="M6 6.5v11" stroke-width="2.2" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 4.5h6v8h-6zM13.5 4.5h6v4.5h-6zM13.5 12h6v7.5h-6zM4.5 15.5h6v4h-6z" /></symbol>
+      <symbol id="i-talk" viewBox="0 0 24 24"><path d="M5 5.5h14A1.5 1.5 0 0 1 20.5 7v8a1.5 1.5 0 0 1-1.5 1.5h-7L7.5 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" /><path d="M8 10h8M8 13h5" /></symbol>
+      <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6.5 4H18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 18.5v-13A1.5 1.5 0 0 1 6.5 4z" /><path d="M8.5 4v16M12 8.5h4M12 12h3" /></symbol>
+      <symbol id="i-records" viewBox="0 0 24 24"><path d="M5 19.5V13M12 19.5V5M19 19.5V9.5" stroke-width="2.4" /></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M5.2 8.5A7.6 7.6 0 1 1 4.4 12" /><path d="M4.8 4.5v4.2H9M12 8v4.3l2.8 1.7" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20" /><circle cx="15" cy="7.5" r="2.3" /><circle cx="9" cy="16.5" r="2.3" /></symbol>
+      <symbol id="i-view" viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" /></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10.5 10.5V16M13.5 10.5V16" /></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.8" width="5.6" height="10" rx="2.8" /><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v2.7" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5.5M6.5 11 12 5.5l5.5 5.5" /></symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24"><path d="M5 7l6 5-6 5zM13 7l6 5-6 5z" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20C4 14.5 3 10.5 3.5 8.2 4.3 4.5 9.3 3.5 12 7.5c2.7-4 7.7-3 8.5.7.5 2.3-.5 6.3-8.5 11.8z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.3 4.3 8.7-9.3" stroke-width="2.2" /></symbol>
+      <symbol id="i-seat" viewBox="0 0 24 24"><path d="M8 4.5h8v8H8zM6.5 15.5h11M12 15.5V19M8.5 20h7" /></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" /><path d="M12 9.5V13l2.3 1.5M10 3.5h4" /></symbol>
+      <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3.5 18h17M7 18a5 5 0 0 1 10 0M12 6v3M5.5 9.5l1.8 1.8M18.5 9.5l-1.8 1.8" /></symbol>
+      <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3.5 15h17M7 15a5 5 0 0 1 10 0M7 18.5h10M10 5.5 12 8l2-2.5" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M18.5 14.5A7.5 7.5 0 1 1 10 4.8a6 6 0 0 0 8.5 9.7z" /></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 5h14v9.5L14.5 19H5zM19 14.5h-4.5V19" /></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5.5 9h11v6.5A3.5 3.5 0 0 1 13 19H9a3.5 3.5 0 0 1-3.5-3.5zM16.5 11H18a2 2 0 0 1 0 4.5h-1.5M9 3.5V6M13 3.5V6" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 6h14v13.5H5zM5 10h14M9 3.8V7M15 3.8V7" /></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M4 5h16v11H4zM12 16v3.5M8.5 19.5h7" /></symbol>
+      <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 6.5l1.4 1.4L8 5.2M4 13l1.4 1.4L8 11.7M11 6.8h9M11 13.2h9M6 19.5h14" /></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" /><circle cx="6.7" cy="17.5" r="2.3" /><circle cx="16.7" cy="15.5" r="2.3" /></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6.5 11h11v8.5h-11zM8.8 11V8a3.2 3.2 0 0 1 6.4 0v3" /></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" /></symbol>
+      <symbol id="i-harin" viewBox="0 0 24 24"><path d="M4 19.5V11a8 8 0 0 1 16 0v8.5h-3.4v-6.6c-3.2.1-5.8-1-7.2-3.1-.3 1.7-1 2.7-2 3.3v6.4z" fill="currentColor" stroke="none" /></symbol>
+    </svg>
+
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="bands" aria-hidden="true"></div>
+
+    <!-- 왼쪽 위: 오늘 -->
+    <aside class="today hud" id="today" aria-label="오늘">
+      <section class="chip" aria-label="호감도">
+        <span id="now"></span>
+        <strong id="level"></strong>
+        <span id="hearts" role="img"></span>
+        <span id="offline" hidden>동기화 대기 중</span>
+      </section>
+      <section class="card" id="task-card" aria-labelledby="task-card-title">
+        <header>
+          <h2 id="task-card-title">오늘 할 일</h2>
+          <button type="button" id="open-tasks" class="text" data-app="tasks"></button>
+        </header>
+        <ul id="task-top" aria-label="남은 할 일"></ul>
+        <form id="task-quick">
+          <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
+          <input id="task-quick-input" maxlength="60" autocomplete="off" aria-label="할 일 추가" placeholder="할 일 추가" />
+        </form>
+        <p id="note" hidden></p>
+      </section>
+      <section class="card" id="jot" aria-labelledby="jot-title" hidden>
+        <header>
+          <h2 id="jot-title">일지 작성</h2>
+          <button type="button" id="jot-close" class="icon" aria-label="닫기" data-tip="닫기"><svg class="i"><use href="#i-close" /></svg></button>
+        </header>
+        <form id="jot-form">
+          <input id="jot-input" maxlength="300" autocomplete="off" aria-label="일지" placeholder="내용 입력" />
+          <button class="text">저장</button>
+        </form>
+      </section>
+    </aside>
+
+    <!-- 고개 돌리기: 오른쪽에는 내 모니터, 왼쪽에는 하린 -->
+    <button type="button" class="edge" id="to-monitor" data-turn aria-label="내 모니터 보기" aria-keyshortcuts="ArrowRight M"><svg viewBox="0 0 24 64" aria-hidden="true"><path d="m5 6 14 26L5 58" /></svg><span data-screen>내 모니터</span></button>
+    <button type="button" class="edge" id="to-seat" data-turn aria-label="하린 보기" aria-keyshortcuts="ArrowLeft M"><svg viewBox="0 0 24 64" aria-hidden="true"><path d="M19 6 5 32l14 26" /></svg><span>하린</span></button>
+
+    <!-- 오른쪽 위: 가끔 여는 것 -->
+    <nav class="rail hud" aria-label="메뉴">
+      <button type="button" data-open="log"><svg class="i"><use href="#i-history" /></svg><span>대화 기록</span></button>
+      <button type="button" data-open="settings"><svg class="i"><use href="#i-settings" /></svg><span>설정</span></button>
+      <button type="button" data-full><svg class="i"><use href="#i-view" /></svg><span>전체 화면</span></button>
+    </nav>
+
+    <div class="touch">
+      <button type="button" id="touch-head">머리 쓰다듬기</button>
+      <button type="button" id="touch-shoulder">어깨 톡톡</button>
+      <button type="button" id="touch-cheek">볼 찌르기</button>
+    </div>
+
+    <main id="desk">
+      <!-- 대화: 선택지와 대화창. 짧은 한마디일 때는 같은 창이 자막으로 바뀐다 -->
+      <section class="talk" aria-label="하린과 대화">
+        <div id="choices" role="group" aria-label="선택지"></div>
+        <div class="box" id="box">
+          <div class="plate">서하린<span id="mark" aria-hidden="true"></span></div>
+          <div class="tools">
+            <span id="mini-clock" hidden></span>
+            <button type="button" id="auto" aria-pressed="false" aria-label="자동 진행" data-tip="자동 진행"><svg class="i"><use href="#i-auto" /></svg><span>자동</span></button>
+            <button type="button" data-open="log" aria-label="대화 기록" data-tip="대화 기록"><svg class="i"><use href="#i-history" /></svg><span>기록</span></button>
+            <button type="button" data-full aria-label="전체 화면" data-tip="전체 화면"><svg class="i"><use href="#i-view" /></svg><span>전체 화면</span></button>
+            <button type="button" id="talk-close" aria-label="대화 닫기" data-tip="닫기"><svg class="i"><use href="#i-close" /></svg><span>닫기</span></button>
+          </div>
+          <p id="asked" hidden></p>
+          <p id="line" aria-hidden="true"></p>
+          <p id="spoken" class="sr-only" aria-live="polite"></p>
+          <button type="button" id="next" aria-label="다음"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 1.5 8 8l6.5-6.5" /></svg></button>
+          <button type="button" id="reply" class="text">답장</button>
+          <form id="chat" hidden>
+            <div id="starters"></div>
+            <div class="field">
+              <input id="message" maxlength="500" autocomplete="off" aria-label="메시지 입력" placeholder="메시지 입력" />
+              <button type="button" id="mic" class="icon" aria-pressed="false" aria-label="음성 입력" data-tip="음성 입력"><svg class="i"><use href="#i-mic" /></svg></button>
+              <button id="send" class="icon main" aria-label="전송" data-tip="전송"><svg class="i"><use href="#i-send" /></svg></button>
+            </div>
+          </form>
+          <small id="ai" role="status"></small>
+        </div>
+      </section>
+
+      <!-- 평소와 휴식: 음악, 타이머, 말 걸기 -->
+      <section class="bar hud" id="bar" aria-label="음악과 타이머">
+        <div class="player">
+          <button type="button" class="icon" data-music="toggle"></button>
+          <button type="button" class="title" data-app="music"><strong id="track-title"></strong><small id="track-artist"></small></button>
+          <button type="button" class="icon" data-music="next" aria-label="다음 곡" data-tip="다음 곡"><svg class="i"><use href="#i-next" /></svg></button>
+        </div>
+        <form id="setup">
+          <div id="rest" hidden><span>휴식</span><strong id="rest-clock" role="timer"></strong></div>
+          <input id="goal" maxlength="60" autocomplete="off" aria-label="집중할 일" placeholder="집중할 일 입력" />
+          <fieldset id="lengths"><legend class="sr-only">집중 시간(분)</legend></fieldset>
+          <button id="start" class="main"></button>
+        </form>
+        <button type="button" id="open-talk"><svg class="i"><use href="#i-talk" /></svg><span>대화하기</span></button>
+      </section>
+
+      <!-- 집중: 시계와 지금 하는 일만. 마우스를 움직이면 조작 버튼이 나온다 -->
+      <section id="session" tabindex="-1" aria-label="집중 중" hidden>
+        <strong id="clock" role="timer">25:00</strong>
+        <span id="session-label"></span>
+        <div class="controls">
+          <div class="player">
+            <button type="button" class="icon" data-music="toggle"></button>
+            <button type="button" class="icon" data-music="next" aria-label="다음 곡" data-tip="다음 곡"><svg class="i"><use href="#i-next" /></svg></button>
+          </div>
+          <form id="park">
+            <input id="park-input" maxlength="60" autocomplete="off" aria-label="할 일 추가" placeholder="할 일 추가" />
+          </form>
+          <button type="button" id="quit">종료</button>
+        </div>
+      </section>
+    </main>
+    <progress id="progress" max="1" value="0" aria-label="진행률"></progress>
+
+    <div id="toasts" role="status"></div>
+
+    <!-- 내 모니터: 메뉴 막대, 왼쪽 타이머와 음악, 가운데 대시보드나 앱 창, 아래 앱 바로가기 -->
+    <section id="monitor" aria-label="내 모니터" hidden>
+      <header>
+        <h1 id="app-name"></h1>
+        <p class="people"><span class="face">나</span><span class="face harin"><svg class="i" aria-hidden="true"><use href="#i-harin" /></svg></span>하린과 공유 중</p>
+        <span id="monitor-now"></span>
+      </header>
+      <div id="dock"></div>
+        <div id="apps" role="tablist" aria-label="앱">
+          <button type="button" role="tab" id="tab-home" aria-controls="home"><svg class="i"><use href="#i-home" /></svg><span>대시보드</span></button>
+          <button type="button" role="tab" id="tab-tasks" aria-controls="tasks"><svg class="i"><use href="#i-tasks" /></svg><span>할 일</span></button>
+          <button type="button" role="tab" id="tab-calendar" aria-controls="calendar"><svg class="i"><use href="#i-calendar" /></svg><span>캘린더</span></button>
+          <button type="button" role="tab" id="tab-journal" aria-controls="journal"><svg class="i"><use href="#i-journal" /></svg><span>일지</span></button>
+          <button type="button" role="tab" id="tab-records" aria-controls="records"><svg class="i"><use href="#i-records" /></svg><span>통계</span></button>
+          <button type="button" role="tab" id="tab-music" aria-controls="music"><svg class="i"><use href="#i-music" /></svg><span>음악</span></button>
+        </div>
+
+      <section class="app" id="home" role="tabpanel" aria-labelledby="tab-home" hidden>
+        <section class="widget" id="widget-tasks">
+          <header><h2><button type="button" data-app="tasks">할 일</button></h2><span id="home-left"></span></header>
+          <ul id="home-tasks" class="scroll"></ul>
+          <form id="home-form"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg><input id="home-input" maxlength="60" autocomplete="off" aria-label="할 일 추가" placeholder="할 일 추가" /></form>
+        </section>
+        <section class="widget" id="widget-calendar">
+          <header><h2><button type="button" data-app="calendar" id="home-month"></button></h2></header>
+          <div id="home-days"></div>
+        </section>
+        <section class="widget" id="widget-focus">
+          <header><h2><button type="button" data-app="records">오늘 집중 시간</button></h2><span id="home-count"></span></header>
+          <strong id="home-minutes"></strong>
+          <ol id="home-week" class="week"></ol>
+        </section>
+        <section class="widget" id="widget-plans">
+          <header><h2><button type="button" data-app="tasks">예정</button></h2></header>
+          <ul id="home-plans"></ul>
+        </section>
+        <section class="widget" id="widget-scene">
+          <header><h2>배경</h2></header>
+          <fieldset class="themes"><legend class="sr-only">배경</legend></fieldset>
+        </section>
+      </section>
+
+      <div class="window" id="window" hidden>
+      <div class="titlebar">
+        <span class="lights"><button type="button" id="window-close" aria-label="창 닫기"></button><i></i><button type="button" id="window-full" data-full aria-label="전체 화면"></button></span>
+        <strong id="window-title" aria-hidden="true"></strong>
+      </div>
+
+      <section class="app" id="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+        <form id="task-form" class="field">
+          <input id="task-input" maxlength="60" autocomplete="off" aria-label="할 일 추가" placeholder="할 일 추가" />
+          <input type="date" id="task-due" aria-label="날짜" data-tip="날짜" />
+          <input type="time" id="task-at" aria-label="시간" />
+          <button class="main">추가</button>
+        </form>
+        <div class="board">
+          <section data-column="today"><h2>오늘 <span></span></h2><ul class="cards"></ul><p class="empty">오늘 할 일이 없습니다.</p></section>
+          <section data-column="later"><h2>예정 <span></span></h2><ul class="cards"></ul><p class="empty">예정된 할 일이 없습니다.</p></section>
+          <section data-column="done"><h2>완료 <span></span></h2><ul class="cards"></ul><p class="empty">완료한 할 일이 없습니다.</p></section>
+        </div>
+      </section>
+
+      <section class="app" id="calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+        <div class="month">
+          <header><h2 id="month-title" aria-live="polite"></h2><div id="month-tools"></div></header>
+          <div class="weekdays" aria-hidden="true"></div>
+          <div id="month-days" role="group" aria-labelledby="month-title"></div>
+        </div>
+        <section class="picked" aria-labelledby="picked-title">
+          <h2 id="picked-title"></h2>
+          <div class="scroll" id="picked-body"></div>
+          <form id="picked-form">
+            <input id="picked-input" maxlength="60" autocomplete="off" aria-label="할 일 추가" placeholder="할 일 추가" />
+            <input type="time" id="picked-at" aria-label="시간" />
+            <button class="main">추가</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="app" id="journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+        <form id="journal-form">
+          <label>날짜 <input type="date" id="journal-day" required /></label>
+          <textarea id="journal-input" maxlength="2000" aria-label="일지" placeholder="내용을 입력하세요."></textarea>
+          <div>
+            <p class="private"><svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>이 컴퓨터에만 저장되며 하린과 AI에 공유되지 않습니다.</p>
+            <button class="main">저장</button>
+          </div>
+        </form>
+        <div class="scroll" id="journal-list" tabindex="0" role="region" aria-label="날짜별 일지"></div>
+      </section>
+
+      <section class="app" id="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+        <div class="scroll">
+          <h2>집중 시간</h2>
+          <div id="records-empty" class="empty">
+            <p>집중 기록이 없습니다.</p>
+            <button type="button" id="first-ten" class="main">10분 집중 시작</button>
+          </div>
+          <div id="records-body">
+            <p class="total"><span>오늘</span><strong id="today-minutes"></strong><span id="today-count"></span></p>
+            <h3>최근 7일</h3>
+            <ol id="week" class="week"></ol>
+            <p id="together"></p>
+          </div>
+        </div>
+        <div class="scroll">
+          <h2>업적 <span id="moment-count"></span></h2>
+          <ul id="moment-list"></ul>
+        </div>
+      </section>
+
+      <section class="app" id="music" role="tabpanel" aria-labelledby="tab-music" hidden>
+        <section class="playing" id="playing" aria-label="재생 중">
+          <div><strong id="playing-title"></strong><small id="playing-artist"></small></div>
+          <div class="deck">
+            <button type="button" class="icon" data-music="prev" aria-label="이전 곡" data-tip="이전 곡"><svg class="i"><use href="#i-prev" /></svg></button>
+            <button type="button" class="icon main" data-music="toggle"></button>
+            <button type="button" class="icon" data-music="next" aria-label="다음 곡" data-tip="다음 곡"><svg class="i"><use href="#i-next" /></svg></button>
+            <label class="range">음량 <input type="range" data-volume="music" min="0" max="1" step="0.05" /></label>
+          </div>
+        </section>
+        <div class="scroll">
+          <p id="track-empty" class="empty">음악이 없습니다. data/music 폴더에 음악 파일을 추가한 후 새로고침하세요.</p>
+          <ul id="track-list" class="rows"></ul>
+        </div>
+      </section>
+      </div>
+    </section>
+
+    <!-- 옆 서랍: 지난 대화와 설정 -->
+    <dialog class="drawer" id="settings" aria-labelledby="settings-title">
+      <header><h2 id="settings-title">설정</h2></header>
+      <div class="scroll">
+        <h3>하린</h3>
+        <fieldset class="segment" id="places"><legend>장소</legend></fieldset>
+        <p class="hint">호감도와 대화는 장소마다 따로 저장됩니다.</p>
+        <fieldset class="segment" data-pref="outfit"><legend>옷차림</legend></fieldset>
+        <h3>화면</h3>
+        <fieldset class="themes"><legend>배경</legend></fieldset>
+        <fieldset class="segment" data-pref="text"><legend>글자 크기</legend></fieldset>
+        <fieldset class="segment" data-pref="glass"><legend>투명도</legend></fieldset>
+        <h3>타이머</h3>
+        <div class="setting" role="group" aria-label="집중 시간"><span>집중 시간</span><div class="stepper" data-length="minutes"></div></div>
+        <div class="setting" role="group" aria-label="휴식 시간"><span>휴식 시간</span><div class="stepper" data-length="breakMinutes"></div></div>
+        <h3>대화</h3>
+        <fieldset class="segment" data-pref="speed"><legend>텍스트 속도</legend></fieldset>
+        <label class="setting"><span>자동 진행</span><input type="checkbox" role="switch" id="auto-switch" /></label>
+        <h3>소리</h3>
+        <label class="setting"><span>음악 음량</span><input type="range" data-volume="music" min="0" max="1" step="0.05" /></label>
+        <label class="setting"><span>효과음</span><input type="checkbox" role="switch" id="sound" /></label>
+        <label class="setting sub"><span>효과음 음량</span><input type="range" data-volume="effects" min="0" max="1" step="0.05" /></label>
+        <h3>음성</h3>
+        <label class="setting"><span>음성 사용</span><input type="checkbox" role="switch" id="voice" /></label>
+        <fieldset class="segment" data-pref="engine"><legend>음성 엔진</legend></fieldset>
+        <p class="hint"><span id="voice-status" role="status"></span> <button type="button" class="text" id="voice-retry" hidden>다시 시도</button></p>
+        <label class="setting"><span>목소리</span><select id="voice-name"></select></label>
+        <label class="setting"><span>음높이</span><input type="range" id="voice-pitch" /></label>
+        <label class="setting"><span>말하기 속도</span><input type="range" id="voice-rate" /></label>
+        <label class="setting"><span>음량</span><input type="range" data-volume="voice" min="0" max="1" step="0.05" /></label>
+        <button type="button" class="text" id="voice-try">미리 듣기</button>
+        <h3>알림</h3>
+        <label class="setting"><span>브라우저 알림<small>집중이나 휴식이 끝나면 알림을 보냅니다.</small></span><input type="checkbox" role="switch" id="notify" /></label>
+      </div>
+    </dialog>
+
+    <dialog class="drawer" id="log" aria-labelledby="log-title">
+      <header><h2 id="log-title">대화 기록</h2></header>
+      <details id="memory-section">
+        <summary>저장된 메모리 <span id="memory-count"></span></summary>
+        <ul id="memories" class="rows"></ul>
+      </details>
+      <p id="log-empty" class="empty">대화 기록이 없습니다.</p>
+      <div id="log-list" class="scroll" tabindex="0" role="region" aria-label="대화 내용"></div>
+      <button type="button" id="clear-log" class="text">대화 기록 및 메모리 삭제</button>
+    </dialog>
+
+    <dialog id="care" aria-labelledby="care-title">
+      <h2 id="care-title">도움이 필요하면 바로 연락하세요</h2>
+      <p>자살예방상담전화 <a href="tel:109">109</a>는 24시간 운영됩니다. 전화가 어려우면 109 문자 또는 카카오톡 '마들랜'으로 상담할 수 있습니다.</p>
+      <p>긴급한 상황이면 <a href="tel:119">119</a>에 연락하세요.</p>
+      <button type="button" class="main" id="care-close">닫기</button>
+    </dialog>
+
+    <div id="loading" role="status"><strong>SeatMate AI</strong><span id="loading-text">불러오는 중...</span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
