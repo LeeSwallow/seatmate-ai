@@ -4,6 +4,12 @@ A playful 3D seatmate who keeps you company while you focus.
 
 장난기 많은 옆자리 짝 서하린과 함께하는 3D 뽀모도로. 할 일, 집중, 플레이리스트를 함께 관리한다. AI 연결은 선택이고, 연결하지 않아도 준비된 대사로 모두 동작한다.
 
+![창가 세미나실에서 옆자리에 앉은 하린. 왼쪽에는 오늘 할 일, 아래에는 집중 타이머와 음악이 있다](docs/images/seminar-room.jpg)
+
+| 쉬는 시간의 대화 | 내 태블릿의 대시보드 |
+|---|---|
+| ![하린이 말을 걸고 대답을 고르는 화면](docs/images/talk.jpg) | ![할 일, 캘린더, 집중 시간, 배경을 한눈에 보는 화면](docs/images/tablet.jpg) |
+
 - [기획서](docs/plan.md): 방향, 토론과 결정, 확장 계획, 에셋 목록
 - [코드 구조](docs/architecture.md): 상태 머신, 모듈, 몸짓과 모션 추가하기
 - [화면 설계](docs/ui-design.md): 할 일, 캘린더, 일지, 음악, 알림, 업적의 자리
