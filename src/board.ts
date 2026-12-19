@@ -30,7 +30,6 @@ export function renderBoard(state: State, act: TaskActions, goal: string) {
     const column = section.dataset.column as Column;
     const tasks = board[column];
     const list = section.querySelector<HTMLElement>('.cards')!;
-    section.querySelector('h2 span')!.textContent = tasks.length ? String(tasks.length) : '';
     section.querySelector<HTMLElement>('.empty')!.hidden = tasks.length > 0;
     bindDrop(section, column, act);
     redraw(list, [tasks, goal, dayKey(), tasks.some((t) => t.id === editing) && editing], () =>
@@ -136,9 +135,9 @@ function bindDrop(section: HTMLElement, column: Column, act: TaskActions) {
 export const editTask = (id: string) => (editing = id);
 
 // ---------- 첫 화면의 작은 카드: 세 개만. 고른 일이 맨 위에 온다 ----------
-const CARD_TASKS = 3;
+const CARD_TASKS = 12; // 넘치면 목록 안에서 굴린다
 export function renderTaskCard(state: State, act: TaskActions, goal: string) {
-  const { today, done } = boardOf(state);
+  const { today } = boardOf(state);
   const open = today.toSorted((a, b) => Number(b.text === goal) - Number(a.text === goal));
   const top = open.slice(0, CARD_TASKS);
   redraw($('task-top'), [top, goal], () => $('task-top').replaceChildren(...top.map((t) => {
@@ -146,9 +145,6 @@ export function renderTaskCard(state: State, act: TaskActions, goal: string) {
     if (t.by === 'harin' && Date.now() - t.created < 2500) item.classList.add('fresh');
     return item;
   })));
-  const finished = done.filter((t) => dayKey(t.done!) === dayKey()).length;
-  $('open-tasks').textContent = open.length > CARD_TASKS ? `전체 보기 (${open.length})` : finished ? `완료 ${finished}` : '전체 보기';
-  $('open-tasks').dataset.count = String(open.length);
 }
 
 export function pick(task: Task, act: TaskActions, goal: string) {

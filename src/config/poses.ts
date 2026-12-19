@@ -77,10 +77,11 @@ export const BEATS = { nod: { speed: 11, size: 0.09 }, shake: { speed: 11, size:
 export const LIFTED: Gesture[] = ['chin_rest', 'lean_in']; // 몸을 숙여도 고개는 드는 몸짓
 
 // 시선: 보는 곳(자리 기준. null은 나), 고개와 의자를 돌리는 정도
-export type Look = 'user' | 'work' | 'tasks' | 'away' | 'window';
+export type Look = 'user' | 'work' | 'keys' | 'tasks' | 'away' | 'window';
 export const LOOKS: Record<Look, { label: string; at: [number, number, number] | null; turn: number; nod: number; chair: number }> = {
   user: { label: '나', at: null, turn: -0.68, nod: 0, chair: -0.55 },
   work: { label: '하린 모니터', at: [0, 0.99, 0.69], turn: 0, nod: 0.1, chair: 0 },
+  keys: { label: '키보드', at: [0, 0.76, 0.43], turn: 0, nod: 0.36, chair: 0 },
   tasks: { label: '내 할 일', at: [-0.5, 1.1, 1.8], turn: -0.15, nod: 0, chair: -0.3 },
   away: { label: '피하기', at: [-0.2, 0.8, 1.3], turn: -0.2, nod: 0.1, chair: -0.45 },
   window: { label: '창밖', at: [2.2, 1.6, 0.7], turn: 0.75, nod: -0.06, chair: 0.15 },

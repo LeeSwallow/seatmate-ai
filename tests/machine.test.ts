@@ -55,6 +55,15 @@ test('일하다 말하면 대답이 끝난 뒤 다시 일로 돌아간다', () =
   assert.equal(m.state, 'working');
 });
 
+test('일할 때 글쇠를 치면 키보드를 보고, 읽을 때는 화면을 본다', () => {
+  const gaze = new Gaze(new MachineManager());
+  gaze.machine.send('WORK');
+  gaze.update(0.03, { shy: false, busy: false, typing: true });
+  assert.equal(gaze.current, 'keys');
+  gaze.update(0.03, { shy: false, busy: false, typing: false });
+  assert.equal(gaze.current, 'work');
+});
+
 test('집중 중에는 정해진 시간이 지나야 힐끔 보고, 눈이 마주치면 들킨다', () => {
   const gaze = new Gaze(new MachineManager());
   const idle = { shy: false, busy: false };

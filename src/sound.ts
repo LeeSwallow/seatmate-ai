@@ -47,13 +47,17 @@ export function duck(on: boolean): void {
 }
 
 // 만든 목소리를 들려준다. 아직 소리를 낼 수 없으면 바로 끝난 것으로 친다
-export function playVoice(wave: Float32Array<ArrayBuffer>, rate: number, volume: number): { ended: Promise<void>; stop: () => void } {
+// curve: 때(초)와 빠르기. 말끝의 높이를 감아 올릴 때 쓴다
+export function playVoice(wave: Float32Array<ArrayBuffer>, rate: number, volume: number, curve: [at: number, rate: number][] = []): { ended: Promise<void>; stop: () => void } {
   if (audio?.state !== 'running' || !wave.length) return { ended: Promise.resolve(), stop: () => {} };
   const buffer = audio.createBuffer(1, wave.length, rate);
   buffer.copyToChannel(wave, 0);
   const source = audio.createBufferSource();
   const gain = audio.createGain();
   source.buffer = buffer;
+  const now = audio.currentTime;
+  source.playbackRate.setValueAtTime(1, now);
+  for (const [at, speed] of curve) source.playbackRate.linearRampToValueAtTime(speed, now + at);
   gain.gain.value = volume ** 2;
   source.connect(gain).connect(audio.destination);
   const ended = new Promise<void>((resolve) => (source.onended = () => resolve()));

@@ -6,12 +6,13 @@ import type { Dialogue } from '../dialogue.ts';
 import { $, $$, notify, toast } from '../dom.ts';
 import type { App } from '../monitor.ts';
 import type { createMusic } from '../music.ts';
-import type { Stage } from '../scene.ts';
+import type { Pressed, Stage } from '../scene.ts';
 import { canListen } from '../voice/listen.ts';
 import type { Conversation } from './conversation.ts';
 import type { AppEvents } from './events.ts';
 import type { Mic } from './mic.ts';
 import type { Notebook } from './notebook.ts';
+import { bindPetting, handAt } from './petting.ts';
 import type { Session } from './session.ts';
 import type { Storyteller } from './storyteller.ts';
 import type { TaskList } from './task-list.ts';
@@ -21,7 +22,7 @@ type Parts = {
   tasks: TaskList; session: Session; talk: Dialogue; conversation: Conversation; story: Storyteller; mic: Mic; view: View; notebook: Notebook;
   music: ReturnType<typeof createMusic>; scene: Stage; bus: Bus<AppEvents>;
 };
-const form = (id: 'setup' | 'chat' | 'task-quick' | 'home-form' | 'task-form' | 'picked-form' | 'park' | 'jot-form' | 'journal-form', run: () => void) => {
+const form = (id: 'setup' | 'chat' | 'home-form' | 'task-form' | 'picked-form' | 'park' | 'jot-form' | 'journal-form', run: () => void) => {
   $(id).onsubmit = (ev) => {
     ev.preventDefault();
     run();
@@ -44,6 +45,9 @@ export function bindControls(p: Parts) {
   // 적은 말이 없으면 Enter는 다음 대사로 넘긴다
   form('chat', () => ($('message').value.trim() ? conversation.send($('message').value) : void talk.press()));
   $('next').onclick = () => void talk.press();
+  $('angle').onclick = () => view.nextAngle();
+  $('rest').onclick = () => view.plan();
+  $('plan-close').onclick = () => view.plan(false);
   $('reply').onclick = $('open-talk').onclick = () => conversation.open();
   $('talk-close').onclick = () => conversation.close();
   $('mic').hidden = !canListen;
@@ -84,6 +88,7 @@ function bindKeys({ session, talk, conversation, view }: Parts) {
     if (ev.key === 'Escape') {
       if (view.drawer) view.closeDrawers();
       else if (talk.chatting) conversation.close();
+      else if (view.planning) view.plan(false);
       else view.machine.send('BACK');
       return;
     }
@@ -104,7 +109,19 @@ function bindKeys({ session, talk, conversation, view }: Parts) {
   });
 }
 
-function bindStage({ session, talk, story, view, scene }: Parts) {
+function bindStage({ session, talk, conversation, story, view, scene }: Parts) {
+  // 하린을 누르면 말을 걸고, 하린의 화면을 누르면 할 일을, 내 화면을 누르면 대시보드를 연다. 집중 중에는 손길만 받는다
+  const press = (at: Pressed | null) => {
+    const idle = session.mode !== 'focus';
+    if (at === 'tasks') return void (idle && view.plan());
+    if (at === 'mine') return view.openApp('home');
+    if (at === 'talk') {
+      view.plan(false);
+      return void (idle && !conversation.busy && conversation.open());
+    }
+    if (at) story.touch(at);
+    else view.plan(false);
+  };
   for (const type of ['pointermove', 'pointerdown']) addEventListener(type, () => session.mode === 'focus' && view.wake());
   // 버튼을 숨긴 동안 누르면 먼저 버튼을 되돌린다
   addEventListener('click', (ev) => {
@@ -117,22 +134,27 @@ function bindStage({ session, talk, story, view, scene }: Parts) {
   };
   $('stage').onclick = (ev) => {
     if (talk.choosing || (talk.form === 'box' && talk.press())) return;
-    const kind = scene.touchAt(ev.clientX, ev.clientY);
-    if (kind) story.touch(kind);
+    press(scene.touchAt(ev.clientX, ev.clientY));
   };
   $('stage').onpointermove = (ev) => {
     const at = scene.touchAt(ev.clientX, ev.clientY);
     const over = at !== null && at !== 'refuse';
-    $('stage').style.cursor = over && talk.form !== 'box' ? 'pointer' : '';
-    if (over) scene.notice();
+    // 머리, 볼, 어깨 위에서는 손 모양이 커서를 대신한다
+    $('stage').style.cursor = handAt({ scene, talk }, ev.clientX, ev.clientY) ? 'none' : over && talk.form !== 'box' ? 'pointer' : '';
+    if (over && at !== 'tasks' && at !== 'mine') scene.notice();
   };
+  bindPetting({ scene, story, talk });
   $('touch-head').onclick = () => story.touch('headpat');
   $('touch-shoulder').onclick = () => story.touch('poke');
   $('touch-cheek').onclick = () => story.touch('cheek');
 }
 
 function bindTasks({ tasks, notebook, view }: Parts) {
-  form('task-quick', () => tasks.addFrom($('task-quick-input')));
+  // 집중하지 않고 목록에만 적어 둔다
+  $('goal-add').onclick = () => {
+    tasks.addFrom($('goal'));
+    $('goal').focus({ preventScroll: true });
+  };
   form('home-form', () => tasks.addFrom($('home-input')));
   form('task-form', () => {
     if (!tasks.addFrom($('task-input'), { due: $('task-due').value, at: $('task-at').value })) return;

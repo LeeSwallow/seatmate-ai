@@ -18,7 +18,11 @@ export function createMonitor({ sheet, draw, onTurn }: Options) {
   const box = $('monitor');
 
   function dock(inside: boolean) {
-    if (inside) return $('dock').append($('session'), $('bar'), $('jot'));
+    if (inside) {
+      $('open-talk').before($('setup'));
+      return $('dock').append($('session'), $('bar'), $('jot'));
+    }
+    $('task-card').append($('setup'));
     $('desk').append($('bar'), $('session'));
     $('today').append($('jot'));
   }

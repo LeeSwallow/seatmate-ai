@@ -5,28 +5,28 @@ import { KEYBOARD, MOUSE } from './config/desk.ts';
 // 책상 위 물건들. 모두 코드로 만들며, 캐릭터와 같은 얇은 외곽선과 같은 색상표를 쓴다.
 // 원점은 물건이 놓이는 바닥이고, 앞은 +z다.
 export const PALETTE = {
-  wall: '#f1efec', trim: '#fbfaf8', floor: '#8c6f5a', desk: '#c99b6d', deskEdge: '#a87c54', metal: '#b9bec9',
+  wall: '#f1efec', trim: '#fbfaf8', floor: '#b79c84', desk: '#d2aa7e', deskEdge: '#a87c54', metal: '#b9bec9',
   ink: '#39405a', teal: '#3f7477', coral: '#e2836f', mustard: '#e0b252', cream: '#fbf3e4', leaf: '#5f8f62',
 };
 
-type Look = { rough?: number; metal?: number; map?: THREE.Texture; double?: boolean };
-const paint = (color: string, { rough = 0.75, metal = 0, map, double }: Look = {}) =>
+export type Look = { rough?: number; metal?: number; map?: THREE.Texture; double?: boolean };
+export const paint = (color: string, { rough = 0.75, metal = 0, map, double }: Look = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, map: map ?? null, side: double ? THREE.DoubleSide : THREE.FrontSide });
-const mesh = (geometry: THREE.BufferGeometry, color: string, look?: Look) => new THREE.Mesh(geometry, paint(color, look));
-const box = (w: number, h: number, d: number, color: string, round = 0.004, look?: Look) =>
+export const mesh = (geometry: THREE.BufferGeometry, color: string, look?: Look) => new THREE.Mesh(geometry, paint(color, look));
+export const box = (w: number, h: number, d: number, color: string, round = 0.004, look?: Look) =>
   mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(round, w / 2.01, h / 2.01, d / 2.01)), color, look);
-const tube = (top: number, bottom: number, h: number, color: string, look?: Look) => mesh(new THREE.CylinderGeometry(top, bottom, h, 36), color, look);
+export const tube = (top: number, bottom: number, h: number, color: string, look?: Look) => mesh(new THREE.CylinderGeometry(top, bottom, h, 36), color, look);
 // 물레로 빚듯 옆모습을 돌려 만든다. [반지름, 높이]
-const lathe = (profile: [number, number][], color: string, look?: Look) =>
+export const lathe = (profile: [number, number][], color: string, look?: Look) =>
   mesh(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 48), color, look);
-const at = <T extends THREE.Object3D>(o: T, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0): T => {
+export const at = <T extends THREE.Object3D>(o: T, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0): T => {
   o.position.set(x, y, z);
   o.rotation.set(rx, ry, rz);
   return o;
 };
-const group = (...parts: THREE.Object3D[]) => new THREE.Group().add(...parts);
+export const group = (...parts: THREE.Object3D[]) => (parts.length ? new THREE.Group().add(...parts) : new THREE.Group());
 
-function draw(width: number, height: number, paintOn: (g: CanvasRenderingContext2D) => void) {
+export function draw(width: number, height: number, paintOn: (g: CanvasRenderingContext2D) => void) {
   const canvas = Object.assign(document.createElement('canvas'), { width, height });
   paintOn(canvas.getContext('2d')!);
   const texture = new THREE.CanvasTexture(canvas);
@@ -45,10 +45,10 @@ export function outline(root: THREE.Object3D, width = 0.0011, color = '#4a3433')
   root.traverse((o) => {
     if (o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && !o.userData.plain) solids.push(o);
   });
-  for (const o of solids) o.add(Object.assign(new THREE.Mesh(o.geometry, shell), { userData: { shell: true } }));
+  for (const o of solids) o.add(Object.assign(new THREE.Mesh(o.userData.hull ?? o.geometry, shell), { userData: { shell: true } }));
   return root;
 }
-const plain = <T extends THREE.Object3D>(o: T): T => {
+export const plain = <T extends THREE.Object3D>(o: T): T => {
   o.userData.plain = true;
   return o;
 };
@@ -64,6 +64,35 @@ export function mug() {
   return outline(group(at(coaster, 0, 0.002, 0), at(group(cup, stripe, coffee, handle), 0, 0.004, 0)));
 }
 
+// 글자로 읽히지 않는 제목 줄과 단순한 무늬
+const covers = new Map<string, THREE.Texture>();
+function coverArt(color: string) {
+  const made = covers.get(color);
+  if (made) return made;
+  const art = draw(300, 420, (g) => {
+    const light = new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.28).getStyle();
+    const dark = new THREE.Color(color).lerp(new THREE.Color('#2b2a3a'), 0.3).getStyle();
+    g.fillStyle = color;
+    g.fillRect(0, 0, 300, 420);
+    g.strokeStyle = light;
+    g.lineWidth = 3;
+    g.strokeRect(16, 16, 268, 388);
+    g.fillStyle = light;
+    g.beginPath();
+    g.arc(150, 250, 74, 0, 7);
+    g.fill();
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(178, 232, 62, 0, 7);
+    g.fill();
+    g.fillStyle = dark;
+    for (const [x, y, w] of [[56, 62, 188], [86, 92, 128]]) g.fillRect(x, y, w, 15);
+    g.fillRect(110, 368, 80, 9);
+  });
+  covers.set(color, art);
+  return art;
+}
+
 function book(w: number, h: number, d: number, cover: string, ribbon?: string) {
   const parts: THREE.Object3D[] = [
     at(box(w, 0.0026, d, cover, 0.0012), 0, h - 0.0013, 0),
@@ -71,6 +100,7 @@ function book(w: number, h: number, d: number, cover: string, ribbon?: string) {
     at(box(0.004, h, d, cover, 0.0018), -w / 2 + 0.002, h / 2, 0),
     plain(at(box(w - 0.008, h - 0.0052, d - 0.008, '#f4ead8', 0.0005), 0.0015, h / 2, 0)),
     plain(at(box(0.0008, h * 0.5, d * 0.34, PALETTE.cream, 0.0002), -w / 2 - 0.0003, h / 2, d * 0.12)),
+    plain(at(new THREE.Mesh(new THREE.PlaneGeometry(w - 0.012, d - 0.012), paint('#ffffff', { map: coverArt(cover), rough: 0.6 })), 0.002, h + 0.0002, 0, -Math.PI / 2)),
   ];
   if (ribbon) parts.push(plain(at(box(0.005, 0.0006, 0.03, ribbon, 0.0002), 0.02, h * 0.5, d / 2 + 0.008, 0.3)));
   return group(...parts);
@@ -139,8 +169,53 @@ export function notebook() {
   return group(outline(group(at(cover, 0, 0.0025, 0))), leaf(-1), leaf(1), outline(group(pen), 0.0009));
 }
 
+// 음악 화면이 켜진 휴대폰
 export function phone() {
-  return outline(group(at(box(0.072, 0.0078, 0.148, '#dfe3e6', 0.0038, { rough: 0.3 }), 0, 0.004, 0), plain(at(box(0.066, 0.0006, 0.142, '#262a36', 0.0003, { rough: 0.12 }), 0, 0.0082, 0))));
+  const page = draw(330, 710, (g) => {
+    const sky = g.createLinearGradient(0, 0, 330, 710);
+    for (const [at, color] of [[0, '#35406e'], [0.55, '#8a6f9f'], [1, '#f0a58c']] as const) sky.addColorStop(at, color);
+    g.fillStyle = sky;
+    g.fillRect(0, 0, 330, 710);
+    // 앨범 그림: 창가에 뜬 달
+    g.fillStyle = '#f7e7cf';
+    g.beginPath();
+    g.roundRect(45, 120, 240, 240, 22);
+    g.fill();
+    g.fillStyle = '#3f7477';
+    g.beginPath();
+    g.roundRect(63, 138, 204, 204, 12);
+    g.fill();
+    g.fillStyle = '#f3d38a';
+    g.beginPath();
+    g.arc(200, 200, 34, 0, 7);
+    g.fill();
+    g.fillStyle = '#2f5a60';
+    g.beginPath();
+    g.moveTo(63, 342);
+    g.bezierCurveTo(120, 250, 170, 330, 267, 270);
+    g.lineTo(267, 342);
+    g.fill();
+    g.fillStyle = 'rgba(255,255,255,.95)';
+    g.fillRect(45, 400, 170, 17);
+    g.fillStyle = 'rgba(255,255,255,.6)';
+    g.fillRect(45, 430, 110, 12);
+    g.fillRect(45, 486, 240, 6);
+    g.fillStyle = '#fff';
+    g.fillRect(45, 486, 96, 6);
+    for (const [x, r] of [[95, 13], [165, 30], [235, 13]]) {
+      g.beginPath();
+      g.arc(x, 570, r, 0, 7);
+      g.fill();
+    }
+  });
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.142), new THREE.MeshStandardMaterial({ color: '#14161d', emissive: '#ffffff', emissiveMap: page, emissiveIntensity: 0.6, roughness: 0.3 }));
+  const lens = (z: number) => plain(at(tube(0.0052, 0.0052, 0.0016, '#2b2f3a', { rough: 0.2 }), 0.022, 0.0008, z));
+  return outline(group(
+    at(box(0.072, 0.0078, 0.148, '#e8ebf0', 0.0038, { rough: 0.28, metal: 0.2 }), 0, 0.0048, 0),
+    plain(at(box(0.0685, 0.0006, 0.1445, '#1b1e27', 0.0003, { rough: 0.2 }), 0, 0.0086, 0)),
+    plain(at(glass, 0, 0.00905, 0, -Math.PI / 2)),
+    lens(-0.056), lens(-0.04),
+  ));
 }
 
 // 비닐에 싼 딸기맛 사탕
@@ -164,7 +239,15 @@ export function lamp() {
   const bulb = plain(new THREE.Mesh(new THREE.SphereGeometry(0.024, 24, 16), new THREE.MeshBasicMaterial({ color: '#ffe2ad' })));
   const cap = at(group(shade, at(bulb, 0, -0.012, 0)), -0.095, 0.405, 0, 0, 0, -0.42);
   const base = lathe([[0, 0], [0.068, 0], [0.072, 0.005], [0.069, 0.013], [0.02, 0.019], [0.012, 0.028], [0, 0.028]], PALETTE.ink, dark);
-  return { body: outline(group(base, rod(foot, elbow, 0.0062), rod(elbow, head, 0.0055), joint(elbow), joint(head), cap)), bulb };
+  const beam = new THREE.ShaderMaterial({
+    uniforms: { power: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec2 p; varying vec3 n, v; void main(){ p = uv; n = normalMatrix * normal; vec4 at = modelViewMatrix * vec4(position, 1.0); v = -at.xyz; gl_Position = projectionMatrix * at; }',
+    fragmentShader: `varying vec2 p; varying vec3 n, v; uniform float power;
+      void main(){ float soft = pow(abs(dot(normalize(n), normalize(v))), 2.2); float down = clamp(p.y, 0.0, 1.0);
+        gl_FragColor = vec4(vec3(1.0, 0.72, 0.42) * soft * down * down * power, 1.0); }`,
+  });
+  cap.add(plain(at(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.25, 0.36, 48, 1, true), beam), { renderOrder: 5 }), 0, -0.22, 0)));
+  return { body: outline(group(base, rod(foot, elbow, 0.0062), rod(elbow, head, 0.0055), joint(elbow), joint(head), cap)), bulb, beam };
 }
 
 // ---------- 화분 ----------
@@ -198,37 +281,6 @@ export function plant() {
 }
 
 // ---------- 가구 ----------
-// 앉은 사람을 감싸는 휜 등받이
-export function chair() {
-  const curved = new THREE.BoxGeometry(0.42, 0.46, 0.045, 18, 14, 2);
-  const p = curved.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const [x, y] = [p.getX(i), p.getY(i)];
-    const corner = Math.max(0, Math.abs(y) - 0.15) / 0.08;
-    const narrow = 1 - 0.16 * corner ** 2 - (y > 0 ? 0.05 : 0);
-    p.setX(i, x * narrow);
-    const edge = Math.max(Math.abs(x) / 0.21, Math.abs(y) / 0.23);
-    p.setZ(i, p.getZ(i) * (1 - 0.55 * Math.max(0, edge - 0.72) / 0.28) + x * x * 1.15 + Math.sin(((y + 0.23) / 0.46) * Math.PI) * -0.014);
-  }
-  curved.computeVertexNormals();
-  const fabric = { rough: 0.95 };
-  const steel = { rough: 0.4, metal: 0.3 };
-  const legs = Array.from({ length: 5 }, (_, i) => {
-    const a = (i / 5) * Math.PI * 2;
-    return group(
-      at(box(0.24, 0.022, 0.034, '#8a8f9b', 0.008, steel), Math.cos(a) * 0.13, 0.075, -Math.sin(a) * 0.13, 0, a, 0.06),
-      at(tube(0.026, 0.026, 0.022, '#3a3d48'), Math.cos(a) * 0.25, 0.027, -Math.sin(a) * 0.25, Math.PI / 2, 0, a),
-    );
-  });
-  return outline(group(
-    at(mesh(curved, PALETTE.ink, fabric), 0, 0.84, -0.235, -0.1),
-    at(box(0.05, 0.32, 0.018, '#8a8f9b', 0.007, steel), 0, 0.6, -0.265, -0.06),
-    at(box(0.47, 0.07, 0.45, PALETTE.ink, 0.032, fabric), 0, 0.455, -0.02),
-    at(tube(0.024, 0.024, 0.3, '#8a8f9b', steel), 0, 0.26, -0.02),
-    ...legs,
-  ), 0.0014);
-}
-
 function wood(seed: number) {
   return draw(1024, 512, (g) => {
     g.fillStyle = '#ffffff';
@@ -251,20 +303,21 @@ function wood(seed: number) {
   });
 }
 
-export function desk(width: number, seed: number) {
+export type DeskColors = { top: string; panel: string; leg: string };
+export function desk(width: number, seed: number, { top: wooden, panel, leg: legs }: DeskColors = { top: PALETTE.desk, panel: PALETTE.deskEdge, leg: PALETTE.cream }) {
   const [depth, top] = [0.8, 0.745];
-  const board = box(width, 0.034, depth, PALETTE.desk, 0.01, { map: wood(seed), rough: 0.6 });
+  const board = box(width, 0.034, depth, wooden, 0.01, { map: wood(seed), rough: 0.6 });
   const uv = board.geometry.attributes.uv; // 나뭇결이 면마다 같은 크기로 이어지게 한다
   const p = board.geometry.attributes.position;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 1.1 + seed, p.getZ(i) / 0.55 + p.getY(i));
   const leg = (x: number) => [
-    at(box(0.045, 0.67, 0.045, PALETTE.cream, 0.008), x, 0.36, depth / 2 - 0.07),
-    at(box(0.045, 0.67, 0.045, PALETTE.cream, 0.008), x, 0.36, -depth / 2 + 0.1),
-    at(box(0.045, 0.03, depth, PALETTE.cream, 0.008), x, 0.02, 0),
+    at(box(0.045, 0.67, 0.045, legs, 0.008), x, 0.36, depth / 2 - 0.07),
+    at(box(0.045, 0.67, 0.045, legs, 0.008), x, 0.36, -depth / 2 + 0.1),
+    at(box(0.045, 0.03, depth, legs, 0.008), x, 0.02, 0),
   ];
   return outline(group(
-    at(board, 0, top - 0.017, 0),
-    at(box(width - 0.1, 0.36, 0.018, PALETTE.deskEdge, 0.004), 0, 0.5, depth / 2 - 0.04),
+    at(Object.assign(board, { userData: { gloss: true } }), 0, top - 0.017, 0),
+    at(box(width - 0.1, 0.36, 0.018, panel, 0.004), 0, 0.5, depth / 2 - 0.04),
     ...leg(-width / 2 + 0.06),
     ...leg(width / 2 - 0.06),
   ), 0.0014);
@@ -285,6 +338,23 @@ export function shelfBooks() {
     x += thick / 2 + 0.0015;
   }
   return outline(row);
+}
+
+// 창가에 건 작은 전구. 기둥에서 기둥으로 늘어진다
+export function bulbs(posts: number[], { top, sag, perPane, size }: { top: number; sag: number; perPane: number; size: number }) {
+  const spots: THREE.Vector3[] = [];
+  const wires = group();
+  for (let i = 1; i < posts.length; i++) {
+    const hang = (t: number) => new THREE.Vector3(posts[i - 1] + (posts[i] - posts[i - 1]) * t, top - sag * 4 * t * (1 - t), 0);
+    wires.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(hang)), 24, 0.0016, 5), PALETTE.ink));
+    for (let k = 0; k < perPane; k++) spots.push(hang((k + 0.5) / perPane));
+  }
+  const glass = new THREE.MeshBasicMaterial();
+  const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(size, 14, 10), glass, spots.length);
+  spots.forEach((p, i) => beads.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p.x, p.y - size * 1.6, p.z)));
+  const caps = new THREE.InstancedMesh(new THREE.CylinderGeometry(size * 0.45, size * 0.6, size * 1.1, 12), paint('#3b3a45', { rough: 0.5 }), spots.length);
+  spots.forEach((p, i) => caps.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p.x, p.y - size * 0.4, p.z)));
+  return { body: group(wires, beads, caps), glass };
 }
 
 // 벽 달력
@@ -369,21 +439,57 @@ export function stylus() {
 // 자판기에서 뽑은 캔 음료
 export function can(color = PALETTE.coral) {
   const body = lathe([[0, 0.001], [0.024, 0], [0.0265, 0.005], [0.0265, 0.094], [0.0235, 0.102], [0.0225, 0.104], [0.0215, 0.101], [0, 0.101]], color, { rough: 0.28, metal: 0.15 });
-  const band = plain(at(mesh(new THREE.CylinderGeometry(0.0267, 0.0267, 0.03, 40, 1, true), PALETTE.cream, { rough: 0.35 }), 0, 0.052, 0));
+  const label = draw(1024, 512, (g) => {
+    g.fillStyle = color;
+    g.fillRect(0, 0, 1024, 512);
+    g.fillStyle = PALETTE.cream;
+    g.fillRect(0, 24, 1024, 8);
+    g.fillRect(0, 480, 1024, 8);
+    for (const x of [256, 768]) {
+      // 귤 한 조각과 거품
+      g.fillStyle = PALETTE.cream;
+      g.beginPath();
+      g.arc(x, 232, 132, 0, 7);
+      g.fill();
+      g.fillStyle = '#f2a64a';
+      g.beginPath();
+      g.arc(x, 232, 112, 0, 7);
+      g.fill();
+      g.strokeStyle = PALETTE.cream;
+      g.lineWidth = 9;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        g.beginPath();
+        g.moveTo(x, 232);
+        g.lineTo(x + Math.cos(a) * 112, 232 + Math.sin(a) * 112);
+        g.stroke();
+      }
+      g.fillStyle = PALETTE.cream;
+      g.fillRect(x - 96, 392, 192, 22);
+      g.fillRect(x - 56, 428, 112, 12);
+      for (const [dx, dy, r] of [[170, 120, 14], [196, 190, 9], [-176, 170, 12], [-190, 300, 8], [178, 320, 11]]) {
+        g.beginPath();
+        g.arc(x + dx, dy, r, 0, 7);
+        g.fill();
+      }
+    }
+  });
+  const band = plain(at(new THREE.Mesh(new THREE.CylinderGeometry(0.0267, 0.0267, 0.084, 48, 1, true), paint('#ffffff', { map: label, rough: 0.3, metal: 0.1 })), 0, 0.0505, 0));
   const lid = plain(at(tube(0.0212, 0.0212, 0.001, '#cfd5de', { rough: 0.25, metal: 0.3 }), 0, 0.1018, 0));
   const tab = plain(at(box(0.009, 0.0012, 0.018, '#aab2bf', 0.0005), 0, 0.103, 0.003));
   return outline(group(body, band, lid, tab), 0.0009);
 }
 
 // 세미나실 앞의 칠판. 지운 자국과 분필 글씨가 남아 있다
-export function blackboard() {
-  const board = draw(1400, 560, (g) => {
+export function blackboard(width = 2.5) {
+  const pixels = Math.round(width * 560);
+  const board = draw(pixels, 560, (g) => {
     g.fillStyle = '#3f6b5c';
-    g.fillRect(0, 0, 1400, 560);
+    g.fillRect(0, 0, pixels, 560);
     for (let i = 0; i < 26; i++) {
       g.fillStyle = `rgba(225,240,232,${0.015 + (i % 5) * 0.008})`;
       g.beginPath();
-      g.ellipse((i * 397) % 1400, (i * 211) % 560, 190, 34, (i % 7) * 0.2 - 0.6, 0, 7);
+      g.ellipse((i * 397) % pixels, (i * 211) % 560, 190, 34, (i % 7) * 0.2 - 0.6, 0, 7);
       g.fill();
     }
     g.strokeStyle = 'rgba(250,250,240,.82)';
@@ -411,11 +517,27 @@ export function blackboard() {
     g.beginPath();
     g.ellipse(800, 256, 130, 34, -0.04, 0, 7);
     g.stroke();
+    // 긴 칠판이면 오른쪽에 도형으로 이은 발표 순서를 더 그린다
+    for (let i = 0; i < 4 && 1480 + i * 220 < pixels - 180; i++) {
+      const [x, y] = [1480 + i * 220, 150 + (i % 2) * 170];
+      g.strokeStyle = i === 1 ? '#f3d68a' : 'rgba(250,250,240,.78)';
+      g.strokeRect(x, y, 150, 84);
+      g.beginPath();
+      g.moveTo(x + 28, y + 42);
+      g.lineTo(x + 120, y + 42);
+      g.stroke();
+      if (!i) continue;
+      g.strokeStyle = 'rgba(250,250,240,.6)';
+      g.beginPath();
+      g.moveTo(x - 62, 150 + ((i - 1) % 2) * 170 + 42);
+      g.lineTo(x - 8, y + 42);
+      g.stroke();
+    }
   });
   return outline(group(
-    box(2.5, 1.05, 0.03, '#b98a5c', 0.006),
-    plain(at(new THREE.Mesh(new THREE.PlaneGeometry(2.42, 0.97), paint('#ffffff', { map: board, rough: 0.95 })), 0, 0, 0.0165)),
-    at(box(2.5, 0.02, 0.07, '#a87c54', 0.005), 0, -0.53, 0.04),
+    box(width, 1.05, 0.03, '#b98a5c', 0.006),
+    plain(at(new THREE.Mesh(new THREE.PlaneGeometry(width - 0.08, 0.97), paint('#ffffff', { map: board, rough: 0.95 })), 0, 0, 0.0165)),
+    at(box(width, 0.02, 0.07, '#a87c54', 0.005), 0, -0.53, 0.04),
     plain(at(box(0.07, 0.014, 0.012, '#fffaf1', 0.005), -0.5, -0.513, 0.05)),
     plain(at(box(0.05, 0.014, 0.012, '#f3d68a', 0.005), -0.38, -0.513, 0.052)),
     plain(at(box(0.13, 0.035, 0.05, '#5a6b86', 0.008), 0.4, -0.502, 0.045)),
@@ -486,7 +608,7 @@ export function harinMonitor(width: number, height: number, lift: number, frame 
     }
     appBar(g, 1024, 640);
   });
-  const glow = new THREE.MeshStandardMaterial({ color: '#111', emissive: '#ffffff', emissiveMap: page, emissiveIntensity: 0.6, roughness: 0.25 });
+  const glow = new THREE.MeshStandardMaterial({ color: '#111', emissive: '#ffffff', emissiveMap: page, emissiveIntensity: 0.6, roughness: 0.7 });
   const body = frame(width, height, lift, glow);
   // 화면 아래 모서리에 붙여 둔 포스트잇
   for (const [x, color, turn] of [[-width / 2 + 0.03, '#f3d778', 0.1], [-width / 2 + 0.068, '#f1b9a6', -0.07]] as const)

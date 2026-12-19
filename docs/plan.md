@@ -99,6 +99,17 @@ Steam의 비슷한 게임을 조사했다.
 
 소품을 늘릴 때는 [KayKit Furniture Bits](https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0)(CC0)가 지금 화면과 잘 맞는다. 색은 아이보리 `#F3E9DC`, 나무 `#C99B6D`, 청록 `#2F5D62`, 자두 `#5B3A4A`, 강조 `#F2C14E`로 맞춘다.
 
+### 방을 채울 에셋 (2026-12-16 확인)
+
+저장소가 공개라서, 원본 파일을 다시 올려도 되는 CC0를 먼저 쓴다.
+
+| 에셋 | 가격 | 조건 | 판단 |
+| --- | --- | --- | --- |
+| [SereinArt Bedroom Furniture](https://sereinart.itch.io/bedroom-furniture) | 무료 23개, $5.99부터 50개 | CC0, glTF | **사용 중(무료판).** 서랍장, 협탁, 벽 선반, 러그, 액자 세 개 |
+| [KayKit Furniture Bits](https://kaylousberg.itch.io/furniture-bits) | 무료 50여 개, $3.95부터 20개 추가 | CC0, glTF | 모양이 더 단순하다. 작은 소품용 |
+| [Poly Haven](https://polyhaven.com/license) 나무 질감 | 무료 | CC0 | 책상과 마루의 나뭇결. 물건 모델은 실사풍이라 맞지 않는다 |
+| [오피스 3D 모델 2실](https://booth.pm/ja/items/7657357) | 1,200엔 | 상업 이용 가능, 재배포 금지 | 품질은 높지만 공개 저장소에 올릴 수 없다 |
+
 ### 유료 추천 (추천 순, 2026-12-16 가격)
 
 | 순위 | 에셋 | 가격 | 이유 |

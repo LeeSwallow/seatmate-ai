@@ -46,3 +46,18 @@ export function splitText(text: string, longest: number): string[] {
 export function toIds(text: string, lang: string, indexer: number[]): number[] {
   return Array.from(`<${lang}>${text.normalize('NFKD')}</${lang}>`, (c) => indexer[c.codePointAt(0)!] ?? -1).filter((id) => id >= 0);
 }
+
+// 말끝마다 소리를 살짝 눌렀다가 감아 올린다. 쉬는 곳을 찾아 그 앞의 0.4초에만 건다. size는 올리는 크기다
+export function lilt(wave: Float32Array, rate: number, size: number): [number, number][] {
+  const step = Math.round(rate * 0.02);
+  const loud: boolean[] = [];
+  for (let i = 0; i < wave.length; i += step) loud.push(Math.hypot(...wave.subarray(i, i + step)) / Math.sqrt(step) > 0.012);
+  const ends: number[] = [];
+  for (let i = 1; i < loud.length; i++) if (loud[i - 1] && !loud.slice(i, i + 7).some(Boolean)) ends.push(i * 0.02); // 0.14초 넘게 조용하면 말끝이다
+  let last = 0;
+  return ends.flatMap((end) => {
+    if (end - last < 0.6) return []; // 짧은 대꾸까지 감으면 노래처럼 들린다
+    last = end;
+    return [[end - 0.42, 1], [end - 0.26, 1 - size * 0.5], [end - 0.04, 1 + size], [end + 0.06, 1]] as [number, number][];
+  });
+}

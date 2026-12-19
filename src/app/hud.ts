@@ -82,8 +82,11 @@ export class Hud {
   // 초마다 바뀌는 것
   tick() {
     const { session } = this.p;
-    const text = new Date().toLocaleString('ko', { month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' });
-    for (const id of ['now', 'monitor-now']) if ($(id).textContent !== text) $(id).textContent = text;
+    const now = new Date();
+    const show = (id: string, text: string) => $(id).textContent === text || ($(id).textContent = text);
+    show('now-time', now.toLocaleTimeString('ko', { hour: 'numeric', minute: '2-digit', hour12: false }));
+    show('now', now.toLocaleDateString('ko', { month: 'long', day: 'numeric', weekday: 'long' }));
+    show('monitor-now', now.toLocaleString('ko', { month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }));
     if (!session.span) {
       document.title = 'SeatMate AI';
       return;

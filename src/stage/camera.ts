@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { CAMERA, CUTS, MONITOR, PORTRAIT, SHOTS, VEIL, type Cut, type Shot } from '../config/camera.ts';
+import { CAMERA, CUTS, MONITOR, ORBIT, PORTRAIT, SHOTS, VEIL, type Cut, type Shot } from '../config/camera.ts';
 import { Machine } from '../core/machine.ts';
 import type { MachineManager } from '../core/manager.ts';
 import { springs } from '../core/spring.ts';
+import { Orbit } from './orbit.ts';
 
 export type Rect = { left: number; top: number; width: number; height: number };
 type State = 'steady' | 'moving' | 'covered' | 'revealing';
@@ -19,6 +20,10 @@ export class CameraRig {
   private turn = 0; // 늦게 도착한 전환이 새 구도를 덮어쓰지 않게 한다
   private aimed = new THREE.Vector3();
   private shift = springs('x', 'y', 'zoom');
+  get focus() {
+    return this.camera.position.distanceTo(this.aimed);
+  }
+  readonly orbit: Orbit;
   private pointer = { x: 0, y: 0 };
   private veil = Object.assign(document.createElement('div'), { ariaHidden: 'true' });
   private onMonitor: (rect: Rect | null) => void = () => {};
@@ -27,6 +32,7 @@ export class CameraRig {
 
   constructor(canvas: HTMLCanvasElement, machines: MachineManager, seat: THREE.Object3D) {
     this.seat = seat;
+    this.orbit = new Orbit(canvas);
     Object.assign(this.veil.style, { position: 'fixed', inset: '0', opacity: '0', pointerEvents: 'none' });
     canvas.after(this.veil);
     this.machine = machines.add(new Machine<State, 'MOVE' | 'COVER' | 'OPEN'>('camera', '카메라', 'steady', {
@@ -42,6 +48,7 @@ export class CameraRig {
       this.veil.style.opacity = dark ? '1' : '0';
     });
     addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'mouse' || this.orbit.dragging) return; // 손가락으로 끄는 것은 orbit이 맡는다
       this.pointer = { x: ev.clientX / innerWidth - 0.5, y: ev.clientY / innerHeight - 0.5 };
     });
     addEventListener('resize', () => this.resize());
@@ -53,6 +60,7 @@ export class CameraRig {
   async setShot(name: Shot, cut: Cut = 'move') {
     const id = ++this.turn;
     if (name === this.shot && !this.machine.is('covered')) return;
+    this.orbit.reset();
     const { veil } = CUTS[cut];
     if (veil && !this.still) {
       this.veil.style.background = veil;
@@ -83,12 +91,14 @@ export class CameraRig {
   update(dt: number) {
     const { camera, shift } = this;
     this.machine.update(dt);
-    const { from, to, fov } = SHOTS[this.shot];
     const front = this.shot === 'monitor';
     const tall = camera.aspect < PORTRAIT.below;
+    const framed = tall ? PORTRAIT.shots[this.shot] : undefined;
+    const { from, to, fov } = framed ?? SHOTS[this.shot];
+    this.orbit.on = ORBIT.shots.includes(this.shot);
     shift.zoom.to(front || this.still ? 0 : this.near, CAMERA.zoom.speed, dt);
     const zoom = shift.zoom.value;
-    const focus = new THREE.Vector3(...(tall && this.shot === 'seat' ? PORTRAIT.focus : to));
+    const focus = new THREE.Vector3(...to);
     const spot = new THREE.Vector3(...from);
     if (front) {
       // 모니터가 화면을 같은 비율로 채우는 거리
@@ -97,9 +107,10 @@ export class CameraRig {
       spot.x = focus.x - away;
     } else {
       focus.y += zoom * CAMERA.zoom.up;
-      if (tall) spot.sub(focus).multiplyScalar(PORTRAIT.back).add(focus);
+      if (tall && !framed) spot.sub(focus).multiplyScalar(PORTRAIT.back).add(focus);
+      this.orbit.apply(spot, focus);
       if (!this.still) {
-        const sway = fov / SHOTS.seat.fov; // 가까이 볼수록 시점이 덜 흔들린다
+        const sway = Math.min(1, fov / SHOTS.seat.fov); // 가까이 볼수록 시점이 덜 흔들린다
         spot.x += this.pointer.x * CAMERA.sway.x * sway;
         spot.y -= this.pointer.y * CAMERA.sway.y * sway;
       }

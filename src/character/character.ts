@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { VRM, VRMHumanBoneName } from '@pixiv/three-vrm';
 import type { Emotion, Gesture } from '../../shared/rules.ts';
 import { groundAt } from '../config/desk.ts';
-import { APART, BLINK, BREATH, DESK_REST, DRIFT, FADE, FOLLOW, SPEED, TALK, TOUCH } from '../config/motion.ts';
+import { APART, BLINK, BREATH, DESK_REST, DRIFT, FADE, FOLLOW, PET, SPEED, TALK, TOUCH } from '../config/motion.ts';
 import { ARMS, BROWSING, GESTURES, GRIPS, HANDS, HAND_REST, LIFTED, REST, TALK_CLIP, TYPING, type Arm, type Look, type Pose } from '../config/poses.ts';
 import { Machine } from '../core/machine.ts';
 import type { MachineManager } from '../core/manager.ts';
@@ -43,6 +43,7 @@ export class Character {
   private handed = -HAND_REST.gap; // 마지막으로 손짓한 때
   private face: Record<FaceKey, number> = { happy: 0, angry: 0, sad: 0, relaxed: 0, surprised: 0, blink: 0, smirk: 0, grin: 0, pout: 0, soft: 0 };
   private blush = 0;
+  petted = { press: 0, sway: 0 }; // 머리에 얹은 손. press는 0이나 1, sway는 손이 좌우로 벗어난 정도
   private mouth = 0;
   private clock = 0;
   private side: number; // VRM 0.x는 뼈의 축 방향이 반대다
@@ -121,7 +122,7 @@ export class Character {
     const mood = EMOTIONS[this.emotion];
     this.activity.update(dt);
     gestures.machine.update(dt);
-    gaze.update(dt, { shy: (mood.away ?? 0) > 0.4, busy: this.talking || gestures.machine.is('play') });
+    gaze.update(dt, { shy: (mood.away ?? 0) > 0.4, busy: this.talking || gestures.machine.is('play'), typing: typist.machine.is('burst', 'gap') }); // 칠 때는 키보드를, 읽을 때는 화면을 본다
     // 힐끔 볼 때도 손은 글쇠 위에 둔다
     const working = this.activity.is('working');
     typist.update(dt, working && gaze.atWork);
@@ -210,8 +211,8 @@ export class Character {
     if (gaze.held >= FOLLOW.head) p.turn.to(aim.turn, SPEED.turn, dt);
     if (gaze.held >= FOLLOW.body) p.body.to(aim.turn, SPEED.body, dt);
     if (gaze.held >= FOLLOW.chair) p.chair.to(working ? 0 : aim.chair, SPEED.chair, dt);
-    p.tilt.to(mood.tilt ?? 0, SPEED.tilt, dt);
-    p.nod.to(aim.nod + (mood.nod ?? 0), SPEED.nod, dt);
+    p.tilt.to((mood.tilt ?? 0) + this.petted.press * this.petted.sway * PET.tilt, SPEED.tilt, dt);
+    p.nod.to(aim.nod + (mood.nod ?? 0) + this.petted.press * PET.nod, SPEED.nod, dt);
     p.lean.to(pose.lean + (mood.lean ?? 0), SPEED.lean, dt);
     p.lift.to(LIFTED.includes(gestures.current) ? pose.lean * 0.8 : 0, SPEED.lean, dt);
     this.vrm.scene.rotation.y = this.front + p.chair.value;
@@ -299,14 +300,14 @@ export class Character {
     const open = this.talking ? TALK.open + TALK.swing * Math.abs(Math.sin(this.clock * 13) * Math.sin(this.clock * 5.3)) : 0;
     this.mouth = approach(this.mouth, open, FADE.mouth, dt);
     this.vrm.expressionManager?.setValue('aa', this.mouth);
-    this.blush = approach(this.blush, working ? 0 : (mood.blush ?? 0), FADE.blush, dt);
+    this.blush = approach(this.blush, working ? 0 : Math.max(mood.blush ?? 0, this.petted.press * PET.blush), FADE.blush, dt);
     this.setBlush(this.blush);
   }
 
   private target() {
     const { at } = this.gaze.look;
     if (!at) return null;
-    const scan = this.gaze.atWork ? this.typist.scan : 0;
+    const scan = this.gaze.current === 'work' ? this.typist.scan : 0;
     return this.place.seat.localToWorld(new THREE.Vector3(at[0] + scan, at[1], at[2]));
   }
 }

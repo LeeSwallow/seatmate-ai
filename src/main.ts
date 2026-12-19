@@ -11,6 +11,7 @@ import { Notebook } from './app/notebook.ts';
 import { Records } from './app/records.ts';
 import { Session } from './app/session.ts';
 import { Settings } from './app/settings.ts';
+import { Spots } from './app/spots.ts';
 import { Storyteller } from './app/storyteller.ts';
 import { TaskList } from './app/task-list.ts';
 import { View } from './app/view.ts';
@@ -21,7 +22,11 @@ import { createDialogue, type Dialogue } from './dialogue.ts';
 import { $, toast } from './dom.ts';
 import { createMusic } from './music.ts';
 import { dropStale } from './notes.ts';
-import { createScene, type Rect, type Shot, type Stage } from './scene.ts';
+import { LOADING, STEPS, type StepId } from './config/loading.ts';
+import { Pace } from './stage/pace.ts';
+import type { Report, Step } from './loading/loader.ts';
+import { loading } from './loading/screen.ts';
+import type { createScene, Rect, Shot, Stage } from './scene.ts';
 import { scenesAt } from './script.ts';
 import type { Place } from '../shared/place.ts';
 import { Voice } from './voice/voice.ts';
@@ -38,18 +43,22 @@ const SAVE_KEY = DEBUG ? 'companion-debug' : FAST ? 'companion-fast' : 'companio
 // 두 탭이 같은 기록을 서로 덮어쓰지 않도록 한 탭만 사용한다
 function claimTab() {
   if (!navigator.locks) return Promise.resolve(true);
+  // 새로고침하면 이전 화면이 닫히는 데 시간이 걸릴 수 있어 잠깐 기다려 본다
   return new Promise<boolean>((resolve) => {
-    navigator.locks.request(SAVE_KEY, { ifAvailable: true }, (lock) => {
-      resolve(Boolean(lock));
-      return lock ? new Promise(() => {}) : undefined;
-    });
+    navigator.locks
+      .request(SAVE_KEY, { signal: AbortSignal.timeout(LOADING.claim) }, () => {
+        resolve(true);
+        return new Promise(() => {});
+      })
+      .catch(() => resolve(false));
   });
 }
 
 // 3D를 쓸 수 없는 환경에서도 타이머와 대화는 동작한다
-function safeScene(machines: MachineManager, place: Place): Stage {
+function safeScene(create: typeof createScene | null, machines: MachineManager, place: Place): Stage {
   try {
-    return createScene($('stage'), machines, place);
+    if (!create) throw new Error('3D 엔진을 불러오지 못했습니다');
+    return create($('stage'), machines, place);
   } catch (error) {
     console.error(error);
     const none = () => {};
@@ -59,28 +68,46 @@ function safeScene(machines: MachineManager, place: Place): Stage {
       return { left: (innerWidth - width) / 2, top: (innerHeight - width / 1.6) / 2, width, height: width / 1.6 };
     };
     return {
-      machines, load: async () => {}, touchAt: () => null, setTheme: none, setEmotion: none, setGesture: none, setTalking: none, setWorking: none,
-      celebrate: none, setLook: none, setInset: none, setNote: none, notice: none, wear: none,
+      machines, cost: () => 0, pace: new Pace(), loadMotions: async () => {}, loadRoom: async () => {}, loadCharacter: async () => {}, prepare: async () => {}, touchAt: () => null, headAt: () => null, pet: none, hold: none, setTheme: none, setEmotion: none, setGesture: none, setTalking: none, setWorking: none,
+      celebrate: none, setLook: none, setInset: none, setNote: none, notice: none, wear: none, setRich: none, lampOn: () => false, toggleLamp: none, onSpots: none,
       setShot: async (shot: Shot) => watch(shot === 'monitor' ? middle() : null),
       onMonitor: (listener: typeof watch) => (watch = listener),
     };
   }
 }
 
-// 부품을 만들어 잇는 곳. 동작은 src/app의 각 모듈에 있다.
+const step = (id: StepId, run: (report: Report) => unknown, optional = false): Step => ({ id, ...STEPS[id], run, optional });
+
+// 무엇을 언제 불러오는지 여기서 정한다. 함께 받아도 되는 것은 한 묶음에 넣는다.
 async function open() {
   if (!(await claimTab())) {
-    $('loading-text').textContent = '다른 탭에서 이미 실행 중입니다. 해당 탭을 닫고 새로고침하세요.';
-    return;
+    return loading.fail('다른 탭에서 이미 실행 중입니다. 해당 탭을 닫고 새로고침하세요.');
   }
   const bus = new Bus<AppEvents>();
   const machines = new MachineManager();
   const records = new Records(bus, SAVE_KEY, !TEST);
-  await records.load();
-  dropStale(records.state);
+  let create: typeof createScene | null = null;
+  let app!: ReturnType<typeof assemble>;
+  const { skipped } = await loading.run([
+    [step('records', async () => {
+      await records.load();
+      dropStale(records.state);
+    }), step('engine', async () => ({ createScene: create } = await import('./scene.ts')), true)],
+    [step('room', () => (app = assemble(bus, machines, records, safeScene(create, machines, records.state.place))))],
+    [step('character', (report) => app.scene.loadCharacter(report), true), step('motions', () => app.scene.loadMotions(), true), step('furniture', (report) => app.scene.loadRoom(report), true)],
+    [step('shaders', (report) => app.scene.prepare(report), true)],
+  ]);
+  for (const [id, error] of skipped) console.error(`[loading] ${id}`, error);
+  if (skipped.has('character')) toast('캐릭터를 불러오지 못했습니다. public/character.vrm 파일을 확인하세요.');
+  loading.close();
+  document.body.dataset.ready = '';
+  if (DEBUG) console.table(loading.times);
+  await begin(app);
+}
 
+// 부품을 만들어 잇는 곳. 동작은 src/app의 각 모듈에 있다.
+function assemble(bus: Bus<AppEvents>, machines: MachineManager, records: Records, scene: Stage) {
   const { place } = records.state;
-  const scene = safeScene(machines, place);
   const voice = new Voice(machines);
   const tasks = new TaskList(records, bus);
   const session = new Session(records, tasks, bus, machines, FAST ? 1000 : 60_000);
@@ -105,6 +132,7 @@ async function open() {
   const conversation = new Conversation({ records, tasks, session, commands, talk, mic, voice, bus, machines, hour: HOUR, playing });
   const settings: Settings = new Settings({ records, scene, talk, voice, bus, hour: HOUR });
   const hud = new Hud({ records, tasks, session, talk, conversation, mic, view, scene, bus });
+  new Spots({ scene, records, settings, view, conversation, music, bus });
   const story = new Storyteller({ records, tasks, session, talk, conversation, mic, view, bus });
   bus.on('levelUp', () => scene.celebrate());
   scene.onMonitor((rect) => view.monitor.place(rect));
@@ -118,15 +146,14 @@ async function open() {
       conversation.interrupt();
       return found ? story.play(found) : Promise.reject(new Error(`없는 씬: ${id}`));
     };
-    Object.assign(window, { companion: { ...scene, voice, ids: scenesAt(place).map((x) => x.id), play } });
+    Object.assign(window, { companion: { ...scene, voice, loading, ids: scenesAt(place).map((x) => x.id), play } });
   }
   if (DEBUG) {
     const refresh = () => {
       settings.applyTheme(true);
       hud.render();
     };
-    const { openDebug } = await import('./debug.ts');
-    openDebug({ scene, play: (x) => story.play(x), say: (lines) => conversation.rehearse(lines), state: records.state, refresh });
+    void import('./debug.ts').then(({ openDebug }) => openDebug({ scene, play: (x) => story.play(x), say: (lines) => conversation.rehearse(lines), state: records.state, refresh }));
   }
 
   tasks.goal = tasks.open.find((t) => t.id === records.state.session?.taskId)?.text ?? '';
@@ -136,15 +163,11 @@ async function open() {
   if (session.mode === 'focus') void view.shoot('cut');
   hud.render();
   hud.tick();
-  try {
-    await scene.load((ratio) => ($('loading-text').textContent = `불러오는 중... ${Math.round(ratio * 100)}%`));
-  } catch (error) {
-    console.error(error);
-    toast('캐릭터를 불러오지 못했습니다. public/character.vrm 파일을 확인하세요.');
-  }
-  $('loading').classList.add('done');
-  document.body.dataset.ready = '';
+  return { records, scene, session, story, hud, view, place };
+}
 
+// 화면이 열린 뒤: 시계를 돌리고 하린이 인사한다
+async function begin({ records, session, story, hud, view, place }: ReturnType<typeof assemble>) {
   const { state } = records;
   const gap = Date.now() - (state.lastVisit ?? 0);
   const away = state.lastVisit ? Math.floor(gap / 86_400_000) : 0;
@@ -180,4 +203,7 @@ function startClock(tick: () => void, timed: { update(dt: number): void }[]) {
   };
 }
 
-void open();
+void open().catch((error: unknown) => {
+  console.error(error);
+  loading.fail('앱을 열지 못했습니다.');
+});

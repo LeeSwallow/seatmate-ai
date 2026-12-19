@@ -102,6 +102,7 @@ export function openDebug({ scene, play, say, state, refresh }: DebugApi) {
   const cuts = choices(keys(CUTS), (x) => CUTS[x].label, (x) => ((now.cut = x), write()), 'move');
   const shots = choices(keys(SHOTS), (x) => SHOTS[x].label, (x) => (void scene.setShot((now.shot = x), now.cut), write()), 'seat');
 
+  const worn = { outfit: prefs.outfit, hair: prefs.hair };
   // 표정과 몸짓을 차례로 모두 보여 준다
   let touring = 0;
   const tour = async <T extends string>(items: T[], mark: (x: T) => void, show: (x: T) => void, seconds: (x: T) => number) => {
@@ -121,7 +122,8 @@ export function openDebug({ scene, play, say, state, refresh }: DebugApi) {
       button('하트', () => scene.celebrate())),
     el('small', { textContent: '표정' }), emotions.row,
     el('small', { textContent: '몸짓' }), gestures.row,
-    el('small', { textContent: '옷차림' }), choices(CHOICES.outfit.map(([id]) => id), (x) => CHOICES.outfit.find(([id]) => id === x)![1], (x) => scene.wear(x), prefs.outfit).row,
+    el('small', { textContent: '옷차림' }), choices(CHOICES.outfit.map(([id]) => id), (x) => CHOICES.outfit.find(([id]) => id === x)![1], (x) => scene.wear({ ...worn, outfit: (worn.outfit = x) }), prefs.outfit).row,
+    el('small', { textContent: '머리 색' }), choices(CHOICES.hair.map(([id]) => id), (x) => CHOICES.hair.find(([id]) => id === x)![1], (x) => scene.wear({ ...worn, hair: (worn.hair = x) }), prefs.hair).row,
     el('small', { textContent: '시선' }), looks.row,
     el('small', { textContent: '구도' }), shots.row,
     el('small', { textContent: '전환 방법(구도를 누를 때 쓴다)' }), cuts.row,

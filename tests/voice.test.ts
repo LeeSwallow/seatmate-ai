@@ -7,7 +7,7 @@ import { EMOTION_NAMES } from '../shared/rules.ts';
 import { TONE } from '../src/config/voice.ts';
 import { MachineManager } from '../src/core/manager.ts';
 import type { Request, VoiceEngine } from '../src/voice/engine.ts';
-import { cleanText, mixRows, parseMix, splitText, toIds } from '../src/voice/text.ts';
+import { cleanText, lilt, mixRows, parseMix, splitText, toIds } from '../src/voice/text.ts';
 import { Voice, type VoiceSettings } from '../src/voice/voice.ts';
 
 const settle = () => new Promise((r) => setTimeout(r, 5));
@@ -150,4 +150,15 @@ test('서버는 정해진 모델 파일만 보낸다', async () => {
   assert.equal(await status('LICENSE'), 404);
   assert.equal(await status('onnx/none.onnx'), 404);
   server.close();
+});
+
+test('말끝만 감아 올리고, 때는 앞에서 뒤로만 간다', () => {
+  const rate = 1000;
+  const wave = Float32Array.from({ length: 3000 }, (_, i) => ((i > 1200 && i < 1500) || i > 2700 ? 0 : Math.sin(i) * 0.3)); // 말, 쉼, 말, 쉼
+  const curve = lilt(wave, rate, 0.1);
+  assert.equal(curve.length, 8);
+  assert.ok(curve.every(([at], i) => i === 0 || at >= curve[i - 1][0]));
+  assert.ok(Math.abs(curve[2][0] - 1.18) < 0.05);
+  assert.equal(Math.max(...curve.map(([, r]) => r)), 1.1);
+  assert.deepEqual(lilt(new Float32Array(3000), rate, 0.1), []);
 });
