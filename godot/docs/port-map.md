@@ -8,6 +8,7 @@
 - **화면은 여유가 많다.** 1920×1080에서 GPU가 한 장에 약 1 ms를 쓴다. 60장으로 묶어 두면 GPU의 10% 안팎이고, VRAM은 약 0.9 GB다. 나머지를 LLM과 음성에 줄 수 있다.
 - **기울어진 태블릿 화면은 된다.** 28도 누운 화면 위에서 누르기, 표시하기, 한글 입력을 확인했다.
 - **가장 큰 일은 3D가 아니라 화면 UI다.** 웹의 HTML과 CSS는 하나도 옮길 수 없어 모두 다시 만들어야 한다.
+- **사용자가 쓰던 기능은 아직 거의 앱에 없다.** 무엇이 되고 안 되는지는 [웹 기능 대조표](#웹-기능-대조표)에서 센다. 빼려는 다섯 가지는 [사용자의 확인](#뺀-기능과-사용자-확인)을 기다린다.
 - **아직 모르는 것이 하나 있다.** 한글 입력기로 조합하는 도중의 동작은 이 환경에서 시험할 수 없었다. 컴퓨터 앞에서 `tools/godot/ime-check.cmd`를 한 번 돌려 보아야 한다.
 
 ![왼쪽이 Godot, 오른쪽이 웹](images/port-map/compare.jpg)
@@ -160,6 +161,213 @@ Vulkan, MSAA 4배, 세로 동기화 끔, `seat` 구도, 배경 흐림 품질 '�
 | `server/handler.ts`, `index.ts`, `api.ts`, `metrics.ts`, `env.ts` | 서버가 없어진다. 유료 API와 비용 계산도 같이 없어진다 | 없앰 |
 | `ticker.ts` | 가려진 탭에서 느려지는 일이 없다 | 없앰 |
 
+## 웹 기능 대조표
+
+웹에서 사용자가 쓰던 기능이 Godot 앱에 있는지 한 줄씩 본다. 2026-12-22 심사의 52줄을 옮기고, 웹 코드를 다시 읽어 빠진 10줄(53~62)을 더했다. 경로와 상태는 `main`(7745899) 기준이다. **기능을 합칠 때마다 그 줄의 근거와 상태를 고친다.**
+
+| 상태 | 뜻 |
+| --- | --- |
+| 있음 | 앱을 켜서 그 기능을 쓸 수 있다 |
+| 부분 | 모듈, 자료, 에셋만 있고 앱에서는 못 쓴다. 또는 일부만 된다 |
+| 없음 | 앱에도 모듈에도 없다 |
+| 뺌(확인 대기) | 빼기로 하고 이유를 적었지만 사용자가 아직 답하지 않았다 |
+| 뺌(사용자 확인) | 사용자가 빼도 된다고 했다. 날짜와 말이 [뺀 기능](#뺀-기능과-사용자-확인)에 있다 |
+| 뺌(기능 아님) | 브라우저 때문에 넣었던 부품이라 없어져도 사용자가 잃는 것이 없다 |
+
+끝나는 조건은 두 가지이고, 둘 다 맞아야 한다([SHIP-GATE](SHIP-GATE.md)의 R4).
+
+1. **기능:** 부분, 없음, 뺌(확인 대기)이 모두 0이다. '없음'만 세면 '부분'을 놓친다.
+2. **화면:** 웹보다 못한 구도가 없다. 2026-12-23에 14시의 구도 11개와 21시의 구도 3개를 찍어 보니 아직 아니다.
+   - `tablet` 구도의 오른쪽 위에 방 밖의 검은 빈 곳이 보인다. 웹에는 없던 구도다. r2-black-void가 막고, r4-tablet-window-fix가 다시 찍어 확인한다.
+   - 창밖 하늘(줄 7), 빈 방과 책상(줄 8, 9), 밤에도 하얀 태블릿(줄 61)은 표의 그 줄에서 고친다.
+
+상태는 늘 마지막 칸에 위의 말 그대로 적고, 아래 명령으로 센다.
+
+```bash
+awk -F' *[|] *' '/^[|] [0-9]+ [|]/ { n[$(NF-1)]++; all++ } END { for (s in n) print s, n[s]; print "모두", all }' godot/docs/port-map.md
+```
+
+2026-12-23: 모두 62줄. 있음 4, 부분 27, 없음 26, 뺌(확인 대기) 4, 뺌(사용자 확인) 0, 뺌(기능 아님) 1
+
+'맡은 일'은 할 일 아이디이고, 제목은 [맡은 일 목록](#맡은-일-목록)에 있다. **정함 필요**는 그 부분을 맡은 할 일이 아직 없다는 뜻이고, [표 아래](#맡은-일이-아직-없는-것)에 모아 두었다.
+
+### 3D와 하린
+
+| # | 기능 | 웹 | Godot 근거 | 맡은 일 | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 하린 불러오기, 앉은 자세, 손끝이 책상에 닿음 | `character/*` | `game/scripts/character/*` | r8-game-integration | 있음 |
+| 2 | 표정 16가지, 눈 깜빡임, 말하는 입 | `face.ts`, `emotions.ts` | `face.gd`, `mouth.gd`, `data/emotions.json`. 찍기 도구(`tests/run.gd`)가 빠진 표정을 세어 `[face] missing []`를 찍는다. 앱은 찍지 않는다 | fb-mouth-i | 있음 |
+| 3 | 몸짓 13가지, 시선, 타자 치기 | `character/gestures`, `gaze`, `typist` | `minds.gd`, `data/poses.json` | r8-game-integration | 있음 |
+| 4 | 옷 3벌, 머리색 4가지 고르기 | `wardrobe/*`, 설정의 '하린' | `wardrobe.gd`에 모두 있지만 고르는 화면이 없어 늘 대학생룩이다 | r14-wardrobe-module, r4-settings | 부분 |
+| 5 | 외곽선, 배경 흐림, 번짐, 색, 책상 반사 | `stage/film.ts`, `gloss.ts` | `film.gd`, `gloss.gd`, `hull.gdshader` | — | 있음 |
+| 6 | 시각마다 바뀌는 빛 | `light.ts` | `daylight.gd`. 앱은 늘 14시로 켜지고, 시각은 찍기 도구의 `hour=`로만 바뀐다 | 정함 필요 | 부분 |
+| 7 | 창밖 캠퍼스 그림 | `stage/campus-view.ts` | `assets/stage/*.png`. 하늘의 구름이 네모나게 잘리고 점선이 두 줄 보인다(`window` 구도) | r1-window-sky, r4-tablet-window-fix | 부분 |
+| 8 | 세미나실 가구(의자, 방열기, 수납장, 액자, 백팩, 교탁, 벽시계, 칠판, 커튼, 화분) | `stage/classroom.ts`, `interior.ts`, `props.ts` | 앱에는 의자, 방열기, 수납장, 액자만 있다. 강의실 한 벌은 `assets/campus`에 있고 앱이 부르지 않는다 | r1-campus-room, r4-desk-props | 부분 |
+| 9 | 책상 위 소품(스탠드, 키보드, 컵, 휴대폰, 책, 필통), 하린의 쪽지가 있을 때만 놓이는 접은 쪽지 | `props.ts`, `room.ts` | 앱에는 태블릿 두 대뿐이고, 밤에는 스탠드 없이 빛만 고인다. 소품 한 벌은 `assets/desk`에 있다. 접은 쪽지도 있지만 배치표에는 늘 놓여 있다 | r1-desk-set, r4-desk-props, 정함 필요(쪽지를 치우고 놓기) | 부분 |
+| 10 | 회사 장소(방, 대본 84장면, 장소마다 따로 쌓이는 사이) | `room.ts`, `story.ts`, `shared/place.ts` | 방은 세미나실뿐이다. 회사 대본(`modules/events/data/office`)과 책상 소품(`assets/desk`의 `office`)은 있다 | places-switch, r4-places-office | 뺌(확인 대기) |
+| 11 | 배경 고르기(자동, 비, 노을, 눈)와 내리는 비·눈, 먼지 | `shared/rules.ts` THEMES, `room.ts` | `daylight.gd`가 빛만 바꾼다. 고르는 화면, 비, 눈, 먼지가 없다. 웹은 호감도로 배경을 잠갔지만 Godot은 잠그지 않는다(마켓을 잠그지 않기로 한 [DECISIONS](DECISIONS.md) 1번과 맞춘다) | r4-settings(고르기), 정함 필요(비·눈·먼지) | 부분 |
+| 12 | 단계가 오를 때 하트 | `stage/hearts.ts` | 없다 | r4-spots-petting | 없음 |
+| 13 | 끌어서 둘러보기, 휠로 다가가기, 그때 하린을 가리는 내 화면 잠깐 치우기 | `stage/orbit.ts`, `scene.ts` | 없다 | r4-camera-orbit | 없음 |
+| 14 | 구도와 넘어가는 방법, '시점' 단추 | `stage/camera.ts` | `camera_rig.gd`, `data/camera.json`. 숫자 키(개발용)로만 바뀐다 | r4-camera-orbit, r4-hud | 부분 |
+| 15 | 느려지면 화질을 낮추는 것 | `stage/pace.ts` | 없다(`scaling_3d_scale`을 쓰는 곳이 없다) | r4-loading-pace | 없음 |
+| 16 | 불러오기 화면(단계 표시, 실패 안내) | `loading/*` | 없다. 첫 장면까지 약 2초 동안 엔진 기본 그림만 보인다 | r4-loading-pace | 없음 |
+
+### 앱의 흐름
+
+| # | 기능 | 웹 | Godot 근거 | 맡은 일 | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 17 | **집중과 휴식(10/25/50분, 껐다 켜도 이어짐, 집중 중 옆모습과 큰 시계)**, 집중 중에는 마우스를 움직일 때만 나오는 단추, 그만두기 전에 '종료할까요?'로 한 번 더 묻기 | `app/session.ts`, `app/machines.ts`, `app/view.ts`, `app/hud.ts` | 없다. 태블릿의 '집중 시작'은 글자만 '멈춤'으로 바꾼다(`tablet_screen.gd`) | r4-focus-session | 없음 |
+| 18 | 할 일(오늘/예정/완료, 끌어 옮기기, 고치기, 과녁, 하린이 적은 일) | `app/task-list.ts`, `board.ts`, `tasks.ts` | `modules/tasks`에 화면과 시험이 있다. 앱의 태블릿은 저장되지 않는 세 줄이다 | r4-host-wiring, apps-mount-in-game | 부분 |
+| 19 | 캘린더(한 달, 고른 날의 일·집중·일지) | `calendar.ts` | `modules/calendar`에는 날짜 셈(`core/day_kit.gd`)과 시험 가짜뿐이다 | r10-calendar-module, r4-calendar | 없음 |
+| 20 | 일지(하루 여러 번, 날짜별, AI에 안 보냄) | `journal.ts` | `modules/notes`가 웹 일지를 가져온다. 앱 태블릿의 '일지' 칸은 저장하지 않는다 | apps-mount-in-game | 부분 |
+| 21 | 기록(집중 시간, 7일 막대)과 업적 14개 | `moments.ts`, `shared/stats.ts`, `panels.ts` | 업적 자료만 있다(`modules/events/data/moments.json`, 웹 14개와 새것 1개). 화면이 없다 | r4-stats-moments | 부분 |
+| 22 | 음악(내 폴더의 곡, 재생, 이전·다음 곡, 목록) | `music.ts`, `server/data.ts` | 없다 | music-player, 정함 필요(내 폴더의 곡) | 없음 |
+| 23 | 알림음, 빗소리, 하린이 말할 때 소리 줄이기 | `sound.ts` | 오디오 버스만 있다(`default_bus_layout.tres`) | r4-focus-session(알림음), music-player(줄이기), 정함 필요(빗소리) | 없음 |
+| 24 | 다른 창을 볼 때 끝났다고 알리기 | `app/settings.ts` | 없다 | r4-focus-session | 없음 |
+| 25 | 내 태블릿 대시보드(위젯 5개, 앱 6개, 왼쪽에 타이머·음악·대화하기) | `dashboard.ts`, `monitor.ts` | `tablet_screen.gd`의 고정된 세 칸. 날짜와 시각도 적어 둔 글자다 | r4-host-wiring(앱), 정함 필요(위젯과 왼쪽 칸) | 부분 |
+| 26 | 옆자리와 내 태블릿 오가기(M, 화살표, 오른쪽 끝 단추) | `monitor.ts`, `app/view.ts` | `monitor` 구도는 있지만 앱에서 갈 수 없다. 숫자 키는 앞의 아홉 구도까지다 | r2-tablet-view-key, r4-hud | 부분 |
+| 27 | 위쪽 표시(시각, 날짜, 사이와 하트, 쪽지 내기 전적)와 오른쪽 메뉴(시점, 대화 기록, 설정, 전체 화면) | `app/hud.ts` | 없다 | r4-hud | 없음 |
+| 28 | 아래 바(음악, 남은 휴식, 대화하기)와 하린의 화면을 누르면 열리는 오늘 할 일 판(할 일 입력, 10/25/50분, 집중 시작) | `index.html`, `app/hud.ts` | 없다 | r4-hud | 없음 |
+| 29 | 장면 속 물건 누르기(하린, 하린의 화면, 내 태블릿, 휴대폰, 스탠드, 창), 힐끔 보다 들킨 표정 | `app/spots.ts`, `app/controls.ts` | 내 태블릿 화면만 눌린다. 들킨 표정은 `minds.gd`에 상태만 있고 부르는 곳이 없다 | r4-spots-petting | 없음 |
+| 30 | 쓰다듬기, 문지르기, 볼 찌르기, 어깨 톡톡, 몸에 손대면 거절하고 1분 동안 어떤 손길도 받지 않기 | `app/petting.ts`, `app/rub.ts`, `app/storyteller.ts` `touch` | `modules/character`가 `character.pet`에 반응하지만 앱에 누르는 곳이 없다. 거절하는 대사는 `modules/events`에 있고, 1분 동안 받지 않는 것은 없다 | r4-spots-petting | 부분 |
+| 31 | 이야기(회사 84장면, 대학교 59장면, 쪽지 내기, 약속, 호감도 단계, 말 놓기, 먼저 말 걸기) | `story.ts`, `campus.ts`, `director.ts`, `app/storyteller.ts`, `notes.ts` | `modules/events`에 웹의 143장면과 새것 38개, 웹과 같은지 보는 시험(`web_parity.json`)이 있다. 앱에 안 실린다 | r4-dialogue-ui, r10-events-view | 부분 |
+| 32 | 대화창(이름표, 한 글자씩, 누를 때까지 기다림, 선택지 1~4, 자동, 속마음, 자막, 다른 창을 보는 동안 기다리기, 이야기 때 위아래 띠) | `dialogue.ts` | `main.gd`의 `say()` 한 줄 상자뿐이고, 부르는 곳은 찍기 도구다 | r4-dialogue-ui | 없음 |
+| 33 | 자유 대화(첫말 세 가지, AI가 안 될 때 이유 한 줄)와 준비된 대답 | `app/conversation.ts`, `script.ts` | 없다. 입력 칸이 없다 | r5-chat-client, r5-scripted-fallback | 없음 |
+| 34 | AI 없이 부탁 알아듣기(할 일 추가·미루기·끝내기·목록, 25분 시작, 음악 틀기) | `shared/commands.ts` | `modules/tasks/core/chat_commands.gd`가 할 일 부분만 옮겼다 | 정함 필요(집중과 음악 부탁, 대화창에 잇기) | 부분 |
+| 35 | AI 연결(웹은 Claude, Godot은 로컬 LLM), AI가 부탁을 실행하고 먼저 권한 일은 단추로 고르기 | `server/companion.ts`, `prompt.ts`, `app/conversation.ts` | `ai/llm`에 재는 도구만 있다. 앱에서 부르는 코드가 없다 | r5-llm-service, r5-chat-client, 정함 필요(부탁 실행과 권한 일) | 없음 |
+| 36 | **위험한 말에 도움받을 곳 화면** | `app/conversation.ts`, `app/view.ts` | 없다. 판정과 화면은 `fix/crisis`에서 만들고 있다. 대화 입력(33)보다 늦게 들어가면 안 된다 | crisis-godot, r4-crisis-care | 없음 |
+| 37 | 하린이 기억하는 것(메모리) 보고 지우기 | `server/data.ts`, `panels.ts` | `modules/memory`가 저장하고 꺼낸다. 화면(`ui/memory_screen.gd`)은 빈 껍데기이고 앱에 안 실린다 | memory-screen, wire-modules | 부분 |
+| 38 | 대화 기록 서랍 | `panels.ts` | 없다 | r4-dialogue-ui, r4-hud | 없음 |
+| 39 | 설정(화면, 집중, 대화, 소리, 알림, 하린의 옷·머리·목소리) | `app/settings.ts`, `prefs.ts` | 없다 | r20-settings-screen, r4-settings | 없음 |
+| 40 | 하린 목소리(AI 음성, 컴퓨터 목소리, 안 되면 글자만, 들어 보기) | `voice/*` | 없다. `Voice` 버스와 입 모양만 있다 | r7-voice-module, r4-voice-mic | 없음 |
+| 41 | 음성 대화(마이크) | `app/mic.ts`, `voice/listen.ts` | 없다 | r4-voice-mic | 없음 |
+| 42 | 저장(파일 하나, 직전 저장본, 깨진 값 살리기, 예전 판 읽기) | `store.ts`, `sync.ts`, `server/data.ts` | `modules/diagnostics/core/save_guard.gd`가 바꿔 끼우기, `.bak`, 깨진 파일 살리기를 한다. 앱은 아무것도 저장하지 않는다 | r4-host-wiring, wire-modules | 부분 |
+| 43 | 웹 기록 가져오기(새로 필요한 것) | — | 모듈마다 있다: `tasks/core/web_import.gd`, `memory/parts/web_import.gd`, `notes/core/journal_import.gd`, `events/core/migrate.gd`. 앱의 첫 실행 화면이 없고, 지난 대화 글을 옮기는 코드가 없다 | r4-web-import-first-run, 정함 필요(대화 글) | 부분 |
+| 44 | 두 번 켜서 같은 기록을 덮어쓰지 않게 막기 | `main.ts` `claimTab` | 없다 | r4-single-instance | 없음 |
+| 45 | 글쇠(Space·Enter 다음 대사, 1~4 선택, M, F, Esc 차례로 닫기, 화살표) | `app/controls.ts` | 없다. 숫자 키는 구도 바꾸기에 쓰인다(개발용) | r4-hud | 없음 |
+| 46 | 글자 크기, 유리 투명도, 그래픽(고급, 가볍게), 움직임 줄이기 | `prefs.ts`, `style.css` | `modules/theme`(글자 100~150%, 고대비, 움직임), `modules/character`(`reduce_motion`). 효과를 켜고 끄는 `main.gd`의 `feature()`는 있지만 고르는 화면이 없고, 앱의 화면은 위 설정을 따르지 않는다 | r20-settings-screen, r20-text-scale | 부분 |
+| 47 | 빠른 시간(`?fast`), 시각 정하기(`hour`) | `main.ts` | 찍기 도구(`tests/run.gd`)의 `hour=`만 | r4-dev-tools | 부분 |
+| 48 | 개발용 패널(`?debug`) | `debug.ts` | `tests/run.gd`, `modules/diagnostics/ui/dev_overlay.gd`. 앱에서 열 수 없다 | r4-dev-tools | 부분 |
+| 49 | 서버 동기화, '동기화 대기 중' 표시 | `sync.ts`, `server/*` | 서버가 없어진다 | r4-parity-doc | 뺌(확인 대기) |
+| 50 | 유료 AI의 하루 한도와 비용, 대사 평가 | `server/handler.ts`, `metrics.ts`, `scripts/eval.ts` | 로컬 LLM으로 바뀐다 | r4-parity-doc | 뺌(확인 대기) |
+| 51 | 가려진 탭에서도 시계가 가게 하는 워커 | `ticker.ts` | 앱은 브라우저 탭이 아니라서 필요 없다. 창을 가려도 시계가 가는지는 17에서 확인한다 | r4-focus-session | 뺌(기능 아님) |
+| 52 | 주소만 열면 되는 것, 휴대폰과 좁은 화면 | `style.css`(900px 이하), `config/camera.ts` PORTRAIT | 윈도우에 설치한다 | r4-parity-doc | 뺌(확인 대기) |
+| 53 | 화면 안 알림(세 개까지, 끝내기와 지우기는 8초 안에 되돌리기) | `dom.ts` | `modules/tasks`에만 되돌리기(`undo_entry`)와 알림이 있다 | r4-toasts-undo | 부분 |
+| 54 | 집중이 끝난 뒤 "다 끝났어?"라고 묻고 할 일에 체크, 한 줄 일지 칸 | `app/storyteller.ts` `askAbout`, `app/hud.ts` `jot` | 묻는 장면만 있다(`modules/events/data/*/45_flow.json`). 한 줄 일지 칸은 없다 | r4-dialogue-ui(묻기), 정함 필요(일지 칸) | 부분 |
+| 55 | 집중 중에 떠오른 일을 그 자리에서 적어 두기 | `index.html` `park`, `app/controls.ts` | `modules/tasks`의 빠른 추가(`quick_add.gd`)가 있다. 집중 화면이 없다 | 정함 필요 | 부분 |
+| 56 | 창 제목에 남은 시간 | `app/hud.ts` `tick` | 없다 | 정함 필요 | 없음 |
+| 57 | 단추를 모두 숨기고 하린만 보기 | `app/view.ts` `bare` | 없다 | 정함 필요 | 없음 |
+| 58 | 지운 글을 직전 저장본에서도 지우기, 대화 기록과 기억 한꺼번에 지우기 | `app/records.ts` `forget`, `app/notebook.ts` `bindClear` | `modules/memory`가 `purge_backup`을 부르지만 받아 줄 저장소가 없다. 일지와 대화 기록은 다루는 곳이 없다 | wire-modules, memory-screen, 정함 필요(일지·대화 기록) | 부분 |
+| 59 | 3D를 못 쓰는 컴퓨터에서도 타이머와 대화 | `main.ts` `safeScene` | 없다. Vulkan이 안 되면 어떻게 되는지 시험하지 않았다 | 정함 필요 | 없음 |
+| 60 | 화면 낭독기로 쓰기(단추 이름, 대사를 문장째 읽기) | `index.html`의 `aria-label`, `spoken` | `modules/theme`, `tasks`, `notes`, `market`의 부품에 이름이 있다. 앱의 화면과 대사에는 없다 | 정함 필요 | 부분 |
+| 61 | 밤에는 흰 화면을 낮추고, 태블릿의 배경 그림이 시각과 날씨를 따라 바뀌기 | `style.css`(`data-light`, `data-theme`), `app/settings.ts` `applyTheme` | 앱의 태블릿은 21시에도 낮과 똑같이 하얗다. 색은 `tablet_screen.gd`에, 밝기는 `screen.gdshader`에 고정돼 있고 배경 그림도 하나뿐이다. 어두운 화면은 `modules/theme`에 있지만(19시부터 7시까지) 앱이 쓰지 않는다 | r4-night-screen(밤에 낮추기), 정함 필요(배경 그림) | 부분 |
+| 62 | 서랍이나 대화창이 화면을 덮으면 하린을 남은 자리로 옮기기 | `app/view.ts` `layout`, `stage/camera.ts` `inset` | 없다. 빠르기 값만 `data/camera.json`에 있고 `camera_rig.gd`가 쓰지 않는다 | 정함 필요 | 없음 |
+
+### 맡은 일이 아직 없는 것
+
+할 일을 새로 만들거나 옆에 적은 일에 넣는다. 정해지면 표의 '맡은 일'을 고친다.
+
+| # | 무엇 | 어디에 넣으면 되는가 |
+| --- | --- | --- |
+| 줄 6 | 앱이 컴퓨터의 시각을 따라 빛을 바꾸기 | r4-host-wiring(`ctx.clock`이 생기는 곳) |
+| 줄 9 | 하린이 쪽지를 접으면 책상에 놓고, 펼치면 치우기 | r1-desk-set. `modules/events`가 `events.note`로 접힘과 펼침을 알린다 |
+| 줄 11, 23 | 내리는 비와 눈, 먼지, 빗소리 | 새 할 일 하나. 눈은 `modules/seasons`의 `snowfall.gdshader`를 고쳐 쓸 수 있다 |
+| 줄 22 | 사용자가 폴더에 넣은 곡 틀기. music-player는 앱에 든 곡(`tracks.json`)만 읽는다 | music-player |
+| 줄 25 | 태블릿 첫 화면의 위젯 5개와 왼쪽 칸 | 새 할 일. r4-host-wiring은 모듈 화면을 띄우는 데까지다 |
+| 줄 34 | "25분 시작", "음악 틀어 줘"와 대화창에 잇기 | r5-scripted-fallback |
+| 줄 35 | AI의 대답에 든 부탁(할 일 추가, 집중 시작)을 실행하고, 먼저 권한 일은 단추로 고르기 | r5-chat-client. r5-reply-guard는 틀린 부탁을 막는 데까지다 |
+| 줄 43 | 지난 대화 글 옮기기 | r4-web-import-first-run |
+| 줄 54, 55, 56 | 한 줄 일지 칸, 집중 중에 적어 두기, 창 제목의 남은 시간 | r4-focus-session |
+| 줄 57 | 단추를 모두 숨기기 | r4-hud |
+| 줄 58 | 지운 일지와 대화를 `.bak`에서도 지우기 | r4-host-wiring(`ctx.store`) |
+| 줄 59, 60 | 3D가 안 될 때, 화면 낭독기 | 할지 뺄지부터 정한다. 빼면 아래 표에 올려 사용자에게 묻는다 |
+| 줄 61 | 태블릿의 배경 그림이 아침, 노을, 밤, 비를 따라 바뀌기 | r4-night-screen. 이 일은 지금 밤에 태블릿을 어둡게 하는 데까지다. 위아래 표시와 대화창도 밤에 낮추려면 r4-hud, r4-dialogue-ui가 `theme.changed`를 따른다 |
+| 줄 62 | 화면을 덮은 만큼 하린을 옮기기 | 대화창은 r4-dialogue-ui, 서랍은 r4-hud |
+
+### 맡은 일 목록
+
+위의 두 표와 끝나는 조건에 나온 아이디의 제목이다. 2026-12-22 심사 뒤에 나눈 작은 할 일이라 [backlog.md](../../docs/backlog.md)에는 아직 없다(합친 r4-parity-doc만 있다). 새 아이디를 표에 적으면 여기에도 한 줄을 더한다. '표의 줄'에는 아직 맡은 일이 없어 그 일에 넣자고 한 줄도 들어 있다. '먼저 볼 일'은 같은 것을 맡은 다른 할 일이다. 그 일이 이미 풀었는지 보고 빠진 것만 한다. `crisis`는 backlog.md에 있다.
+
+| 아이디 | 제목 | 표의 줄 | 먼저 볼 일 |
+| --- | --- | --- | --- |
+| r1-campus-room | 본 앱의 상자 방을 강의실 배치표로 조립한 방으로 바꾸기 | 8 | — |
+| r1-desk-set | 본 앱 책상 위에 대학생 소품 한 벌 놓기 | 9 | — |
+| r1-window-sky | 창밖 하늘의 네모 조각과 점선, 네모 별 고치기 | 7 | — |
+| r2-black-void | 태블릿 구도의 검은 빈 곳 없애기 | 화면 조건 | — |
+| r2-tablet-view-key | 내 태블릿 구도로 가는 키와 단추 만들기 | 26 | — |
+| r4-calendar | 캘린더 모듈 만들기 | 19 | r10-calendar-module |
+| r4-camera-orbit | 끌어서 둘러보기와 시점 단추 넣기 | 13, 14 | — |
+| r4-crisis-care | 위험한 말에 도움받을 곳 화면 띄우기 | 36 | crisis-godot |
+| r4-desk-props | 책상 위 소품과 강의실 물건 채우기 | 8, 9 | — |
+| r4-dev-tools | 빠른 시간 모드와 개발용 패널 옮기기 | 47, 48 | — |
+| r4-dialogue-ui | 대화창 만들기(이름표, 선택지, 자동, 기록, 속마음, 자막) | 31, 32, 38, 54, 61, 62 | — |
+| r4-focus-session | 집중·휴식 타이머 옮기기 | 17, 23, 24, 51, 54, 55, 56 | — |
+| r4-host-wiring | 본 앱이 모듈을 실제로 불러 쓰게 잇기 | 6, 18, 25, 42, 58 | — |
+| r4-hud | 옆자리 화면 위 표시와 글쇠 만들기 | 14, 26, 27, 28, 38, 45, 57, 61, 62 | — |
+| r4-loading-pace | 불러오기 화면과 자동 화질 조절 넣기 | 15, 16 | — |
+| r4-night-screen | 밤에 태블릿 화면 밝기 낮추기 | 61 | — |
+| r4-parity-doc | 웹 기능 대조표를 고치고 뺀 기능을 사용자에게 알리기 | 49, 50, 52 | — |
+| r4-places-office | 회사 장소를 옮길지 뺄지 정하기 | 10 | — |
+| r4-settings | 설정 화면 만들기 | 4, 11, 39 | r20-settings-screen |
+| r4-single-instance | 앱을 두 번 켜지 못하게 막기 | 44 | — |
+| r4-spots-petting | 장면 속 물건 누르기와 쓰다듬기 옮기기 | 12, 29, 30 | — |
+| r4-stats-moments | 기록과 업적 화면 만들기 | 21 | — |
+| r4-tablet-window-fix | 태블릿 구도의 빈 곳과 창밖 하늘 조각 고치기 | 7, 화면 조건 | r2-black-void |
+| r4-toasts-undo | 화면 안 알림과 8초 되돌리기 넣기 | 53 | — |
+| r4-voice-mic | 하린 목소리와 음성 대화 붙이기 | 40, 41 | — |
+| r4-web-import-first-run | 처음 켤 때 웹 기록 가져오기 흐름 만들기 | 43 | — |
+| r5-chat-client | 성격 프롬프트를 옮기고 스트리밍 대화 클라이언트와 대화창 만들기 | 33, 35 | — |
+| r5-llm-service | 대화 AI 모듈을 만들어 앱이 llama-server를 켜고 끄게 하기 | 35 | — |
+| r5-reply-guard | 모양은 맞지만 뜻이 틀린 답을 화면과 명령에서 거르기 | 35 | — |
+| r5-scripted-fallback | AI가 꺼져 있을 때 준비된 대사로 대화하고 위기 표현을 알아듣기 | 33, 34 | — |
+| r7-voice-module | 음성 모듈 만들기: 켜고 끄기, 끄면 VRAM 비우기, 문장 단위 재생, 입 모양 | 40 | — |
+| r8-game-integration | 본 앱 캐릭터를 캐릭터 모듈로 바꾸기 | 1, 3 | — |
+| r10-calendar-module | 달력 모듈 만들기 | 19 | — |
+| r10-events-view | 이벤트 대사와 고르기를 화면에 보여 주기 | 31 | — |
+| r14-wardrobe-module | 옷장 모듈 규약 갖추기 | 4 | outfit-pipeline |
+| r20-settings-screen | 그래픽과 화면 설정 화면 만들기 | 39, 46 | — |
+| r20-text-scale | 본 앱 말풍선과 태블릿 화면에 글자 크기 150% 연결하기 | 46 | — |
+| apps-mount-in-game | 모듈들을 본 앱에 연결하기 | 18, 20 | — |
+| crisis-godot | Godot에 위기 감지와 도움 화면 만들기 | 36 | crisis |
+| fb-mouth-i | '이' 모음 입 모양을 또렷하게 하기 | 2 | — |
+| memory-screen | 기억 보기·고치기·지우기·끄기 화면 만들기 | 37, 58 | — |
+| music-player | 음악 모듈 만들기: 곡 목록, 끊기지 않게 이어 틀기, 말할 때 줄이기 | 22, 23 | — |
+| outfit-pipeline | 옷 하나를 만들고 입히고 시험하는 길 만들기(`feat/outfit-pipeline`) | 4 | — |
+| places-switch | 장소를 바꾸는 틀 만들기(세미나실, 메이드 카페, 회사) | 10 | — |
+| wire-modules | 본 앱에 기억 모듈과 진단 모듈 잇기 | 37, 42, 58 | — |
+
+### 심사표에서 고친 것
+
+- 심사표의 합계(있음 9, 부분 18, 없음 21, 뺌 4)는 표와 맞지 않았다. 심사표의 줄을 세면 있음 5, 부분 17, 없음 26, 뺌 4다.
+- 6번은 '있음'에서 '부분'으로 내렸다. 앱이 늘 14시로 켜지고 시각을 따라가지 않는다.
+- 9, 11, 42번은 '없음'에서 '부분'으로 바꿨다. 에셋, 빛, 저장 부품이 저장소에 있다. 앱에서 못 쓰는 것은 그대로다.
+- 대학교 대본은 35장면이 아니라 59장면이다(`src/campus.ts`).
+- 2026-12-23에 웹 코드를 한 번 더 읽어 61, 62번을 더하고, 9, 13, 28, 32, 33, 35, 46번에 빠져 있던 작은 동작을 보탰다. 합칠 때 심사자가 찾은 것을 17, 30번에 더 보탰다. 이 줄들의 상태는 바뀌지 않았다.
+
+## 뺀 기능과 사용자 확인
+
+아래 다섯 가지를 빼려고 한다. **사용자는 아직 하나도 확인하지 않았다.** 답을 받기 전에는 A로 일을 계속하고, 되돌릴 수 없는 일(자료 지우기)은 하지 않는다. "전부 A" 또는 "회사만 B"처럼 답하면 된다.
+
+| 표의 줄 | 뺀 것 | 웹에서 실제로 하던 일 | Godot에서는 | 잃는 것 |
+| --- | --- | --- | --- | --- |
+| 줄 10 | 회사 장소 | 방과 대본이 대학교와 다르고, 사이와 기억, 대화도 따로 쌓인다 | 세미나실만 있다. 두 번째 장소는 메이드 카페다 | 웹 대본 143장면 가운데 회사의 84장면이 쉰다. 가장 큰 손실이다 |
+| 줄 49 | 서버 동기화 | 브라우저와 이 컴퓨터의 파일에 두 번 저장하고, 서버가 꺼지면 '동기화 대기 중'을 띄웠다. 서버는 이 컴퓨터에서만 열려(`127.0.0.1`) 여러 기기가 함께 쓰는 기능은 아니었다 | 앱이 파일에 바로 저장한다 | 없다 |
+| 줄 50-1 | 유료 AI(Claude)와 하루 한도, 비용 | 로그인하거나 API 키를 넣으면 Claude에게 묻게 만들어 두었다. 하루 300번 한도와 추정 비용을 세는 코드도 있다. **성공한 호출 기록은 없다.** [기획서](../../docs/plan.md#아직-확인하지-못한-것)에 '한 번도 성공한 호출이 없다'고 적혀 있고, 이 컴퓨터의 호출 기록(`logs/ai-calls.jsonl`, 저장소에는 없다)에 남은 두 번(2026-12-19)도 로그인이 없어 실패했다. 그럴 때는 준비된 대사로 답한다 | 로컬 Gemma가 대답한다. 돈이 들지 않고 대화가 밖으로 나가지 않는다. 로컬로 바꾸는 것은 사용자가 정했다([요청 6](../../docs/requirements.md)) | 지금까지 쓰던 것으로 확인된 것은 없다. 앞으로 그래픽 카드가 약한 사람이 AI 대화를 쓸 길이 없어진다 |
+| 줄 50-2 | 대사 평가(`npm run eval`)와 호출 기록 요약(`npm run metrics`) | 만드는 사람만 쓰는 명령이고 앱 화면에는 없다. `npm run eval`은 상황 19개를 Claude에게 보내 답을 검사하며, 돌릴 때마다 돈이 든다. 돌려 본 결과는 아직 없다(기획서) | `ai/tone/eval.jsonl` 69문항을 `ai/llm/bench/bench.py`가 풀고 `ai/tone/lint.py`가 채점한다. 무료다. 웹의 두 명령은 지우지 않아 웹 버전에 그대로 남는다 | 로컬 AI의 대답을 Claude의 대답과 견주는 길. 앱을 쓰는 사람이 잃는 것은 없다 |
+| 줄 52 | 주소만 열면 되는 것, 휴대폰 | `npm start`로 연 앱은 이 컴퓨터에서만 열린다. 휴대폰에서 열 수 있던 것은 아티팩트로 올린 판([요청 39](../../docs/requirements.md))뿐이고, 준비된 대사만 나온다 | 윈도우에 설치한다. 휴대폰과 좁은 화면 배치는 없다 | 설치 없이 열기, 휴대폰에서 보기 |
+
+| 표의 줄 | A (지금 기본) | B | C | 사용자 확인 |
+| --- | --- | --- | --- | --- |
+| 줄 10 | 출시 때는 뺀다. 대본, 책상 소품, 웹에서 쌓은 회사의 사이와 기억은 지우지 않고 두었다가 방을 만들면 연다 | 출시 전에 회사 방을 만든다. 세미나실(모델 43개)만큼의 방 하나와 84장면의 말투 교정, 심사가 더 든다 | 아주 뺀다. 회사 대본을 지우고, 회사에서 쌓은 사이를 대학교에 더할지 버릴지도 정한다 | 아직 |
+| 줄 49 | 뺀다 | 저장 폴더를 고르게 해서 클라우드 폴더로 여러 컴퓨터가 이어 쓰게 한다. 웹에 없던 새 기능이다 | — | 아직 |
+| 줄 50-1 | 뺀다. 로컬 AI만 쓰고, 안 되면 준비된 대사로 이야기한다 | 원하는 사람만 자기 API 키를 넣어 Claude를 쓴다. 한도와 비용 표시, 대화가 밖으로 나간다는 안내를 다시 만든다 | — | 아직 |
+| 줄 50-2 | 뺀다. Godot의 대사는 무료 로컬 평가로만 본다. 웹의 `npm run eval`은 웹 버전에 그대로 남는다 | 유료 평가도 Godot에 옮긴다. 같은 문항을 Claude에게도 보내 로컬 AI의 대답과 견준다. 돌릴 때마다 돈이 들고, 만드는 사람에게 API 키가 있어야 한다 | — | 아직 |
+| 줄 52 | 뺀다. 웹 버전은 지금 모습으로 남겨 두고 더 고치지 않는다 | 웹 버전도 계속 같이 고친다. 새 기능을 두 번 만든다 | Godot 앱을 휴대폰으로도 내보낸다. 지금 그래픽과 로컬 AI가 휴대폰에서 도는지 아직 모른다 | 아직 |
+
+**회사를 A로 둘 때 지킬 것.** `modules/events/core/migrate.gd`는 웹 기록의 장소를 그대로 쓰고, 장소가 적혀 있지 않은 예전 기록은 회사로 읽는다. 그대로 두면 세미나실에서 회사 대본이 나온다. 웹 기록을 가져온 뒤에는 `campus`로 열고, 회사의 기록은 `bonds.office`에 남겨 둔다(r4-web-import-first-run).
+
+**답을 받으면** 위 '사용자 확인' 칸에 날짜와 사용자의 말을 그대로 적는다. A거나 회사를 C(아주 뺀다)로 정하면 대조표의 상태를 `뺌(사용자 확인)`으로, 그 밖의 답이면 `없음`으로 바꾸고 맡은 일을 적는다. 50번은 둘 다 답을 받아야 바꾼다. [요청 목록](../../docs/requirements.md)의 '사용자가 정할 것'에서도 그 줄을 고치고, 회사는 [DECISIONS.md](DECISIONS.md)에도 적는다.
+
 ## 자료로 그대로 온 것
 
 `node tools/godot/export/export.mjs`를 돌리면 웹의 소스에서 아래를 다시 뽑는다. 웹 폴더는 읽기만 한다.
@@ -183,6 +391,8 @@ Vulkan, MSAA 4배, 세로 동기화 끔, `seat` 구도, 배경 흐림 품질 '�
 
 ## 새로 만들어야 하는 것
 
+큰 갈래만 적는다. 기능마다의 상태와 맡은 일은 [웹 기능 대조표](#웹-기능-대조표)에 있다.
+
 1. **UI 전부.** 대시보드, 할 일, 캘린더, 일지, 기록, 음악, 설정, 지난 대화, 대화창, 위쪽 표시.
 2. **방의 물건.** 웹은 코드로 만든 물건이라 파일이 없다. 급하면 three.js의 `GLTFExporter`로 뽑아 임시로 놓을 수 있지만, 노멀맵도 LOD도 없으니 Blender로 새로 만드는 편이 낫다.
 3. **음성 인식.** 웹은 브라우저의 기능을 썼다.
@@ -194,7 +404,7 @@ Vulkan, MSAA 4배, 세로 동기화 끔, `seat` 구도, 배경 흐림 품질 '�
 - **UI를 만들고 고치는 속도.** CSS, 브라우저 개발자 도구, 끌어 놓기, 접근성 트리가 없다. 글자 그림자나 유리처럼 흐린 판 같은 것은 셰이더로 만들어야 한다. 화면 낭독기는 4.5부터 되지만 웹만큼 다듬어져 있지 않다.
 - **글자.** 태블릿 화면이 멀거나 비스듬하면 글자가 부서진다. `SubViewport` 그림에 밉맵이 없기 때문이다. `shaders/screen.gdshader`로 16번 나눠 읽어 줄였지만, 브라우저의 글자만큼 또렷하지는 않다. 긴 글을 읽고 쓸 때는 태블릿에 다가간 구도나 평면 창을 쓴다.
 - **한글 입력기.** 3D 화면 위의 입력 칸은 입력기 창의 자리가 어긋난다([이슈 103555](https://github.com/godotengine/godot/issues/103555), 아직 열려 있음). 시험판은 `TabletScreen._place_ime()`에서 자리를 직접 알려 준다. 실제 입력기로는 확인하지 못했다.
-- **주소만 열면 되는 편리함.** 설치가 필요하고, 휴대폰이나 다른 컴퓨터에서 열 수 없다. 이 기능을 쓰고 있었다면 웹을 남겨 두어야 한다.
+- **주소만 열면 되는 편리함.** 설치가 필요하다. 웹 서버도 이 컴퓨터에서만 열리므로, 휴대폰에서 못 열게 되는 것은 아티팩트로 올린 판뿐이다. 웹을 남길지는 [뺀 기능](#뺀-기능과-사용자-확인)의 줄 52에서 사용자가 정한다.
 - **VRM.** `.vrma` 동작 파일을 읽지 못하고, 1.0 모델의 만화풍 값이 틀리게 들어온다. 실행 중에 새 VRM을 읽으면 모양이 틀어진다는 보고도 있다(godot-vrm 이슈 157, 4.7.2). 캐릭터를 나중에 더하는 마켓을 만들려면 미리 가져와 둔 `.scn`이나 `.pck`으로 나눠 주는 편이 안전하다.
 - **배경 흐림을 마음대로 고치기.** 엔진의 흐림을 쓰므로 웹처럼 불빛만 더 크게 번지게 할 수 없다. 꼭 필요하면 `CompositorEffect`로 새로 만든다.
 
