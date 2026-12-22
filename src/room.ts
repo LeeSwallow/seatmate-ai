@@ -4,10 +4,15 @@ import type { Place } from '../shared/place.ts';
 import type { ThemeId } from '../shared/rules.ts';
 import { lightAt, mixLight, type Light } from './light.ts';
 import { MONITOR } from './config/camera.ts';
+import { BULBS, CITY_GLOW } from './config/film.ts';
 import { DESK, HER_MONITOR, KEYBOARD, MOUSE } from './config/desk.ts';
 import * as props from './props.ts';
 import { PALETTE } from './props.ts';
 import { campusView } from './stage/campus-view.ts';
+import * as classroom from './stage/classroom.ts';
+import * as interior from './stage/interior.ts';
+import { FURNITURE } from './config/furniture.ts';
+import { arrange, type Models } from './stage/furniture.ts';
 
 // 사무실이나 세미나실, 그리고 빛. 모든 물건은 같은 색상표와 같은 재질을 써서 한 작품처럼 보이게 한다.
 const WINDOW = { z: -1.6, bottom: 0.92, top: 2.45, left: -4.2, right: 3.8, pane: 1.0 };
@@ -27,14 +32,32 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
     new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(round, w / 2.01, h / 2.01, d / 2.01)), solid(color));
 
   // ---------- 방 ----------
-  put(box(11, 0.06, 6, PALETTE.floor), -0.4, -0.03, 0.6);
+  const sash = campus ? classroom.SASH : PALETTE.trim;
+  put(box(11, 0.06, 6, PALETTE.floor), -0.4, -0.031, 0.6);
+  put(interior.floorboards(11, 6), -0.4, 0, 0.6);
+  put(interior.wainscot(11, WINDOW.bottom - 0.02), -0.4, 0, WINDOW.z + 0.065);
   put(box(11, WINDOW.bottom, 0.12, PALETTE.wall), -0.4, WINDOW.bottom / 2, WINDOW.z);
   put(box(11, 0.9, 0.12, PALETTE.wall), -0.4, WINDOW.top + 0.45, WINDOW.z);
   put(box(11, 0.06, 6, PALETTE.trim), -0.4, 3.3, 1.4);
   put(box(8.4, 0.05, 0.26, PALETTE.trim), -0.2, WINDOW.bottom + 0.02, WINDOW.z + 0.1);
-  for (let x = WINDOW.left; x <= WINDOW.right + 0.01; x += WINDOW.pane) put(box(0.05, WINDOW.top - WINDOW.bottom, 0.08, PALETTE.trim), x, (WINDOW.top + WINDOW.bottom) / 2, WINDOW.z);
-  put(box(8.1, 0.035, 0.07, PALETTE.trim), -0.2, 2.02, WINDOW.z);
+  for (let x = WINDOW.left; x <= WINDOW.right + 0.01; x += WINDOW.pane) put(box(0.05, WINDOW.top - WINDOW.bottom, 0.08, sash), x, (WINDOW.top + WINDOW.bottom) / 2, WINDOW.z);
+  put(box(8.1, 0.035, 0.07, sash), -0.2, 2.02, WINDOW.z);
   put(box(0.12, 3.4, 6, PALETTE.wall), 3.9, 1.65, 1.4);
+  put(box(0.12, 3.4, 6, PALETTE.wall), -4.3, 1.65, 1.4); // 정면에서 볼 때 하린 뒤로 보이는 벽
+
+  // 창 아래에는 낮은 수납장(세미나실은 방열기), 창가에는 걷어 둔 커튼
+  if (campus) for (const x of [-0.5, -2.6]) put(classroom.radiator(1.5), x, 0, WINDOW.z + 0.17);
+  else put(interior.cabinet(1.68, 0.8, 0.3), -0.28, 0, WINDOW.z + 0.24);
+  put(interior.cabinet(1.26, 0.8, 0.3, 11), 2.3, 0, WINDOW.z + 0.24);
+  if (!campus) put(interior.tree(), -1.5, 0, WINDOW.z + 0.36).rotation.y = 0.7;
+  const breeze = { value: 0 };
+  put(interior.curtainRail(8.3), -0.2, 2.56, WINDOW.z + 0.15);
+  const curtains = [[-2.42, 0.62], [3.5, 0.56]].map(([x, width]) => {
+    const { body, material } = interior.curtain(width, 1.57, breeze);
+    put(body, x, 1.765, WINDOW.z + 0.15);
+    body.renderOrder = 4;
+    return material;
+  });
 
   // ---------- 나란히 앉은 두 자리 ----------
   // 둘 다 화면 오른쪽(+x)을 보고 앉는다. 하린은 창가 쪽이라, 고개를 돌리면 하린 너머로 창이 보인다.
@@ -42,10 +65,19 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
   const seat = new THREE.Group();
   seat.rotation.y = Math.PI / 2;
   scene.add(seat);
-  put(props.desk(1.9, 3), 0.36, 0, 0.5, seat);
-  put(props.desk(1.8, 5), -1.5, 0, 0.5, seat);
+  const table = (width: number, seed: number) => props.desk(width, seed, campus ? classroom.LECTURE_DESK : undefined);
+  put(table(1.9, 3), 0.36, 0, 0.5, seat);
+  put(table(1.8, 5), -1.5, 0, 0.5, seat);
+  if (campus) {
+    // 뒷줄. 먼저 온 사람이 가방을 두고 갔다
+    put(table(1.9, 8), 0.36, 0, -1.3, seat);
+    put(classroom.backpack(), 0.98, DESK, -1.22, seat).rotation.y = 0.5;
+    put(props.books(), 0.5, DESK, -1.28, seat).rotation.y = 0.3;
+    for (const x of [0.85, 0.05]) put(classroom.classChair(), x, 0, -1.86, seat).rotation.y = x > 0.5 ? 0.12 : -0.2;
+    put(classroom.classChair(), -1.42, 0, -0.1, seat);
+  }
   // 의자는 하린이 몸을 돌릴 때 같이 돈다
-  const chair = put(props.chair(), 0, 0, 0, seat);
+  const chair = put(campus ? classroom.classChair() : interior.chair(), 0, 0, 0, seat);
   const hers = props.harinMonitor(HER_MONITOR.width, HER_MONITOR.height, HER_MONITOR.y - DESK, campus ? props.tablet : undefined);
   put(hers.body, HER_MONITOR.x, DESK, HER_MONITOR.z, seat);
   put(props.keyboard({ accent: '#f6ccd6' }), KEYBOARD.x, DESK, KEYBOARD.z, seat);
@@ -57,10 +89,10 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
   put(props.candy(), -0.37, DESK, 0.47, seat).rotation.y = 0.5;
   put(props.candy(), -0.39, DESK, 0.515, seat).rotation.y = -0.6;
   const lampStand = props.lamp();
-  const { bulb } = lampStand;
+  const { bulb, beam } = lampStand;
   put(lampStand.body, 0.74, DESK, 0.7, seat).rotation.y = Math.PI / 2;
   // 우리 자리
-  put(props.myMonitor(MONITOR.width, MONITOR.height, MONITOR.y - DESK, campus ? props.tablet : undefined), MONITOR.x, DESK, MONITOR.z, seat);
+  const mine = put(props.myMonitor(MONITOR.width, MONITOR.height, MONITOR.y - DESK, campus ? props.tablet : undefined), MONITOR.x, DESK, MONITOR.z, seat);
   if (campus) {
     put(props.stylus(), MONITOR.x + 0.06, DESK, 0.27, seat).rotation.y = 0.5;
     put(props.can(PALETTE.teal), MONITOR.x - 0.3, DESK, 0.5, seat).rotation.y = 0.6;
@@ -70,12 +102,53 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
   }
   put(props.notebook(), -0.92, DESK, 0.4, seat).rotation.y = 0.12;
   put(props.postits(), -0.62, DESK, 0.42, seat).rotation.y = -0.2;
+  put(interior.mat(0.64, 0.25, campus ? '#5d7f86' : '#8b95ab'), -0.07, DESK, 0.435, seat);
+  // 물건이 책상에 붙어 보이게 밑에 그늘을 깐다. [x, z, 너비, 깊이, 돌린 각도]
+  const shades = [
+    [KEYBOARD.x, KEYBOARD.z, KEYBOARD.width, KEYBOARD.depth, 0], [MOUSE.x, MOUSE.z, MOUSE.width, MOUSE.depth, 0], [0.3, 0.38, 0.06, 0.06, 0],
+    [-0.34, 0.74, 0.18, 0.24, 0.12], [0.44, 0.66, 0.075, 0.075, 0], [0.27, 0.2, 0.075, 0.15, 0.2], [0.74, 0.7, 0.15, 0.15, 0],
+    [-0.92, 0.4, 0.29, 0.21, 0.12], [-0.62, 0.42, 0.055, 0.055, -0.2], [HER_MONITOR.x, HER_MONITOR.z + (campus ? 0.035 : 0.01), campus ? HER_MONITOR.width : 0.18, 0.15, 0],
+  ];
+  for (const [x, z, width, depth, turn] of shades) {
+    const spot = interior.contact(width, depth);
+    spot.position.set(x, DESK + 0.0022, z);
+    spot.rotation.z = turn;
+    seat.add(spot);
+  }
+  const office = [[0, 0, 0.62, 0.62], [-0.28, WINDOW.z + 0.24, 1.7, 0.34], [2.3, WINDOW.z + 0.24, 1.28, 0.34], [-1.5, WINDOW.z + 0.36, 0.36, 0.36]];
+  for (const [x, z, width, depth] of campus ? [[0, 0, 0.44, 0.5], office[2], [3.05, -0.95, 0.46, 0.76]] : office) {
+    const spot = interior.contact(width, depth, 0.9);
+    spot.position.set(x, 0.014, z); // 러그보다 위
+    scene.add(spot);
+  }
   // 화분과 책은 창턱에서 빛을 받는다
   put(props.plant(), 1.15, WINDOW.bottom + 0.045, WINDOW.z + 0.12);
   put(props.shelfBooks(), 1.9, WINDOW.bottom + 0.045, WINDOW.z + 0.12);
-  if (campus) put(props.blackboard(), 3.82, 1.5, 1.95).rotation.y = -Math.PI / 2;
-  else put(props.corkboard(), 3.83, 1.42, 3.05).rotation.y = -Math.PI / 2;
-  put(props.calendar(), 3.83, 1.5, -0.22).rotation.y = -Math.PI / 2;
+  if (campus) {
+    put(props.blackboard(4.2), 3.82, 1.5, 0.8).rotation.y = -Math.PI / 2;
+    const now = new Date();
+    put(classroom.clock(now.getHours() + now.getMinutes() / 60), 3.82, 2.3, -0.85).rotation.y = -Math.PI / 2;
+    put(classroom.lectern(), 3.05, 0, -0.95).rotation.y = -Math.PI / 2;
+  } else {
+    put(props.corkboard(), 3.83, 1.42, 3.05).rotation.y = -Math.PI / 2;
+    put(props.calendar(), 3.83, 1.5, -0.22).rotation.y = -Math.PI / 2;
+  }
+
+  // 창가의 작은 전구
+  const posts = Array.from({ length: Math.round(WINDOW.right - WINDOW.left) + 1 }, (_, i) => WINDOW.left + i * WINDOW.pane);
+  const string = props.bulbs(posts, BULBS);
+  put(string.body, 0, 0, WINDOW.z + 0.07);
+  string.body.traverse((o) => (o.castShadow = o.receiveShadow = false));
+  string.body.visible = !campus; // 세미나실에는 장식 전구가 없다
+  // 전구가 창가와 하린의 머리칼에 얹는 따뜻한 빛
+  const strung = [-1.3, 1.1].map((x) => {
+    const light = new THREE.PointLight(BULBS.warm, 0, 3, 1.5);
+    light.position.set(x, 1.62, WINDOW.z + 0.45);
+    scene.add(light);
+    return light;
+  });
+  let rich = false; // 밝은 빛이 번지는 화면인가
+  let lampWish: boolean | null = null; // 스탠드를 직접 켜거나 끈 경우
 
   // ---------- 빛 ----------
   const sun = new THREE.DirectionalLight();
@@ -208,7 +281,7 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
       vertexShader: 'varying vec2 p; uniform vec3 dir; void main(){ p = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position + dir * uv.y * 3.0, 1.0); }',
       fragmentShader: `varying vec2 p; uniform vec3 color; uniform float power, time;
         void main(){ float edge = smoothstep(0.0, 0.35, p.x) * smoothstep(1.0, 0.65, p.x);
-          float a = edge * pow(1.0 - p.y, 1.4) * smoothstep(0.0, 0.08, p.y) * (0.9 + 0.1 * sin(time * 0.35 + p.x * 4.0));
+          float a = edge * pow(max(0.0, 1.0 - p.y), 1.4) * smoothstep(0.0, 0.08, p.y) * (0.9 + 0.1 * sin(time * 0.35 + p.x * 4.0));
           gl_FragColor = vec4(color * a * power * 0.5, 1.0); }`,
     }),
   );
@@ -258,9 +331,7 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
   const haloCanvas = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
   const h = haloCanvas.getContext('2d')!;
   const gradient = h.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gradient.addColorStop(0, 'rgba(255,205,140,0.85)');
-  gradient.addColorStop(0.25, 'rgba(255,180,110,0.28)');
-  gradient.addColorStop(1, 'rgba(255,160,90,0)');
+  for (let i = 0; i <= 16; i++) gradient.addColorStop(i / 16, `rgba(255,${Math.round(200 - i * 2)},${Math.round(130 - i * 2)},${(0.7 * (1 - i / 16) ** 3.2).toFixed(4)})`); // 끝이 원으로 끊겨 보이지 않게 천천히 사라진다
   h.fillStyle = gradient;
   h.fillRect(0, 0, 128, 128);
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(haloCanvas), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
@@ -281,13 +352,15 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
   scene.add(drops, flakes);
 
   let now: Light = lightAt(12);
+  let shown = now; // 스탠드를 직접 켜고 끈 것까지 더한 빛
   let from = now;
   let to = now;
   let progress = 1;
   let elapsed = 0;
 
-  function apply(light: Light) {
-    now = light;
+  function apply(next: Light) {
+    now = next;
+    const light = (shown = lampWish === null ? next : { ...next, lamp: lampWish ? Math.max(next.lamp, 2.8) : 0 });
     skyUniforms.top.value.copy(light.top);
     skyUniforms.bottom.value.copy(light.bottom);
     skyUniforms.night.value = light.night;
@@ -296,7 +369,10 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
     layers[0].body.color.copy(light.city).lerp(light.bottom, 0.45);
     layers[1].body.color.copy(light.city);
     if (campus) layers.forEach((layer, i) => layer.body.color.lerp(new THREE.Color('#ffffff'), (i ? 0.55 : 0.2) * (1 - light.night))); // 나무의 제 색이 보이게
-    for (const layer of layers) layer.lights.opacity = light.night;
+    for (const layer of layers) {
+      layer.lights.opacity = light.night;
+      layer.lights.color.setScalar(rich ? CITY_GLOW : 1);
+    }
 
     const high = THREE.MathUtils.degToRad(light.sunHigh);
     const side = light.sunSide * 0.75;
@@ -313,17 +389,53 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
     room.intensity = light.roomPower;
     fill.intensity = light.fill;
     lamp.intensity = light.lamp * 0.55;
-    screen.intensity = light.screen * 0.16;
+    screen.intensity = light.screen * 0.07;
     hers.glow.emissiveIntensity = 0.42 + light.screen * 0.3;
     halo.material.opacity = Math.min(1, light.lamp / 3);
-    bulb.material.color.set('#8d8478').lerp(new THREE.Color('#ffe9c2'), Math.min(1, light.lamp / 1.5));
+    beam.uniforms.power.value = Math.min(1, light.lamp / 3) * (rich ? 0.3 : 0.16);
+    // 얇은 천은 뒤에서 오는 빛을 머금는다
+    for (const cloth of curtains) {
+      cloth.emissive.copy(light.bottom).lerp(light.sun, 0.3);
+      cloth.emissiveIntensity = Math.min(0.34, 0.05 + light.sunPower * 0.05);
+    }
+    const lit = Math.min(1, light.lamp / 1.5);
+    bulb.material.color.set('#8d8478').lerp(new THREE.Color('#ffe9c2').multiplyScalar(rich ? 3 : 1), lit);
+    for (const one of strung) one.intensity = lit * BULBS.power;
+    string.glass.color.set('#d9cdb8').lerp(new THREE.Color('#ffc887').multiplyScalar(rich ? BULBS.glow : 1), lit);
   }
   apply(now);
 
   return {
     seat,
     chair,
-    light: () => now,
+    mine,
+    light: () => shown,
+    // 받아 온 가구를 놓는다. 받지 못하면 부르지 않으며, 방은 그대로 쓸 수 있다
+    furnish(models: Models) {
+      for (const { body, shade, x, y, z } of arrange(models, FURNITURE[place])) {
+        put(body, x, y, z);
+        if (!shade) continue;
+        shade.position.set(x, 0.014, z);
+        scene.add(shade);
+      }
+    },
+    setRich(value: boolean) {
+      rich = value;
+      apply(now);
+    },
+    lampOn: () => shown.lamp > 0.3,
+    toggleLamp() {
+      lampWish = shown.lamp <= 0.3;
+      apply(now);
+    },
+    // 화면에서 누를 수 있는 물건의 자리
+    spots: {
+      tasks: seat.localToWorld(new THREE.Vector3(HER_MONITOR.x, HER_MONITOR.y + HER_MONITOR.height / 2 + 0.03, HER_MONITOR.z)),
+      mine: seat.localToWorld(new THREE.Vector3(MONITOR.x, MONITOR.y + MONITOR.height / 2 + 0.03, MONITOR.z)),
+      music: seat.localToWorld(new THREE.Vector3(0.27, DESK + 0.02, 0.2)),
+      lamp: seat.localToWorld(campus ? new THREE.Vector3(0.74, DESK + 0.4, 0.78) : new THREE.Vector3(0.74, DESK + 0.25, 0.615)), // 회사는 모니터가 갓을 가려 관절에 둔다
+      window: new THREE.Vector3(0.28, 1.46, WINDOW.z),
+    },
     setNote(there: boolean) {
       note.visible = there;
     },
@@ -344,7 +456,7 @@ export function createRoom(scene: THREE.Scene, canvas: HTMLCanvasElement, place:
       }
       dustUniforms.scale.value = canvas.height / 900 * 2;
       if (still) return;
-      rays.time.value = elapsed;
+      rays.time.value = breeze.value = elapsed;
       if (!drops.visible && !flakes.visible) return;
       dropAt.forEach((d, i) => {
         d[1] -= (drops.visible ? 6 : 0.45) * dt;

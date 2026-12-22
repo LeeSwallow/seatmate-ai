@@ -100,4 +100,5 @@ done
 | `src/story.ts`, `campus.ts`, `director.ts` | 회사 대본, 대학교 대본, 장면 고르기 |
 | `src/wardrobe/` | 옷차림 |
 | `src/room.ts`, `props.ts`, `light.ts` | 방, 소품, 시각별 빛 |
+| `public/furniture.glb` | 가구. SereinArt의 CC0 에셋을 골라 묶었다 |
 | `public/character.vrm`, `motions.json` | 캐릭터와 사람 모션. 예전 캐릭터는 `assets-src/`에 있다 |

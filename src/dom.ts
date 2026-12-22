@@ -8,8 +8,6 @@ type Elements = {
   send: HTMLButtonElement;
   setup: HTMLFormElement;
   chat: HTMLFormElement;
-  'task-quick': HTMLFormElement;
-  'task-quick-input': HTMLInputElement;
   'home-form': HTMLFormElement;
   'home-input': HTMLInputElement;
   'task-input': HTMLInputElement;

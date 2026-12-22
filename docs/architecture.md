@@ -8,9 +8,10 @@
 main.ts ── 부품을 만들어 잇는다. 동작은 없다
  ├ app/        앱의 흐름: 집중, 대화, 이야기, 화면
  ├ voice/      목소리: 방식마다 파일 하나, 고르는 일은 voice.ts
+ ├ loading/    불러오기: 순서(loader.ts)와 화면(screen.ts)
  ├ scene.ts    3D의 창구. app은 이 함수들만 부른다
  │  ├ character/  하린의 몸: 하는 일, 시선, 몸짓, 타자, 팔, 손
- │  └ stage/      카메라, 노출, 하트
+ │  └ stage/      카메라, 렌즈와 색(film), 책상 반사(gloss), 물건에 비치는 빛(ambience), 큰 가구(interior), 노출, 하트
  ├ config/     숫자와 이름: 자세, 속도, 구도
  └ core/       Machine, MachineManager, Bus, Spring
 ```
@@ -67,9 +68,72 @@ dialogue.ts → Voice(voice.ts) → VoiceEngine(engine.ts)
 - 대화창은 `say`, `prepare`, `hush`만 부르고 어떤 방식인지 모른다.
 - `prepare`는 다음 대사를 미리 만든다. 그래서 이어지는 대사는 기다림이 없다.
 - 감정별 말투는 `config/voice.ts`의 `TONE`, 음질과 속도의 균형은 `SUPERTONIC.steps`에서 고친다.
+- 목소리는 `config/voice.ts`의 `voices`에서 만든다. `style`은 섞는 비율, `lift`는 높이, `sweet`는 말끝을 감아 올리는 크기다.
 - CPU로는 대사 하나에 5초 넘게 걸려서, WebGPU가 없으면 컴퓨터 목소리로 넘어간다.
 
 **방식 추가:** `VoiceEngine`을 구현한 파일을 만들고 `prefs.ts`의 `CHOICES.engine`과 `voice.ts`의 `ENGINES`에 한 줄씩 넣는다.
+
+## 옷장
+
+```
+scene.wear({ outfit, hair }) → Wardrobe(wardrobe.ts)
+                                ├ 옷: outfits/*.ts 가 paint.ts 의 도구로 그린다 (atlas.ts 가 그림의 점이 몸의 어디인지 알려 준다)
+                                └ 머리 색: hair.ts 의 dye
+```
+
+- 모델 파일은 그대로 두고 재질의 그림만 새로 그린다. 어느 재질이 어느 자리인지는 `wardrobe.ts`의 `SLOTS`가 재질 이름으로 가린다.
+- 몸 그림에는 머리카락 밑의 두피도 들어 있다. 몸에 칠하는 속옷은 `paint.ts`의 `TORSO` 안에서만 칠한다.
+
+| 하고 싶은 것 | 고칠 곳 |
+|---|---|
+| 옷 추가 | `wardrobe/outfits/`에 파일을 만들고 `outfits/index.ts`의 `OUTFITS`에 한 줄 |
+| 머리 색 추가 | `wardrobe/hair.ts`의 `HAIRS`에 한 줄 |
+| 꾸밀 자리 추가(신발, 눈 등) | `SLOTS`에 재질 이름을 넣고 `Style`과 `wear`에 그릴 방법을 더한다. 선택지는 `prefs.ts`의 `CHOICES`와 `index.html`의 `data-pref`에 한 줄씩 |
+
+`OUTFITS`와 `HAIRS`에 넣은 것은 설정 화면과 디버그 패널에 저절로 나타난다.
+
+## 만지기
+
+- `app/petting.ts`: 머리 위에서는 손바닥, 볼과 어깨 위에서는 손가락이 커서 대신 나타난다. 머리를 누른 채 문지르면 쓰다듬는다. 볼과 어깨, 머리를 한 번 누르는 것은 전과 같이 클릭이다.
+- `app/rub.ts`: 방향을 바꿔 쓸어 준 횟수를 센다. 화면과 상관없는 계산이라 따로 두고 테스트한다.
+- 누르고 있는 동안 `scene.pet`이 하린의 고개를 손 쪽으로 숙이고, `scene.hold`가 둘러보기를 멈춘다.
+- 길이와 횟수, 고개가 움직이는 크기는 `config/motion.ts`의 `PET`에서 고친다.
+
+## 불러오기
+
+무엇을 언제 불러오는지는 `main.ts`의 `open()` 한 곳에서 정한다. 같은 묶음은 함께, 묶음끼리는 차례로 한다.
+
+| 순서 | 하는 일 | 잰 시간(개발 서버) |
+|---|---|---|
+| 1 | 기록, 3D 엔진 | 0.1초 안쪽 |
+| 2 | 방과 소품 | 약 0.2초 |
+| 3 | 하린(15.3MB), 동작, 가구(0.2MB) | 약 1초. 인터넷으로 받으면 가장 길다 |
+| 4 | 빛과 그림자: 셰이더를 만들고 구도 다섯 개를 미리 그린다 | 0.5~0.7초 |
+
+| 장면이 바뀌는 때 | 로딩 화면 | 이유 |
+|---|---|---|
+| 앱을 열 때, 장소를 옮길 때 | 띄운다 | 방과 대본이 모두 바뀐다 |
+| 그래픽 설정을 바꿀 때 | 띄운다 | 셰이더를 다시 만드는 동안 화면이 멈춘다 |
+| 구도, 시각, 날씨, 옷을 바꿀 때 | 띄우지 않는다 | 미리 준비해 두어 바로 바뀐다 |
+| AI 음성 | 위쪽에 작게 | 뒤에서 불러오며, 그동안 앱을 쓸 수 있다 |
+
+**불러올 것 추가:** `config/loading.ts`의 `STEPS`에 이름과 무게를 넣고, `open()`의 알맞은 묶음에 `step(...)`을 넣는다. 다른 곳에서 덮어야 하면 `loading.during(제목, 묶음)`을 부른다. 콘솔의 `companion.loading.times`에서 걸린 시간을 본다.
+
+## 가구
+
+받아 온 가구의 자리와 색은 `config/furniture.ts`의 표 하나에 있다. 줄을 더하거나 숫자를 고치면 된다. `stage/furniture.ts`가 모델을 다른 소품과 같은 재질과 외곽선으로 바꾼다. 파일을 받지 못하면 가구 없이 앱이 열린다.
+
+`public/furniture.glb`는 [SereinArt Bedroom Furniture](https://sereinart.itch.io/bedroom-furniture) 무료판(CC0, 52MB)에서 쓸 것만 골라 묶은 것이다. 다른 가구를 더하려면 `scripts/pack-furniture.py`의 `MODELS`에 이름을 넣고 다시 묶는다.
+
+```bash
+python3 -I scripts/pack-furniture.py FreeBedroomProps.zip public/furniture.glb
+```
+
+대학교 세미나실의 물건(합판 의자, 강의 책상, 백팩, 교탁, 방열기)은 `stage/classroom.ts`에서 코드로 만든다. 받아 온 가구는 쓰지 않으므로 파일도 받지 않는다.
+
+## 화면 느낌
+
+배경 흐림, 빛 번짐, 색, 책상 반사, 전구의 세기는 모두 `config/film.ts`에 있다. 화면이 느려지면 `stage/pace.ts`가 해상도와 반사를 네 단계로 줄이고, 여유가 생기면 되돌린다. 설정의 '그래픽'에서 '가볍게'를 고르면 효과를 모두 끈다.
 
 ## 자주 하는 일
 
@@ -83,7 +147,7 @@ node scripts/retarget.ts public/character.vrm 기준자세.glb public/motions.js
 
 캐릭터를 바꾸면 뼈의 방향이 달라지므로 이 명령을 다시 실행한다.
 
-**구도 추가:** `config/camera.ts`의 `SHOTS`. **장면 추가:** [장면 만드는 법](interaction-design.md).
+**구도 추가:** `config/camera.ts`의 `SHOTS`. 세로 화면은 `PORTRAIT`, 둘러보는 범위는 `ORBIT`이고 움직임은 `stage/orbit.ts`에 있다. **장면 추가:** [장면 만드는 법](interaction-design.md).
 
 **하린이 할 수 있는 일 추가:** `shared/commands.ts`에 종류를 넣으면 타입 검사가 나머지 고칠 곳(`app/commands.ts`, `story.ts`)을 알려 준다.
 

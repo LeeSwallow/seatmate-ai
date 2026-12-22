@@ -40,10 +40,10 @@ export class Gaze {
     return LOOKS[this.machine.is('drift') && this.current === this.restAt && !this.directed ? 'user' : this.current];
   }
 
-  update(dt: number, { shy, busy }: { shy: boolean; busy: boolean }) {
+  update(dt: number, { shy, busy, typing = false }: { shy: boolean; busy: boolean; typing?: boolean }) {
     if (busy && this.machine.is('drift')) this.machine.send('FACE'); // 말하거나 몸짓하는 동안은 딴 데를 보지 않는다
     if (!(busy && this.machine.is('meet'))) this.machine.update(dt);
-    const wanted = this.machine.is('screen') ? 'work' : (this.directed ?? (shy ? 'away' : this.machine.is('drift') ? this.restAt : 'user'));
+    const wanted = this.machine.is('screen') ? (typing ? 'keys' : 'work') : (this.directed ?? (shy ? 'away' : this.machine.is('drift') ? this.restAt : 'user'));
     this.held = wanted === this.current ? this.held + dt : 0;
     this.current = wanted;
   }

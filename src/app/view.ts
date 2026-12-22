@@ -1,8 +1,9 @@
 import type { Bus } from '../core/bus.ts';
 import type { MachineManager } from '../core/manager.ts';
 import type { Dialogue } from '../dialogue.ts';
-import { $, $$, holdToastsWhile, iconButton, notify } from '../dom.ts';
+import { $, $$, holdToastsWhile, iconButton, label, notify } from '../dom.ts';
 import { createMonitor, type App } from '../monitor.ts';
+import { ANGLES, SHOTS, type Angle } from '../config/camera.ts';
 import type { Cut, Shot, Stage } from '../scene.ts';
 import type { AppEvents } from './events.ts';
 import { controlsMachine, viewMachine } from './machines.ts';
@@ -19,6 +20,7 @@ export class View {
   readonly controls; // 집중 중에는 마우스를 움직일 때만 조작 버튼이 나온다
   readonly monitor;
   lastKey = 0; // 모니터에서 마지막으로 글자를 친 때
+  private angle: Angle = 'seat'; // 평소에 하린을 보는 시점
   private opener: HTMLElement | null = null;
   private p: Parts;
 
@@ -36,6 +38,7 @@ export class View {
         this.closeDrawers();
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       }
+      if (to !== 'seat') this.plan(false);
       this.monitor.turn(to === 'monitor');
       bus.emit('change');
       if (from !== 'monitor' || to === 'monitor') return;
@@ -48,15 +51,17 @@ export class View {
       document.body.toggleAttribute('data-awake', to === 'awake');
     });
 
+    this.nameAngle();
     bus.on('focusStart', () => {
       this.closeDrawers();
+      this.plan(false);
       if (!this.onMonitor) void this.shoot('fade');
       $('session').focus({ preventScroll: true });
       this.wake();
     });
     bus.on('focusQuit', () => {
       void this.shoot('move');
-      $('start').focus({ preventScroll: true });
+      document.querySelector<HTMLElement>('[data-spot=tasks]')?.focus({ preventScroll: true });
     });
     // 낮에는 빛이 번지며 돌아온다. 밤에는 하얀 화면이 눈부시니 어두워졌다 밝아진다
     bus.on('focusDone', () => this.onMonitor || void this.shoot(document.body.dataset.light === 'night' ? 'fade' : 'light'));
@@ -100,7 +105,28 @@ export class View {
   // 이야기가 없을 때의 구도. 좁은 화면에서는 고개를 돌리지 않고 모니터를 전체 화면으로 연다
   get home(): Shot {
     if (this.onMonitor && !NARROW.matches) return 'monitor';
-    return this.p.session.mode === 'focus' ? 'profile' : 'seat';
+    return this.p.session.mode === 'focus' ? 'profile' : this.angle;
+  }
+  // 시점을 차례로 바꾼다
+  nextAngle() {
+    this.angle = ANGLES[(ANGLES.indexOf(this.angle) + 1) % ANGLES.length];
+    this.nameAngle();
+    void this.shoot('move');
+  }
+  private nameAngle() {
+    label($('angle'), `시점 바꾸기, 지금은 ${SHOTS[this.angle].label}`, `시점: ${SHOTS[this.angle].label}`);
+  }
+
+  // 할 일과 뽀모도로를 적는 판. 장면 속 화면을 누르면 열린다
+  get planning() {
+    return 'plan' in document.body.dataset;
+  }
+  plan(open = !this.planning) {
+    if (open === this.planning) return;
+    if (open) this.closeDrawers();
+    document.body.toggleAttribute('data-plan', open);
+    if (open && !NARROW.matches) $('goal').focus({ preventScroll: true }); // 좁은 화면에서는 글쇠판이 하린을 가린다
+    this.p.bus.emit('change');
   }
   // 무언가 적고 있으면 끼어들지 않는다
   get writing() {
@@ -158,6 +184,7 @@ export class View {
     const covered = { right: 0, bottom: 0 };
     if (drawer && !NARROW.matches) covered.right = drawer.offsetWidth;
     else if (drawer) covered.bottom = 130; // 다 옮기면 얼굴이 화면 위로 나가 버린다
+    else if (this.planning && NARROW.matches) covered.bottom = Math.min($('task-card').offsetHeight, 260);
     else if (this.p.talk().form === 'box') covered.bottom = NARROW.matches ? 150 : 90;
     document.documentElement.style.setProperty('--covered', `${covered.right}px`);
     document.body.toggleAttribute('data-drawer', Boolean(drawer));

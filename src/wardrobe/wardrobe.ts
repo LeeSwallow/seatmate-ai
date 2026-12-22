@@ -1,30 +1,40 @@
 import * as THREE from 'three';
 import type { VRM } from '@pixiv/three-vrm';
 import { createAtlas, type Atlas, type Piece } from './atlas.ts';
-import { LOOKS_WORN, type Look, type Outfit, type Spot } from './looks.ts';
+import { HAIRS, dye, type Hair } from './hair.ts';
+import { OUTFITS, type Outfit } from './outfits/index.ts';
+import type { Look, Spot } from './paint.ts';
+
+// 꾸밀 수 있는 자리. 재질 이름으로 모델의 어느 부분인지 가린다. 자리를 늘리려면 여기에 한 줄 넣고 wear에서 그릴 방법을 정한다
+const SLOTS = { top: /Tops/, bottom: /Bottoms/, body: /Body.*SKIN/, hair: /_HAIR/ };
+type Slot = keyof typeof SLOTS;
+// 옷감 그림의 크기. 적지 않은 자리는 원래 그림의 크기를 쓴다
+const SIZE: Partial<Record<Slot, number>> = { top: 1536, bottom: 1024, body: 2048 };
+// 무엇을 입고 어떻게 꾸몄는가
+export type Style = { outfit: Outfit; hair: Hair };
 
 type Dressed = THREE.Material & { map: THREE.Texture | null; shadeMultiplyTexture?: THREE.Texture | null };
-type Cloth = { part: keyof Look; materials: Dressed[]; pieces: Piece[]; original: THREE.Texture };
-const PARTS: [keyof Look, RegExp][] = [['top', /Tops/], ['bottom', /Bottoms/], ['body', /Body.*SKIN/]];
-const SIZE: Record<keyof Look, number> = { top: 1536, bottom: 1024, body: 2048 };
+// 그림 한 장과 그 그림을 쓰는 재질들. pieces는 그림의 점이 몸의 어디인지 알아야 하는 자리(옷)만 읽는다
+type Cloth = { slot: Slot; materials: Dressed[]; pieces: Piece[]; original: THREE.Texture };
+type Draw = (data: Uint8ClampedArray, width: number) => void;
 
-// 옷장. 모델 파일은 그대로 두고, 옷감 그림만 새로 그려 갈아입힌다. 한 번 그린 옷은 남겨 두고 다시 쓴다.
+// 옷장. 모델 파일은 그대로 두고, 그림만 새로 그려 갈아입힌다. 한 번 그린 그림은 남겨 두고 다시 쓴다.
 export class Wardrobe {
   private cloths: Cloth[] = [];
   private atlases = new Map<Cloth, Atlas>();
   private drawn = new Map<string, THREE.Texture>();
-  private worn: Outfit = 'cardigan';
 
   constructor(vrm: VRM) {
     const front = vrm.meta.metaVersion === '0' ? -1 : 1; // VRM 0.x 모델은 뒤쪽(-z)을 보고 서 있다
     vrm.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       for (const material of [o.material].flat() as Dressed[]) {
-        const part = PARTS.find(([, name]) => name.test(material.name))?.[0];
-        if (!part || !material.map) continue;
-        let cloth = this.cloths.find((c) => c.part === part);
-        if (!cloth) this.cloths.push((cloth = { part, materials: [], pieces: [], original: material.map }));
+        const slot = (Object.keys(SLOTS) as Slot[]).find((name) => SLOTS[name].test(material.name));
+        if (!slot || !material.map) continue;
+        let cloth = this.cloths.find((c) => c.original === material.map);
+        if (!cloth) this.cloths.push((cloth = { slot, materials: [], pieces: [], original: material.map }));
         if (!cloth.materials.includes(material)) cloth.materials.push(material);
+        if (slot === 'hair') continue;
         const { position, normal, uv } = o.geometry.attributes;
         const index = o.geometry.index!.array;
         if (!cloth.pieces.some((p) => p.index === index)) cloth.pieces.push({ position: read(position, 3), normal: read(normal, 3, front), uv: read(uv, 2), index });
@@ -32,32 +42,48 @@ export class Wardrobe {
     });
   }
 
-  wear(outfit: Outfit) {
-    if (outfit === this.worn) return;
-    this.worn = outfit;
-    const look = LOOKS_WORN[outfit];
-    for (const cloth of this.cloths) {
-      const texture = look ? this.draw(cloth, look, outfit) : cloth.original;
+  wear({ outfit, hair }: Style) {
+    const { look } = OUTFITS[outfit];
+    const { color } = HAIRS[hair];
+    this.cloths.forEach((cloth, i) => {
+      const { slot } = cloth;
+      const texture =
+        slot === 'hair'
+          ? color ? this.draw(cloth, `${i}-${hair}`, (data) => dye(data, color)) : cloth.original
+          : look ? this.draw(cloth, `${i}-${outfit}`, (data, size) => this.paint(cloth, look[slot], data, size)) : cloth.original;
       for (const material of cloth.materials) {
+        if (material.map === texture) continue;
         material.map = texture;
         if (material.shadeMultiplyTexture) material.shadeMultiplyTexture = texture;
       }
-    }
+    });
   }
 
-  private draw(cloth: Cloth, look: Look, outfit: Outfit): THREE.Texture {
-    const key = `${outfit}-${cloth.part}`;
+  // 원래 그림 위에 새로 그린다
+  private draw(cloth: Cloth, key: string, draw: Draw): THREE.Texture {
     const made = this.drawn.get(key);
     if (made) return made;
-    const size = SIZE[cloth.part];
-    const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
+    const image = cloth.original.image as CanvasImageSource & { width: number; height: number };
+    const width = SIZE[cloth.slot] ?? image.width;
+    const height = SIZE[cloth.slot] ?? image.height;
+    const canvas = Object.assign(document.createElement('canvas'), { width, height });
     const g = canvas.getContext('2d', { willReadFrequently: true })!;
-    g.drawImage(cloth.original.image as CanvasImageSource, 0, 0, size, size);
-    const picture = g.getImageData(0, 0, size, size);
-    const { data } = picture;
+    g.drawImage(image, 0, 0, width, height);
+    const picture = g.getImageData(0, 0, width, height);
+    draw(picture.data, width);
+    g.putImageData(picture, 0, 0);
+    // clone()은 원래 그림과 저장 공간을 함께 쓰므로 새로 만든다
+    const { flipY, colorSpace, wrapS, wrapT, channel } = cloth.original;
+    const texture = Object.assign(new THREE.CanvasTexture(canvas), { flipY, colorSpace, wrapS, wrapT, channel, anisotropy: 8 });
+    this.drawn.set(key, texture);
+    return texture;
+  }
+
+  // 옷감: 그림의 점마다 몸의 어디인지 보고 색을 정한다
+  private paint(cloth: Cloth, painter: Look[keyof Look], data: Uint8ClampedArray, size: number) {
     let atlas = this.atlases.get(cloth);
     if (!atlas) this.atlases.set(cloth, (atlas = createAtlas(cloth.pieces, size)));
-    const folds = cloth.part === 'top' ? foldsOf(data, size) : null;
+    const folds = cloth.slot === 'top' ? foldsOf(data, size) : null;
     const spot: Spot = { x: 0, y: 0, z: 0, side: 0, front: true, u: 0, v: 0, light: 1 };
     for (let i = 0; i < size * size; i++) {
       const x = atlas.at[i * 4];
@@ -70,16 +96,10 @@ export class Wardrobe {
       spot.u = (i % size) / size;
       spot.v = i / size / size;
       spot.light = folds ? folds[i] : 1;
-      const paint = look[cloth.part](spot);
-      if (!paint) continue;
-      for (let k = 0; k < 4; k++) data[i * 4 + k] = paint[k] * 255;
+      const color = painter(spot);
+      if (!color) continue;
+      for (let k = 0; k < 4; k++) data[i * 4 + k] = color[k] * 255;
     }
-    g.putImageData(picture, 0, 0);
-    // clone()은 원래 그림과 저장 공간을 함께 쓰므로 새로 만든다
-    const { flipY, colorSpace, wrapS, wrapT, channel } = cloth.original;
-    const texture = Object.assign(new THREE.CanvasTexture(canvas), { flipY, colorSpace, wrapS, wrapT, channel, anisotropy: 8 });
-    this.drawn.set(key, texture);
-    return texture;
   }
 }
 

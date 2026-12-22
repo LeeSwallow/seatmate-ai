@@ -1,11 +1,15 @@
 // Supertonic 3. 이 컴퓨터 안에서 목소리를 만든다. 대사는 밖으로 나가지 않는다.
 import { SUPERTONIC } from '../config/voice.ts';
 import { playVoice } from '../sound.ts';
+import { lilt } from './text.ts';
 import { type Request, type Speech, type VoiceEngine } from './engine.ts';
 import type { Ask, Job, Tell } from './supertonic.worker.ts';
 
 type Wave = { wave: Float32Array<ArrayBuffer>; rate: number } | null;
 type Making = { id: number; wave: Promise<Wave>; resolve: (wave: Wave) => void; done: boolean };
+
+// 예전에 고른 목소리가 목록에서 빠졌으면 첫 번째를 쓴다
+const voiceOf = (id: string) => SUPERTONIC.voices.find((v) => v.id === id) ?? SUPERTONIC.voices[0];
 
 export class SupertonicVoice implements VoiceEngine {
   private worker: Worker | null = null;
@@ -27,7 +31,7 @@ export class SupertonicVoice implements VoiceEngine {
         else if (data.type === 'ready') resolve();
         else this.receive(data);
       };
-      this.ask({ type: 'load', base: new URL(base, location.href).href, lang, steps, longest, pause, warm: '안녕하세요.', voice: voices[0].id });
+      this.ask({ type: 'load', base: new URL(base, location.href).href, lang, steps, longest, pause, warm: '안녕하세요.', voice: voices[0].style });
     });
   }
 
@@ -50,7 +54,9 @@ export class SupertonicVoice implements VoiceEngine {
     this.halt = finish;
     void making.wave.then((made) => {
       if (!made || turn !== this.turn) return finish();
-      const sound = playVoice(made.wave, made.rate * request.pitch, request.volume);
+      const { lift, sweet } = voiceOf(request.voice);
+      const rate = made.rate * request.pitch * lift;
+      const sound = playVoice(made.wave, rate, request.volume, sweet ? lilt(made.wave, rate, sweet) : []);
       this.halt = sound.stop;
       started.resolve();
       void sound.ended.then(finish);
@@ -77,7 +83,8 @@ export class SupertonicVoice implements VoiceEngine {
 
   private make({ text, tone, voice, rate, pitch }: Request): Making {
     // 높은 소리는 빨리 틀어서 낸다. 그만큼 느리게 만들어 두면 말 빠르기는 그대로다
-    const job: Job = { text, voice, speed: (SUPERTONIC.speed * tone.speed * rate) / pitch, tag: tone.tag };
+    const { style, lift } = voiceOf(voice);
+    const job: Job = { text, voice: style, speed: (SUPERTONIC.speed * tone.speed * rate) / (pitch * lift), tag: tone.tag };
     const key = JSON.stringify(job);
     const known = this.made.get(key);
     if (known) return known;

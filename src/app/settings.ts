@@ -1,8 +1,10 @@
-import { openedLevel, type Place } from '../../shared/place.ts';
+import { openedLevel, PLACES, type Place } from '../../shared/place.ts';
 import { THEMES, timeOfDay, type ThemeId } from '../../shared/rules.ts';
 import type { Bus } from '../core/bus.ts';
 import type { Dialogue } from '../dialogue.ts';
+import { STEPS } from '../config/loading.ts';
 import { $, $$, toast } from '../dom.ts';
+import { loading } from '../loading/screen.ts';
 import { renderPlaces, renderSegments, renderThemes } from '../panels.ts';
 import { prefs, setPref, type Prefs } from '../prefs.ts';
 import type { Stage } from '../scene.ts';
@@ -18,6 +20,7 @@ type Parts = { records: Records; scene: Stage; talk: Dialogue; voice: Voice; bus
 // 창밖 분위기, 소리, 알림처럼 사용자가 고르는 것들
 export class Settings {
   private p: Parts;
+  private graphics = '';
 
   constructor(parts: Parts) {
     this.p = parts;
@@ -56,7 +59,9 @@ export class Settings {
 
   change<K extends keyof Prefs>(name: K, value: Prefs[K]) {
     setPref(name, value);
-    this.applyPrefs();
+    // 그래픽을 바꾸면 셰이더를 다시 만드느라 화면이 멈추므로 덮어 두고 한다
+    if (name === 'graphics') void loading.during('그래픽', [[{ id: 'shaders', ...STEPS.shaders, optional: true, run: (report) => (this.applyPrefs(), this.p.scene.prepare(report)) }]]);
+    else this.applyPrefs();
     if (name === 'auto' && value) this.p.talk.press();
     this.p.bus.emit('change');
   }
@@ -66,11 +71,12 @@ export class Settings {
     visit(this.state, place);
     this.p.records.save();
     setPref('outfit', place);
-    location.reload();
+    void loading.move(PLACES.find((p) => p.id === place)!.name);
   }
 
   private applyPrefs() {
-    this.p.scene.wear(prefs.outfit);
+    this.p.scene.wear({ outfit: prefs.outfit, hair: prefs.hair });
+    if (this.graphics !== prefs.graphics) this.p.scene.setRich((this.graphics = prefs.graphics) === 'rich');
     const { documentElement: root } = document;
     root.dataset.text = prefs.text;
     root.dataset.glass = prefs.glass;
@@ -82,6 +88,7 @@ export class Settings {
   // 목소리를 불러오는 동안에도, 다른 것으로 바뀐 뒤에도 지금 상태를 글로 알려 준다
   private renderVoice() {
     const { voice } = this.p;
+    loading.aside('AI 음성', this.state.voice && voice.machine.is('loading') ? voice.progress : null);
     const { options, chosen, using } = voice;
     const select = $('voice-name');
     const ids = options.map((v) => v.id).join();
