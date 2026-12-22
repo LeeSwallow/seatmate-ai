@@ -236,12 +236,67 @@ func test_typing() -> void:
 	check(view.doc.blocks.size() == 1 and view.doc.blocks[0].text == "중간고사 범위", "친 글이 들어간다")
 	type("e")
 	check(view.mode == PageView.Mode.TEXT, "치는 동안에는 단축키가 듣지 않는다")
-	key(KEY_ESCAPE)
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	root.push_input(esc, true)
+	check(root.is_input_handled(), "글을 끝내는 Esc는 바깥 화면까지 가지 않는다")
 	await process_frame
 	check(not view.is_editing(), "Esc로 끝낸다")
 	var b: Dictionary = view.doc.blocks[0]
+	check(b.text == "중간고사 범위e", "Esc 바로 앞에 친 글자까지 남는다")
 	near(fposmod(TextLayout.baseline(b, 0) - 240.0, 80.0), 80.0 * TextLayout.SIT, 0.5, "글이 줄 위에 앉는다")
+	key(KEY_Z, true)
+	check(view.doc.blocks.is_empty(), "이어서 친 글은 한 번에 되돌린다")
+	key(KEY_Z, true, true)
+	check(view.doc.blocks.size() == 1 and view.doc.blocks[0].text == "중간고사 범위e", "다시 하면 마지막 글자까지 돌아온다")
+	await test_typing_ends()
 	key(KEY_1)
+
+
+## 고돗은 친 글을 프레임 끝에 미뤄 알린다. 치자마자 어떻게 끝내든 글을 잃거나 오류가 나면 안 된다.
+func test_typing_ends() -> void:
+	var tap := func(p: Vector2) -> void:
+		button(at(p), true)
+		button(at(p), false)
+	var texts := func() -> Array:
+		return view.doc.blocks.map(func(one: Dictionary) -> String: return one.text)
+	tap.call(Vector2(500, 700))
+	check(view.is_editing(), "있던 글을 다시 연다")
+	var steps: int = view.doc._undo.size()
+	key(KEY_ESCAPE)
+	await process_frame
+	check(view.doc._undo.size() == steps, "고치지 않고 끝내면 되돌릴 일이 늘지 않는다")
+	tap.call(Vector2(500, 700))
+	type("!")
+	tap.call(Vector2(500, 1100))
+	await process_frame
+	check(view.is_editing() and texts.call() == ["중간고사 범위e!"], "치자마자 다른 자리를 눌러도 남는다")
+	type("둘째 글")
+	screen.set_mode(PageView.Mode.TEXT)
+	await process_frame
+	check(not view.is_editing() and texts.call() == ["중간고사 범위e!", "둘째 글"], "치자마자 도구를 눌러도 남는다")
+	tap.call(Vector2(500, 1100))
+	type("?")
+	view.undo()
+	await process_frame
+	check(texts.call() == ["중간고사 범위e!", "둘째 글"], "치자마자 되돌리면 방금 친 것만 사라진다")
+	var id: String = screen.page_id
+	tap.call(Vector2(500, 1100))
+	type("끝")
+	screen.open_page(demo.module.library.add_page(screen.book_id, {"template": "ruled"}))
+	await wait(0.2)
+	screen.open_page(id)
+	await wait(0.2)
+	view.fit()
+	check(texts.call() == ["중간고사 범위e!", "둘째 글끝"], "치자마자 다른 페이지로 넘겨도 저장된다")
+	screen.set_mode(PageView.Mode.TEXT)
+	tap.call(Vector2(500, 1100))
+	key(KEY_A, true)
+	key(KEY_BACKSPACE)
+	key(KEY_ESCAPE)
+	await process_frame
+	check(texts.call() == ["중간고사 범위e!"], "모두 지우고 끝내면 글상자도 사라진다")
 
 
 func test_view() -> void:
@@ -362,6 +417,7 @@ func test_tablet() -> void:
 	button(at(Vector2(500, 900)), false)
 	await process_frame
 	type("태블릿")
+	await process_frame
 	check(view.doc.blocks.size() == 1 and view.doc.blocks[0].text == "태블릿", "태블릿 안에서 글을 친다")
 	key(KEY_ESCAPE)
 	key(KEY_1)
@@ -397,4 +453,9 @@ func test_quit_without_warning() -> void:
 	var again: Dictionary = fake.call("make")
 	other.setup(again.store, again.clock)
 	check(other.open_now(screen.page_id).strokes.size() == view.doc.strokes.size(), "갑자기 꺼져도 마지막 획까지 남는다")
-	check(other.doc.blocks.size() == view.doc.blocks.size(), "친 글도 남는다")
+	await wait(0.8) # 글은 0.8초마다 남긴다(library.gd)
+	again = fake.call("make")
+	other = Library.new()
+	other.setup(again.store, again.clock)
+	other.open_now(screen.page_id)
+	check(view.doc.blocks.size() == 1 and other.doc.blocks.size() == 1 and other.doc.blocks[0].text == "태블릿", "친 글도 남는다")

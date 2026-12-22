@@ -849,11 +849,10 @@ func _edit(b: Dictionary, is_new: bool) -> void:
 	_editor.add_theme_color_override(&"font_color", Color(b.get("color", "#1d2430")))
 	_editor.add_theme_color_override(&"caret_color", ACCENT)
 	_editor.add_theme_color_override(&"selection_color", Color(ACCENT, 0.22))
-	_editor.text_changed.connect(func() -> void:
-		_editing.text = _editor.text
-		_store_text())
+	_editor.text_changed.connect(_take_typed)
 	_editor.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
+			accept_event() # 글만 끝낸다. 이 Esc가 바깥 화면까지 닫지 않게 한다
 			grab_focus()
 			stop_editing())
 	add_child(_editor)
@@ -877,6 +876,15 @@ func _place_editor() -> void:
 	_editor.size = Vector2(float(b.w) * zoom, step)
 
 
+## 글상자의 글을 문서에 옮긴다. 고돗은 text_changed를 프레임 끝에 미뤄 알리므로
+## stop_editing도 이것을 불러, 끝내기 바로 앞에 친 글자까지 담는다.
+func _take_typed() -> void:
+	if _editor == null or _editor.text == _editing.text:
+		return
+	_editing.text = _editor.text
+	_store_text()
+
+
 func _store_text() -> void:
 	var next: Array[Dictionary] = []
 	var found := false
@@ -897,7 +905,10 @@ func _store_text() -> void:
 func stop_editing() -> void:
 	if _editor == null:
 		return
+	_editor.apply_ime() # 조합하던 한글도 버리지 않는다
+	_take_typed()
 	var editor := _editor
+	editor.text_changed.disconnect(_take_typed) # 미뤄 둔 신호가 놓은 뒤에 와도 듣지 않는다
 	_editor = null
 	_editing = {}
 	editor.queue_free()
