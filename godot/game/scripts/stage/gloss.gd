@@ -1,4 +1,3 @@
-class_name Gloss
 extends SubViewport
 ## 책상에 비치는 모습. 책상 면을 거울로 삼아 장면을 한 번 더 작게 그린다. (웹 stage/gloss.ts)
 ## 고도에는 거울면으로 자르는 기능이 없다. 책상 아래 물건은 층(Stage.BELOW)으로 빼고, 하린의 다리는 MToon 셰이더에서 버린다.

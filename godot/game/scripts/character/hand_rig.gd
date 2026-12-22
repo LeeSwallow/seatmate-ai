@@ -1,5 +1,8 @@
-class_name HandRig
 ## 손 하나의 리그. 손가락마다 굽힘과 벌림을 갖고, 손끝이 책상이나 글쇠에 닿게 푼다. (웹 character/hand.ts)
+
+const Data := preload("../core/data.gd")
+const Spring := preload("../core/spring.gd")
+const HumanRig := preload("human_rig.gd")
 
 const FINGERS: Array[String] = ["Index", "Middle", "Ring", "Little"]
 const JOINTS: Array[String] = ["Proximal", "Intermediate", "Distal"]

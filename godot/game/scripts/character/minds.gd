@@ -1,5 +1,9 @@
-class_name Minds
 ## 하린이 무엇을 하고, 어디를 보고, 어떻게 치는지 정하는 상태 머신들. (웹 activity.ts, gaze.ts, gestures.ts, typist.ts)
+
+const Data := preload("../core/data.gd")
+const Machine := preload("../core/machine.gd")
+const Spring := preload("../core/spring.gd")
+const HandRig := preload("hand_rig.gd")
 
 
 static func activity() -> Machine:

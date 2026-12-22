@@ -1,6 +1,7 @@
-class_name Wardrobe
 ## 옷과 머리 색, 그리고 만화풍 재질의 빛. (웹 wardrobe/*.ts, stage/exposure.ts)
 ## 옷은 웹의 화가 함수를 미리 돌려 구운 그림이다. 실행 중에는 그림만 바꿔 낀다.
+
+const Data := preload("../core/data.gd")
 
 const DIR := "res://assets/character/outfits/"
 

@@ -1,5 +1,6 @@
-class_name ArmRig
 ## 팔 하나의 리그. 손이 갈 곳만 정하면 팔꿈치와 손목이 따라온다. (웹 character/arm.ts)
+
+const HumanRig := preload("human_rig.gd")
 
 const UPPER_TWIST := 0.35 # 위팔에 남길 비틀림. 더 남기면 소매가 늘어난다
 const WRIST_TWIST := 0.5 # 손목의 비틀림을 아래팔과 나누는 비율

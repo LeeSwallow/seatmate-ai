@@ -1,6 +1,9 @@
-class_name CameraRig
 extends Camera3D
 ## 구도를 옮기는 사람. 구도 표는 data/camera.json이다. (웹 stage/camera.ts)
+
+const Data := preload("../core/data.gd")
+const Machine := preload("../core/machine.gd")
+const Spring := preload("../core/spring.gd")
 
 var shot := "seat"
 var near_by := 0.0 # 몸짓에 따라 다가가는 정도

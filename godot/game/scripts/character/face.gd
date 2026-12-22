@@ -1,4 +1,3 @@
-class_name Face
 ## 표정. VRoid 모델의 세부 모양(Fcl_*)을 직접 움직인다. (웹 face.ts)
 ## 'smirk'에 쓰는 한쪽 입꼬리 모양은 가져올 때 만든다(scripts/character/vrm_post_import.gd).
 

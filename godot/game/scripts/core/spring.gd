@@ -1,4 +1,3 @@
-class_name Spring
 ## 임계 감쇠 스프링. 천천히 출발해 천천히 멈춘다. omega가 클수록 빨리 따라간다. (웹 core/spring.ts)
 
 var value := 0.0

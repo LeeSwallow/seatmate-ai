@@ -1,6 +1,18 @@
 extends Node3D
 ## 부품을 만들어 잇는 곳. 동작은 각 부품에 있다. (웹 main.ts, scene.ts)
 ## 시험은 tests/run.gd가 이 장면을 띄워 놓고 한다.
+## 부품은 전역 이름(class_name) 없이 preload 상수로 부른다. 모듈과 한 프로젝트에 넣어도 이름이 겹치지 않는다(docs/MODULE-CONTRACT.md의 '이름').
+
+const Data := preload("core/data.gd")
+const Character := preload("character/character.gd")
+const Wardrobe := preload("character/wardrobe.gd")
+const CameraRig := preload("stage/camera_rig.gd")
+const Daylight := preload("stage/daylight.gd")
+const Film := preload("stage/film.gd")
+const Gloss := preload("stage/gloss.gd")
+const Stage := preload("stage/stage.gd")
+const Look := preload("ui/look.gd")
+const TabletScreen := preload("ui/tablet_screen.gd")
 
 const FEATURES := ["outline", "dof", "glow", "gloss", "ssr", "probe", "ssao", "ssil", "shadow", "tablet", "grade"]
 

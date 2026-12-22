@@ -1,5 +1,6 @@
-class_name Film
 ## 렌즈와 색. 흐림과 번짐은 엔진 기능을 쓰고, 색 보정은 웹의 print 셰이더 식을 3D LUT로 굽는다. (웹 stage/film.ts, config/film.ts)
+
+const Data := preload("../core/data.gd")
 
 const SIZE := 25 # LUT 한 변. 어두운 곳은 sRGB로 고르게 나뉜다
 const BLUR := 0.28 # 웹의 radius 0.017 × 1080 / 64

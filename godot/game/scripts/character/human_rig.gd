@@ -1,4 +1,3 @@
-class_name HumanRig
 ## T자로 섰을 때 모든 뼈의 회전이 0인 가상의 뼈대. three-vrm의 normalized bone과 같다.
 ## 웹의 자세 표와 사람 모션(motions.json)이 이 기준이라 숫자를 그대로 쓴다. 계산이 끝나면 apply가 실제 뼈대로 옮긴다.
 ## 위치와 방향은 모두 자리(seat) 좌표다. 앞이 +z, 하린의 왼쪽이 +x.

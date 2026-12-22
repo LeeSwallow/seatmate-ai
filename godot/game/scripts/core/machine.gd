@@ -1,6 +1,7 @@
-class_name Machine
 ## 표로 적는 상태 머신. on은 사건, after는 시간이 지나면 넘어가는 상태다. (웹 core/machine.ts)
 ## 표: { 상태: { label, on: { 사건: 상태 }, after: { time: 숫자|[최소, 최대]|Callable, to: 상태 } } }
+
+const Data := preload("data.gd")
 
 signal changed(from: String, to: String, by: String)
 

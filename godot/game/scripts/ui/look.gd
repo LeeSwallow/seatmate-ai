@@ -1,4 +1,3 @@
-class_name Look
 ## 화면의 색과 모양. 웹 style.css의 변수를 옮겼다
 
 const INK := Color("fcfdff")

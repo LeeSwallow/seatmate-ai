@@ -1,5 +1,6 @@
-class_name DeskMap
 ## 책상 위 높이. 손끝과 손목이 파묻히지 않게 한다. (웹 config/desk.ts의 groundAt)
+
+const Data := preload("../core/data.gd")
 
 static var DESK: float = Data.of("desk").desk
 static var surfaces: Array = Data.of("desk").surfaces

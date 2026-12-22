@@ -230,11 +230,15 @@ tools/godot/godot.sh res://tests/run.tscn -- shots                # 구도마다
 tools/godot/godot.sh res://tests/run.tscn -- act ui               # 몸짓과 표정, 태블릿 누르기와 한글
 tools/godot/godot.sh res://tests/run.tscn -- mouth wav=소리.wav   # 입 모양
 tools/godot/godot.sh res://tests/run.tscn -- bench                # 속도. quick size=3840x2160
+tools/godot/godot.sh --headless --import                          # names.gd 전에 먼저. 전역 이름 목록을 새로 만든다
+tools/godot/godot.sh --headless -s res://tests/names.gd           # 이름 규칙과 모든 스크립트가 읽히는지. 틀리면 1로 끝난다
 ```
 
 `godot.sh`는 사용자 폴더를 `tools/godot/user`로 돌려 컴퓨터의 다른 곳에 아무것도 남기지 않는다. 그림은 `tools/godot/out`에 쌓이며 지워도 된다. `--headless`로는 그림이 나오지 않는다.
 
-`modules/`와 `assets/`는 프로젝트 폴더 밖에 있다. 합칠 때 `game/` 안으로 들이는 방법(복사하는 스크립트나 폴더 연결)을 정해야 한다. 지금 `class_name`이 겹치는 것은 없다.
+`modules/`와 `assets/`는 프로젝트 폴더 밖에 있다. 합칠 때 `game/` 안으로 들이는 방법(복사하는 스크립트나 폴더 연결)을 정해야 한다.
+
+전역 이름(`class_name`)은 쓰지 않는다. 예전에는 본 앱이 `Mouth`, `Spring`, `Stage`, `Look`, `Face` 등 20개를 전역으로 써서 모듈의 같은 이름 상수와 부딪혔다. 본 앱과 모듈을 한 프로젝트에 넣으면 스크립트 284개 중 8개(cast `person.gd`, character `body_modifier.gd`, `character_rig.gd`, `tools/baker.gd`, `tools/shoot.gd`, market `market.gd`, `tests/run.gd`, `tools/shoot_thumbs.gd`)가 읽히지 않았다. 지금은 부품을 `preload` 상수로 불러 0개다. 규칙은 [MODULE-CONTRACT.md의 '이름'](MODULE-CONTRACT.md#이름)에 있고 `tests/names.gd`가 확인한다. 하나 더 읽히지 않던 seasons `core/stage.gd`는 상수 `Window`가 Godot의 `Window`와 같아서였고, 모듈 혼자서도 읽히지 않아 따로 고쳤다(r4-seasons-window, 합침).
 
 ### 한글 입력기 확인하기
 

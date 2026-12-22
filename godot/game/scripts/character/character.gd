@@ -1,7 +1,18 @@
-class_name Character
 extends Node3D
 ## 하린의 몸. 무엇을 할지는 상태 머신들이 정하고, 여기서는 그 결과를 뼈와 얼굴에 옮긴다. (웹 character/character.ts)
 ## 이 노드는 자리(seat)의 자식이다. 책상, 의자, 시선의 좌표가 모두 자리 기준이라 표의 숫자를 그대로 쓴다.
+
+const Data := preload("../core/data.gd")
+const Machine := preload("../core/machine.gd")
+const Spring := preload("../core/spring.gd")
+const ArmRig := preload("arm_rig.gd")
+const DeskMap := preload("desk_map.gd")
+const Face := preload("face.gd")
+const HandRig := preload("hand_rig.gd")
+const HumanRig := preload("human_rig.gd")
+const Minds := preload("minds.gd")
+const MotionLibrary := preload("motion_library.gd")
+const Mouth := preload("mouth.gd")
 
 const SEAT_HEIGHT := 0.605
 const SIDES: Array[String] = ["Right", "Left"]

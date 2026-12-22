@@ -1,5 +1,6 @@
-class_name MotionLibrary
 ## 사람이 움직인 기록(data/motions.json). 시각을 주면 그때 뼈의 회전을 돌려준다. (웹 character/motion.ts)
+
+const Data := preload("../core/data.gd")
 
 var _clips := {}
 

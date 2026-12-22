@@ -1,6 +1,9 @@
 extends Node
 ## 시험을 돌리고 끝낸다: godot --path . res://tests/run.tscn -- shots out=폴더 ...
 const MAIN := preload("res://main.tscn")
+const Data := preload("../scripts/core/data.gd")
+const Character := preload("../scripts/character/character.gd")
+const TabletScreen := preload("../scripts/ui/tablet_screen.gd")
 var args := {}
 var main: Node3D
 var view: Viewport # 1920×1080으로 그리는 곳

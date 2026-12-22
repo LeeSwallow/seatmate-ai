@@ -1,4 +1,3 @@
-class_name Data
 ## 웹에서 옮겨 온 표(data/*.json)를 읽는다. 만드는 곳은 tools/godot/export/export.mjs다.
 
 static var _read := {}

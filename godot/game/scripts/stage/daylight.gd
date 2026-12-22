@@ -1,5 +1,6 @@
-class_name Daylight
 ## 하루의 빛. 시각을 넣으면 그 순간의 빛이 나온다. 색은 선형(linear) 값이다. (웹 light.ts)
+
+const Data := preload("../core/data.gd")
 
 const COLORS := ["top", "bottom", "city", "sun", "room"]
 static var _rows: Array = []

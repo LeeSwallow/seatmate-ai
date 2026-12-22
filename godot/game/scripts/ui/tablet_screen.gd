@@ -1,7 +1,8 @@
-class_name TabletScreen
 extends SubViewport
 ## 태블릿 화면. 3D 표면에 그려지고, 비스듬히 놓여 있어도 마우스와 키보드가 그대로 통한다.
 ## 화면 면(tablet_screen)은 모서리가 둥근 판이고 UV가 0~1이라, 광선이 닿은 곳을 그대로 화면 좌표로 바꾼다.
+
+const Look := preload("look.gd")
 
 const PIXELS := Vector2i(1280, 871) # 화면 면의 비율 0.244 × 0.166
 const FACE := Vector2(0.244, 0.166)
