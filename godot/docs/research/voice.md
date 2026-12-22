@@ -218,7 +218,7 @@ GPT-SoVITS와 Canora는 이 순위표에 없다.
 ### 입 모양
 
 - A와 B 모두 글자별 시각을 주지 않는다.
-- 이전 조사(`AndroidPet/docs/research/tts-lipsync.md`)의 방식을 그대로 쓴다. 한글을 표준 발음으로 바꾸고, 입 모양 순서를 만들고, 소리 크기에 맞춰 늘이고 줄인다.
+- 이전 조사의 방식을 그대로 쓴다. 한글을 표준 발음으로 바꾸고, 입 모양 순서를 만들고, 소리 크기에 맞춰 늘이고 줄인다.
 - 미리 만드는 대사는 더 정확하게 맞출 수 있다. audio.cpp가 Qwen3-ForcedAligner(Apache-2.0, 한국어 단어 시각)를 돌린다. `qwen3-forced-aligner-0.6b-q8_0.gguf` 1,142,622,368바이트. 실시간에는 VRAM이 아까우니 쓰지 않는다.
 - 이어 보내기를 쓰면 문장 길이를 미리 모른다. 이때는 소리 크기로 움직이다가 문장이 끝나면 맞춘다.
 - 음성과 입 모양에 같은 글을 넣는다. 숫자와 영어는 먼저 한글로 바꾼다("3시"는 "세 시").
@@ -264,4 +264,3 @@ GPT-SoVITS와 Canora는 이 순위표에 없다.
 - AI Hub 이용 정책: https://www.aihub.or.kr/intrcn/guid/usagepolicy.do?currMenu=151&topMenu=105
 - 스팀 설문: https://partner.steamgames.com/doc/gettingstarted/contentsurvey
 - AI 기본법 안내: https://www.shinkim.com/kor/media/newsletter/3142 , https://www.etoday.co.kr/news/view/2547948
-- 이전 조사: `D:/Workspace/AndroidPet/docs/research/tts-lipsync.md`
