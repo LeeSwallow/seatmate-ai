@@ -1,0 +1,79 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.straight-jeans",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "일자 청바지",
+  "summary": "허리부터 곧게 떨어지는 진청 일자 바지",
+  "description": "앞의 J자 바느질, 뒷주머니, 허리띠 고리까지 박음질을 살린 청바지다. 줄무늬 티셔츠와 운동화를 함께 입는다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "청바지",
+    "데님",
+    "편한"
+  ],
+  "collections": [
+    "campus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "옷본, 모양, 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true,
+    "note": "처음부터 직접 만든 옷이다. 실제 상표나 남의 의상을 본뜨지 않았다."
+  },
+  "goes_with": [
+    "outfit.stripe-tee",
+    "outfit.crew-socks",
+    "outfit.court-sneakers"
+  ],
+  "payload": {
+    "scene": "straight_jeans.glb",
+    "manifest": "wear.json",
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "bottom"
+    ],
+    "variants": [
+      {
+        "id": "indigo",
+        "name": "진청",
+        "swatch": "#3d5273"
+      },
+      {
+        "id": "light",
+        "name": "연청",
+        "swatch": "#8fa9c4"
+      },
+      {
+        "id": "black",
+        "name": "검정",
+        "swatch": "#3a3a40"
+      },
+      {
+        "id": "cream",
+        "name": "크림",
+        "swatch": "#e8dfcd"
+      }
+    ],
+    "x-with": [
+      "stripe_tee",
+      "crew_socks",
+      "court_sneakers"
+    ]
+  },
+  "thumbnail": "thumb.webp",
+  "size": {
+    "triangles": 5856,
+    "disk_mb": 5.54
+  }
+}

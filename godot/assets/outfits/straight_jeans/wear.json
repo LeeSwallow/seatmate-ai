@@ -1,0 +1,59 @@
+{
+ "id": "straight_jeans",
+ "name": "일자 청바지",
+ "slot": "bottom",
+ "layer": 1,
+ "look": {
+  "sheen": 0.05,
+  "gloss": 0.15,
+  "lining": "#8c93a3"
+ },
+ "variants": {
+  "indigo": {
+   "name": "진청",
+   "swatch": "#3d5273",
+   "tints": [
+    "#4a6187",
+    "#c9b08a",
+    "#cfc7ba"
+   ]
+  },
+  "light": {
+   "name": "연청",
+   "swatch": "#8fa9c4",
+   "tints": [
+    "#9cb6d0",
+    "#d8c6a4",
+    "#cfc7ba"
+   ]
+  },
+  "black": {
+   "name": "검정",
+   "swatch": "#3a3a40",
+   "tints": [
+    "#47474e",
+    "#5a5a60",
+    "#a8a29a"
+   ]
+  },
+  "cream": {
+   "name": "크림",
+   "swatch": "#e8dfcd",
+   "tints": [
+    "#efe7d6",
+    "#cbbd9f",
+    "#cfc7ba"
+   ]
+  }
+ },
+ "cover": {
+  "torso": "00000000000000000000000024000000ffe7ffffffffffffffffffffdbff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "leg_l": "00003ff87ffeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ff00ff007f007f00ff00000000000000000000000000000000000000",
+  "leg_r": "0000fc1ffe7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ff00ff00fe00fe00ff00000000000000000000000000000000000000"
+ },
+ "springs": [],
+ "size": {
+  "triangles": 5856,
+  "vertices": 3128
+ }
+}

@@ -53,37 +53,27 @@ class Canvas:
         out[self.at] = v
         return out.reshape((self.size, self.size) + shape)
 
-    def edge(self, island):
-        """조각의 가장자리까지의 거리(점 단위). 한 칸씩 건너뛰며 가장 가까운 가장자리를 전한다"""
+    def edge(self, A, B, island_of, arc, island, reach):
+        """조각의 가장자리(선분 A→B)까지의 정확한 거리와, 가장 가까운 자리가 가장자리를 따라 얼마나 간 곳인지(점 단위).
+        점 단위로 세지 않고 선분까지 재므로 박음질과 줄이 계단지지 않는다. reach보다 먼 곳은 아주 큰 값이다.
+        island_of: 선분마다 조각 번호, arc: 선분이 시작하는 자리의 길이, island: 세모마다 조각 번호"""
         n = self.size
         I = np.full((n, n), -1, np.int64)
         I.ravel()[self.at] = island[self.t]
-        P = np.pad(I, 1, constant_values=-1)
-        rim = (I >= 0) & ((P[:-2, 1:-1] != I) | (P[2:, 1:-1] != I) | (P[1:-1, :-2] != I) | (P[1:-1, 2:] != I))
-        yy, xx = np.mgrid[0:n, 0:n]
-        sy = np.where(rim, yy, -9999).astype(np.int32)
-        sx = np.where(rim, xx, -9999).astype(np.int32)
-        best = np.where(rim, 0.0, 1e12)
-        step = 128
-        while step:
-            for dy in (-step, 0, step):
-                for dx in (-step, 0, step):
-                    if not dy and not dx:
-                        continue
-                    a = slice(max(0, dy), n + min(0, dy))
-                    b = slice(max(0, dx), n + min(0, dx))
-                    c = slice(max(0, -dy), n + min(0, -dy))
-                    d = slice(max(0, -dx), n + min(0, -dx))
-                    ny, nx = sy[a, b], sx[a, b]
-                    dist = (yy[c, d] - ny) ** 2.0 + (xx[c, d] - nx) ** 2.0
-                    same = I[a, b] == I[c, d]
-                    m = (dist < best[c, d]) & same & (ny >= 0)
-                    best[c, d] = np.where(m, dist, best[c, d])
-                    sy[c, d] = np.where(m, ny, sy[c, d])
-                    sx[c, d] = np.where(m, nx, sx[c, d])
-            step //= 2
-        r = np.sqrt(best)
-        return np.where(r > 1e5, 1e5, r).ravel()[self.at]
+        best, along = np.full((n, n), 1e9), np.zeros((n, n))
+        for a, b, k, s in zip(A, B, island_of, arc):
+            x0, y0 = np.maximum(np.floor(np.minimum(a, b) - reach).astype(int), 0)
+            x1, y1 = np.minimum(np.ceil(np.maximum(a, b) + reach).astype(int) + 1, n)
+            box = slice(y0, y1), slice(x0, x1)
+            X, Y = np.arange(x0, x1)[None, :] - a[0], np.arange(y0, y1)[:, None] - a[1]
+            d = b - a
+            long = max(d @ d, 1e-12)
+            t = np.clip((X * d[0] + Y * d[1]) / long, 0, 1)
+            r = np.hypot(X - t * d[0], Y - t * d[1])
+            m = (I[box] == k) & (r < best[box]) & (r <= reach)
+            best[box] = np.where(m, r, best[box])
+            along[box] = np.where(m, s + t * np.sqrt(long), along[box])
+        return best.ravel()[self.at], along.ravel()[self.at]
 
     def slope(self, h, meter):
         """높이(미터)의 기울기. 조각 밖은 건너뛴다. meter: 1점의 길이"""
@@ -168,9 +158,10 @@ def rib(S, P, step=0.0046):
     return a * 1.0 + v * a * 0.18, 0.72 + 0.28 * a, 0.95
 
 
-def jersey(S, P):
+def jersey(S, P, mottle=0.03):
+    """메리야스. mottle: 실의 얼룩. 밝은 천에서 크면 때처럼 보인다"""
     n = noise(P, 0.0016, 3)
-    return n * 0.05, 0.97 + 0.03 * n, 0.9
+    return n * 0.05, 1 - mottle + mottle * n, 0.9
 
 
 def knit(S, P, step=0.0068):
@@ -210,10 +201,11 @@ def twill(S, P, step=0.0022):
     return d * 0.12, 0.92 + 0.05 * d + 0.06 * (n - 0.5), 0.9
 
 
-def leather(S, P):
-    c = cells(S, 0.0042, 1)
+def leather(S, P, grain=0.0042, tone=0.05):
+    """가죽. grain: 알갱이 크기(미터), tone: 알갱이 색의 짙기"""
+    c = cells(S, grain, 1)
     n = noise(P, 0.02, 4)
-    return c * 0.22 + n * 0.1, 0.95 + 0.05 * c, 0.52 - 0.1 * c
+    return c * 0.22 + n * 0.1, 1 - tone + tone * c, 0.52 - 0.1 * c
 
 
 def corduroy(S, P, step=0.0042):

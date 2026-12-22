@@ -1,0 +1,48 @@
+{
+ "id": "court_sneakers",
+ "name": "가죽 운동화",
+ "slot": "shoes",
+ "layer": 1,
+ "look": {
+  "gloss": 0.5,
+  "lining": "#cfcac4"
+ },
+ "variants": {
+  "white": {
+   "name": "흰색",
+   "swatch": "#f4f1ec",
+   "tints": [
+    "#f6f3ee",
+    "#d9d2c6",
+    "#f8f6f2"
+   ]
+  },
+  "navy": {
+   "name": "남색 포인트",
+   "swatch": "#33425f",
+   "tints": [
+    "#f6f3ee",
+    "#33425f",
+    "#f8f6f2"
+   ]
+  },
+  "black": {
+   "name": "검정",
+   "swatch": "#2c2c31",
+   "tints": [
+    "#36363c",
+    "#24242a",
+    "#efece6"
+   ]
+  }
+ },
+ "cover": {
+  "leg_l": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007e007c007effffffffefffc3ff81ff80ff00ff00ff00ff00ff00ff",
+  "leg_r": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c003c003c007e81ffc1ffc1ff81ff01ff00ff00ff00ff00ff00ff"
+ },
+ "springs": [],
+ "size": {
+  "triangles": 6716,
+  "vertices": 3774
+ }
+}

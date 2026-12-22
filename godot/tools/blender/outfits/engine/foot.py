@@ -13,7 +13,7 @@ UPPER, SHAFT, UNDER, CUFF = 0, 1, 2, 3
 
 
 class Foot:
-    BASE = dict(A=4, N=4, J=9, K=2, shaft_rows=3, cuff_rows=0, top=0.16, cuff_h=0.02, ease=0.0016, shaft=0.002, toe=0.0, toe_h=0.0, wide=0.0, floor=0.0)
+    BASE = dict(A=4, N=4, J=9, K=2, shaft_rows=3, cuff_rows=0, top=0.16, cuff_h=0.02, ease=0.0016, shaft=0.002, toe=0.0, toe_h=0.0, wide=0.0, floor=0.0, crown=0.010)
 
     def __init__(self, fr, **spec):
         s = self.s = {**self.BASE, **spec}
@@ -103,33 +103,66 @@ class Foot:
         if j == J:
             zt = zt * 0.8
         z = zt * k / K
-        if k == K:
-            z -= 0.010 * v * v
+        if k == K:  # 발등의 위는 가운데가 높고 양옆으로 내려간다(crown: 내려가는 높이)
+            z -= s['crown'] * v * v
         return np.array([x, y, z])
 
 
-def outsole(foot, high=0.018, out=0.002, heel=0.0, toe_lift=0.006, n=36, wall=0.0006):
-    """밑창. 바닥이 z=0에 닿고 신발 둘레를 high만큼 감싼다. 신발은 이 안에 담겨 보인다"""
+def outsole(foot, high=0.018, out=0.002, heel=0.0, toe_lift=0.006, n=36, wall=0.0006, P=None, upper=None, snug=0.0):
+    """밑창. 바닥이 z=0에 닿고 신발 둘레를 high만큼 감싼다. 신발은 이 안에 담겨 보인다.
+    P: 밑창이 둘러쌀 점들. 주지 않으면 틀의 아래 두 줄이다. 다 지은 겉감의 아래쪽을 주면 겉감이 밑창 벽을 뚫고 나오지 않는다.
+    snug: 0이면 볼록한 둘레, 1이면 겉감의 둘레를 그대로 따른다.
+    upper: 겉감의 겉면(Tree). 주면 밑창의 윗면이 겉감에 닿을 때까지 안으로 이어져, 겉감과 밑창 벽 사이가 그릇처럼 비지 않는다"""
     q = foot.one
-    P = foot.q0[q.uvw[:, 2] <= 1]
+    if P is None:
+        P = foot.q0[q.uvw[:, 2] <= 1]
     c = np.array([(P[:, 0].min() + P[:, 0].max()) / 2, (P[:, 1].min() + P[:, 1].max()) / 2])
     th = np.linspace(0, 2 * np.pi, n, endpoint=False)
     D = np.stack([np.cos(th), np.sin(th)], 1)
     sup = ((P[:, :2] - c) @ D.T).max(0)
     cosd = D @ D.T
     R = np.where(cosd > 0.05, sup[None] / np.maximum(cosd, 1e-6), np.inf).min(1)
-    for _ in range(3):
-        R = (R * 2 + np.roll(R, 1) + np.roll(R, -1)) / 4
+    if snug:
+        # 볼록한 둘레는 발의 오목한 허리(아치)에서 겉감과 멀어진다. 겉감의 실제 둘레 쪽으로 당긴다
+        v = P[:, :2] - c
+        a, r = np.arctan2(v[:, 1], v[:, 0]), np.hypot(*v.T)
+        real = np.array([r[np.abs(np.angle(np.exp(1j * (a - t)))) < 0.14].max(initial=0) for t in th])
+        R = R * (1 - snug) + np.where(real > 0, np.minimum(real, R), R) * snug
+    def blur(X, times):
+        for _ in range(times):
+            X = (X * 2 + np.roll(X, 1) + np.roll(X, -1)) / 4
+        return X
+    if snug:
+        # 고르면 앞코와 뒤꿈치처럼 뾰족한 곳이 줄어들어 겉감이 벽을 뚫는다. 줄어든 만큼 되돌린다
+        S = blur(R, 6)
+        R = S + blur(R - S, 6)
+    else:
+        R = blur(R, 3)
     R = R + out
+    # 두 발은 나란히 붙어 서 있다. 밑창이 가운데(x=0)를 넘으면 두 짝이 한 덩이가 되므로 그 앞에서 멈춘다
+    inward = -D[:, 0] * np.sign(c[0])
+    R = np.where(inward > 1e-3, np.minimum(R, (abs(c[0]) - 0.0024) / np.maximum(inward, 1e-3)), R)
     E = c + D * R[:, None]
     ty = (E[:, 1] - E[:, 1].min()) / np.ptp(E[:, 1])
     rise = toe_lift * np.clip((ty - 0.72) / 0.28, 0, 1) ** 2
     top = high + heel * np.clip((0.55 - ty) / 0.35, 0, 1) + rise * 0.7
     ring = lambda r, z: np.column_stack([c + D * (R + r)[:, None], z])
-    rows = [ring(-0.0050, top - 0.004), ring(-0.0010, top), ring(wall, top - 0.0012), ring(wall * 1.4, top * 0.5 + rise * 0.5), ring(wall, rise + 0.0012), ring(-0.0014, rise)]
+    lip = [ring(-0.0050, top - 0.004), ring(-0.0010, top)]
+    if upper is not None:
+        # 안쪽 끝: 윗면을 겉감 쪽으로 조금 올리며 겉감 속까지 넣는다
+        far = np.zeros(n)
+        for i in range(n):
+            hit = upper.outer((c[0], c[1], top[i] + 0.001), (D[i, 0], D[i, 1], 0), 0.2)
+            far[i] = R[i] - np.linalg.norm(hit[:2] - c) if hit is not None else 0.004
+        far = np.clip(far, 0.002, 0.02)
+        for _ in range(2):
+            far = np.maximum(far, (far * 2 + np.roll(far, 1) + np.roll(far, -1)) / 4)
+        lip = [ring(-far - 0.0022, top + np.minimum(far * 0.55, 0.0030)), ring(-far * 0.5 - 0.0010, top + np.minimum(far * 0.35, 0.0018)), ring(-0.0014, top)]
+    rows = lip + [ring(wall, top - 0.0012), ring(wall * 1.4, top * 0.5 + rise * 0.5), ring(wall, rise + 0.0012), ring(-0.0014, rise)]
     s = sheet(rows, 0, True)
     s.uvw = np.stack([np.repeat(np.arange(len(rows)), n), np.tile(np.arange(n), len(rows)), np.zeros(len(rows) * n)], 1).astype(float)
-    if (s.normals()[2 * n:3 * n, :2] * D).sum() < 0:
+    at = len(lip) + 1  # 벽의 가운데 줄
+    if (s.normals()[at * n:(at + 1) * n, :2] * D).sum() < 0:
         s.F = s.F[:, ::-1]
         s._edges = None
     # 바닥

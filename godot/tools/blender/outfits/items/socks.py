@@ -9,10 +9,16 @@ from engine.sew import Dress
 ITEM = dict(
     id='crew_socks', name='골지 양말', slot='socks', layer=0, size=512, margin=0.012, look=dict(lining='#d8d2ca'), outline=True,
     variants={
-        'white': dict(name='흰색', swatch='#f5f2ec', tints=['#f5f2ec', '#f5f2ec']),
+        'white': dict(name='흰색', swatch='#f5f2ec', tints=['#f5f2ec', '#dfd4c0']),
         'grey': dict(name='회색 줄', swatch='#b9b8b8', tints=['#efece6', '#7c8596']),
         'navy': dict(name='남색', swatch='#33425f', tints=['#33425f', '#e9e4d8']),
     })
+MARKET = dict(
+    summary='발목 위까지 오는 골지 면양말',
+    description='세로 골이 선 목과 두 줄 무늬의 발목 양말이다. 흰 가죽 운동화와 함께 신는다.',
+    tags=['양말', '골지'], collections=['rest'], covers=['socks'],
+    goes=['court_sneakers'],
+)
 
 
 def build(fr):
@@ -39,6 +45,9 @@ def dress(g):
     r = np.abs(np.sin(t * 30))
     d.height += m * r * 0.0006
     d.color *= (1 - 0.16 * m * (1 - r))[:, None]
+    # 신발 밖으로 보이는 목과 고무단도 발과 같은 주색이다. 빼먹으면 남색을 골라도 흰 양말이 된다
+    d.dye(m, 0)
+    # 고무단의 두 줄. 가장자리는 한 점 안에서 걸친 만큼 섞는다
     k = d.P[:, 2]
-    d.dye(d.zone('cuff') & (((k > 0.180) & (k < 0.187)) | ((k > 0.192) & (k < 0.199))), 1)
+    d.dye(d.inside(np.minimum(np.abs(k - 0.1835), np.abs(k - 0.1955)) - 0.0035) * d.zone('cuff'), 1)
     d.save(g.folder)

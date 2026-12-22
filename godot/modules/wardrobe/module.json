@@ -1,0 +1,20 @@
+{
+  "id": "wardrobe",
+  "version": "1.0.0",
+  "name": "옷장",
+  "entry": "wardrobe_module.gd",
+  "depends": [],
+  "emits": [
+    "wardrobe.changed",
+    "wardrobe.failed",
+    "market.current",
+    "market.provide"
+  ],
+  "listens": [
+    "market.use",
+    "market.ask_providers",
+    "wardrobe.wear",
+    "wardrobe.reset"
+  ],
+  "data_version": 1
+}

@@ -1,0 +1,45 @@
+{
+ "id": "crew_socks",
+ "name": "골지 양말",
+ "slot": "socks",
+ "layer": 0,
+ "look": {
+  "lining": "#d8d2ca"
+ },
+ "outline": true,
+ "variants": {
+  "white": {
+   "name": "흰색",
+   "swatch": "#f5f2ec",
+   "tints": [
+    "#f5f2ec",
+    "#dfd4c0"
+   ]
+  },
+  "grey": {
+   "name": "회색 줄",
+   "swatch": "#b9b8b8",
+   "tints": [
+    "#efece6",
+    "#7c8596"
+   ]
+  },
+  "navy": {
+   "name": "남색",
+   "swatch": "#33425f",
+   "tints": [
+    "#33425f",
+    "#e9e4d8"
+   ]
+  }
+ },
+ "cover": {
+  "leg_l": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000ffffffffffffffffffffffffffffffffefffc3ff81ff80ff00ff00ff00ff00ff00f4",
+  "leg_r": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffff7ffc3ff81ff01ff00ff00ff00ff00ff002f"
+ },
+ "springs": [],
+ "size": {
+  "triangles": 3264,
+  "vertices": 1666
+ }
+}

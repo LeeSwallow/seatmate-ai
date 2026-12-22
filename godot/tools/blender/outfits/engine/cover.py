@@ -101,6 +101,9 @@ def table(body, g, margin=0.022, reach=0.09, skip=()):
     for _ in range(3):
         near = sum((np.roll(full, 1, 2), np.roll(full, -1, 2), np.pad(full, ((0, 0), (1, 1), (0, 0)))[:, 2:], np.pad(full, ((0, 0), (1, 1), (0, 0)))[:, :-2])).astype(int)
         full |= none & (near >= 2)
+    # 사방이 덮인 칸 하나만 비면 겨드랑이처럼 광선이 새어 나간 자리다. 남겨 두면 그 틈으로 살이 비어져 나온다
+    up, down = np.pad(full, ((0, 0), (1, 1), (0, 0)))[:, :-2], np.pad(full, ((0, 0), (1, 1), (0, 0)))[:, 2:]
+    full |= up & down & np.roll(full, 1, 2) & np.roll(full, -1, 2)
     out = {}
     for i, name in enumerate(PARTS):
         if full[i].any():

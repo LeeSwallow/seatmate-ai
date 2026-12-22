@@ -1,0 +1,59 @@
+{
+ "id": "stripe_tee",
+ "name": "줄무늬 티셔츠",
+ "slot": "top",
+ "layer": 2,
+ "look": {
+  "sheen": 0.05,
+  "gloss": 0.1,
+  "lining": "#cfc6c0"
+ },
+ "variants": {
+  "navy": {
+   "name": "남색 줄무늬",
+   "swatch": "#33425f",
+   "tints": [
+    "#f3efe6",
+    "#33425f",
+    "#f3efe6"
+   ]
+  },
+  "red": {
+   "name": "벽돌색 줄무늬",
+   "swatch": "#a2473f",
+   "tints": [
+    "#f5efe4",
+    "#a2473f",
+    "#f5efe4"
+   ]
+  },
+  "white": {
+   "name": "민무늬 흰색",
+   "swatch": "#f4f1ea",
+   "tints": [
+    "#f4f1ea",
+    "#f4f1ea",
+    "#f4f1ea"
+   ]
+  },
+  "black": {
+   "name": "민무늬 먹색",
+   "swatch": "#38383d",
+   "tints": [
+    "#38383d",
+    "#38383d",
+    "#38383d"
+   ]
+  }
+ },
+ "cover": {
+  "torso": "000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff81ff000000000000000000000000000000000000",
+  "arm_l": "00000000ffffffffffffffffffffffffff830000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "arm_r": "00000000ffffffffffffffffffffffffff830000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "springs": [],
+ "size": {
+  "triangles": 5760,
+  "vertices": 3150
+ }
+}

@@ -50,6 +50,12 @@ class Garment:
         way = inward(q, loop)
         P = q.P[loop]
         rows = [P, P - n * thick * 0.5 - way * thick * 0.35, P - n * thick + way * 0.002, P - n * (thick + 0.0008) + way * deep]
+        # 접힌 안쪽 끝이 굽은 겉감을 뚫고 나오지 않게 한다. 겉감에서 가장 가까운 자리를 찾아 늘 그 안쪽에 둔다
+        near, _, _ = Tree(q.P, q.tris()).near(rows[3])
+        N = q.normals()
+        out = np.stack([N[np.argmin(((q.P - x) ** 2).sum(1))] for x in near])
+        low = ((rows[3] - near) * out).sum(1) > -thick
+        rows[3][low] = near[low] - out[low] * thick
         s = sheet(rows, 0, close)
         s.uvw = np.stack([np.repeat(np.arange(len(rows)), len(loop)), np.tile(np.arange(len(loop)), len(rows)), np.repeat([0, 1, 2, 3], len(loop))], 1).astype(float)
         self._face(s, n, 0)
@@ -79,15 +85,18 @@ class Garment:
             p.high.P[edge[ok]] = main.P[rim[k[ok]]]
         high = join([p.high for p in self.parts])
         self.low, self.high = low, high
-        self.group = weld(low.P)
+        # 짝(twin)은 따로 떨어진 물건이다. 자리가 겹쳐도 붙이지 않는다
+        pair = lambda k: np.concatenate([np.full(len(getattr(p, k).P), p.twin is not None) for p in self.parts])
+        self.group = weld(low.P, pair('low'))
         self.normal = grouped_normals(low, self.group)
-        self.high_normal = grouped_normals(high, weld(high.P))
+        self.high_normal = grouped_normals(high, weld(high.P, pair('high')))
         self.part_of = np.concatenate([np.full(len(p.low.F), i) for i, p in enumerate(self.parts)])
         self.part_of_v = np.concatenate([np.full(len(p.low.P), i) for i, p in enumerate(self.parts)])
         return self
 
-    def weigh(self, times=8, adjust=None):
-        """뼈 무게를 정한다. 맞닿은 점은 같은 무게를 갖는다"""
+    def weigh(self, times=8, adjust=None, sharp=None):
+        """뼈 무게를 정한다. 맞닿은 점은 같은 무게를 갖는다.
+        sharp: (적은 횟수, f(점) → 0~1). f가 큰 곳은 무게를 적은 횟수만 고른다. 무릎처럼 꺾이는 곳이 둥근 통이 되지 않게 한다"""
         g = self.group
         first = np.zeros(g.max() + 1, int)
         first[g[::-1]] = np.arange(len(g))[::-1]
@@ -95,15 +104,34 @@ class Garment:
         good = np.array([len(set(f)) == 4 for f in w.F])
         w = Quads(w.P, w.F[good], w.uvw, w.zone[good])
         W = self.body.weights(w.P)
-        for _ in range(times):
+        few = None
+        for i in range(times):
+            if sharp is not None and i == sharp[0]:
+                few = W.copy()
             W = W + 0.5 * (w.average(W) - W)
+        if few is not None:
+            k = np.clip(sharp[1](w.P), 0, 1)[:, None]
+            W = W * (1 - k) + few * k
         W = W[g]
         if adjust is not None:
             W = adjust(self, W)
         for part, at in self.rigid:
             W[self.part_of_v == part] = self._weight_at(at, W)
-        self.W = skin.limit(W)
+        self.W = skin.limit(self._own_side(W))
         return self
+
+    def _own_side(self, W):
+        """짝이 있는 물건(신발, 양말)은 자기 쪽 다리만 따른다. 두 발이 붙어 선 채로 무게를 재면 옆 발의 무게가 섞이고,
+        발을 벌릴 때 두 짝이 엿가락처럼 이어진다"""
+        W = W.copy()
+        twins = {p.twin for p in self.parts if p.twin is not None}
+        for i, p in enumerate(self.parts):
+            if p.twin is None and i not in twins:
+                continue
+            m = self.part_of_v == i
+            other = 'Left' if self.low.P[m][:, 0].mean() > 0 else 'Right'  # Blender에서 x > 0이 하린의 오른쪽
+            W[np.ix_(m, [k for k, b in enumerate(self.body.bones) if b.startswith(other)])] = 0
+        return W / np.maximum(W.sum(1, keepdims=True), 1e-9)
 
     def _weight_at(self, at, W):
         main = self.part_of_v == 0
@@ -142,7 +170,7 @@ class Garment:
     def canvas(self, shade_with=()):
         """촘촘한 면을 그림 위에 펼치고 점마다 자리를 읽어 둔다"""
         t0 = time.time()
-        c = paint.Canvas(self.size)
+        c = self._canvas = paint.Canvas(self.size)
         UV = quarter(self.uv)
         F = self.high.F
         tri = np.array([[0, 1, 2], [0, 2, 3]])
@@ -164,7 +192,8 @@ class Garment:
         c.zone = face(self.low.zone)[c.t]
         c.part = face(self.part_of)[c.t]
         c.pixel = self.pixel
-        c.edge_m = c.edge(face(self.island)) * self.pixel / face(self.fineness)[c.t]
+        c.px = self.pixel / face(self.fineness)[c.t]  # 점마다 한 점의 길이(미터)
+        c.edge_m, c.along = self.rim_distance()
         occ, dent = self.occlusion(shade_with)
         c.occ = c.read(corner(occ))
         c.dent = c.read(corner(dent))
@@ -172,15 +201,74 @@ class Garment:
         self.cv = c
         return c
 
-    def decal(self, at, zone, turn=0.0):
-        """천에 붙이는 그림의 좌표(미터). at: 붙일 자리(옷을 펼치기 전), 돌려준 값은 (가로, 세로, 그 조각 안인가)"""
+    def rim_distance(self, want=None, reach=0.026):
+        """조각의 가장자리까지의 거리와 가장자리를 따라간 길이(미터). want(uvw)가 참인 가장자리만 잴 수 있다(밑단만 등)"""
+        c = self._canvas
+        if not hasattr(self, '_rim'):
+            twin = np.isin(self.part_of, [i for i, p in enumerate(self.parts) if p.twin is not None])
+            f = np.flatnonzero(~twin)
+            A = self.uv[f].reshape(-1, 2) * self.size - 0.5
+            B = np.roll(self.uv[f], -1, 1).reshape(-1, 2) * self.size - 0.5
+            U = self.low.uvw[self.low.F[f]]
+            M = ((U + np.roll(U, -1, 1)) / 2).reshape(-1, 3)
+            isl = np.repeat(self.island[f], 4)
+            name = lambda P: (np.round(P * 16)).astype(np.int64)
+            a, b = name(A), name(B)
+            flip = (a[:, 0] > b[:, 0]) | ((a[:, 0] == b[:, 0]) & (a[:, 1] > b[:, 1]))
+            key = np.column_stack([isl, np.where(flip[:, None], b, a), np.where(flip[:, None], a, b)])
+            _, back, count = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+            alone = count[back.ravel()] == 1
+            A, B, M, isl, a, b = (x[alone] for x in (A, B, M, isl, a, b))
+            # 선분을 이어 가장자리를 따라간 길이를 잰다
+            start = {}
+            for i, k in enumerate(zip(isl, map(tuple, a))):
+                start.setdefault(k, []).append(i)
+            arc, done = np.zeros(len(A)), np.zeros(len(A), bool)
+            for i in range(len(A)):
+                s = 0.0
+                while i is not None and not done[i]:
+                    done[i], arc[i] = True, s
+                    s += np.linalg.norm(B[i] - A[i])
+                    i = next((k for k in start.get((isl[i], tuple(b[i])), []) if not done[k]), None)
+            self._rim = A, B, M, isl, arc
+        A, B, M, isl, arc = self._rim
+        use = np.ones(len(A), bool) if want is None else want(np.abs(M))
+        fine = self.pixel / np.array([self.fineness[self.island == k][0] for k in range(self.island.max() + 1)])
+        d, s = c.edge(A[use], B[use], isl[use], arc[use], np.repeat(self.island, 8), reach / fine.min())
+        return np.where(d < 1e8, d * c.px, 9.0), s * c.px
+
+    def decal(self, at, zone, turn=0.0, face=None, upright=False):
+        """천에 붙이는 그림의 좌표(미터). at: 붙일 자리(옷을 펼치기 전), 돌려준 값은 (가로, 세로, 그 조각 안인가)
+        face: 이 방향(예: 앞 (0, 1, 0))을 보는 면에서만 고르고, 그 방향의 거리는 따지지 않는다.
+              주지 않으면 at에 가장 가까운 점이라, 앞으로 튀어나온 앞섶 가장자리에 붙기 쉽다.
+        upright: 세로(v)가 옷을 입었을 때의 위쪽, 가로(u)가 천을 마주 본 사람의 오른쪽을 향하게 돌린다(글자가 바로 읽힌다).
+                 turn은 그 위에 더 돌린다"""
         c = self.cv
         m = np.flatnonzero(c.zone == self.zone_ids[zone])
-        k = m[np.argmin(((c.P[m] - at) ** 2).sum(1))]
+        at = np.asarray(at, float)
+        if face is None:
+            k = m[np.argmin(((c.P[m] - at) ** 2).sum(1))]
+        else:
+            f = np.asarray(face, float) / np.linalg.norm(face)
+            m = m[c.N[m] @ f > 0.5]
+            d = c.P[m] - at
+            d -= (d @ f)[:, None] * f
+            k = m[np.argmin((d ** 2).sum(1))]
         isl = np.repeat(self.island, 8)[c.t]
         d = c.S - c.S[k]
+        u, v = d[:, 0], d[:, 1]
+        if upright:
+            # 붙일 자리 둘레에서 펼친 좌표(S)와 입은 자리(P) 사이를 한 판으로 맞추고, 위(+z)와 오른쪽이 S에서 어느 쪽인지 읽는다
+            near = np.flatnonzero((isl == isl[k]) & (((c.P - c.P[k]) ** 2).sum(1) < 0.025 ** 2))
+            A = np.linalg.lstsq(d[near], c.P[near] - c.P[k], rcond=None)[0]  # (2, 3): S의 한 걸음이 P에서 가는 곳
+            up = A[:, 2] / np.linalg.norm(A[:, 2])
+            side = np.array([up[1], -up[0]])
+            right = np.cross((0.0, 0.0, 1.0), c.N[k])  # 천을 마주 본 사람의 오른쪽
+            if (side @ A) @ right < 0:
+                side = -side
+            u, v = d @ side, d @ up
         x, y = np.cos(turn), np.sin(turn)
-        return d[:, 0] * x + d[:, 1] * y, -d[:, 0] * y + d[:, 1] * x, isl == isl[k]
+        return u * x + v * y, -u * y + v * x, isl == isl[k]
 
     def occlusion(self, others=()):
         """가려진 정도와 주름의 오목함. 점마다 한 번만 재고 그림에서 잇는다"""
@@ -291,8 +379,10 @@ def quarter(C):
     return out.reshape((-1,) + C.shape[1:])
 
 
-def weld(P, near=2e-5):
-    _, inv = np.unique(np.round(P / near).astype(np.int64), axis=0, return_inverse=True)
+def weld(P, apart=None, near=2e-5):
+    """같은 자리의 점을 한 무리로 묶는다. apart가 다르면 같은 자리여도 묶지 않는다"""
+    apart = np.zeros(len(P)) if apart is None else np.asarray(apart, float)
+    _, inv = np.unique(np.column_stack([np.round(P / near), apart]).astype(np.int64), axis=0, return_inverse=True)
     return inv.ravel()
 
 

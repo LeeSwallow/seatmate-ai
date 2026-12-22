@@ -25,6 +25,7 @@ CACHE = os.path.join(tempfile.gettempdir(), 'seatmate_outfits')
 def drape(q, colliders, fabric='tee', rest=None, shrink=None, frames=50, gravity=0.25, gap=0.003, air=2.0, hold=None, after=1, self_gap=0.0, stiff=1.0, quality=8, pressure=0.0):
     """q를 떨어뜨린 결과의 점 자리를 돌려준다.
 
+    colliders: (점, 면) 또는 (점, 면, 'open'). open은 티셔츠처럼 뚫린 천이다. 가장자리 너머의 점은 파묻힌 것으로 보지 않는다
     rest: 재단한 크기(점 자리). 몸보다 길게 재단하면 남는 천이 주름이 된다
     shrink: 점마다 줄어드는 비율(고무단). hold: 점마다 붙잡는 정도(0~1)
     """
@@ -41,14 +42,16 @@ def drape(q, colliders, fabric='tee', rest=None, shrink=None, frames=50, gravity
         r.P = np.load(kept)
         return r
     q = q.copy()
-    for V, F in colliders:  # 처음부터 몸에 파묻힌 점은 밖으로 꺼낸다
+    for V, F, *kind in colliders:  # 처음부터 몸에 파묻힌 점은 밖으로 꺼낸다
         t = Tree(V, F)
         for _ in range(3):
             near, n, d = t.near(q.P)
             low = (d < gap) & (np.linalg.norm(q.P - near, axis=1) < 0.03)
+            if kind:
+                low &= np.linalg.norm(q.P - near - d[:, None] * n, axis=1) < 0.004
             q.P[low] = near[low] + n[low] * gap * 1.1
     made = []
-    for V, F in colliders:
+    for V, F, *_ in colliders:
         c = mesh_object('collider', V, F)
         c.modifiers.new('c', 'COLLISION')
         c.collision.thickness_outer = gap

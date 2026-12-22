@@ -1,0 +1,55 @@
+{
+ "id": "varsity_jacket",
+ "name": "야구 점퍼",
+ "slot": "outer",
+ "layer": 3,
+ "look": {
+  "sheen": 0.25,
+  "gloss": 0.55,
+  "lining": "#8f8783"
+ },
+ "variants": {
+  "navy": {
+   "name": "남색",
+   "swatch": "#2b3a5c",
+   "tints": [
+    "#2b3a5c",
+    "#efe9dc",
+    "#f4f0e4"
+   ]
+  },
+  "green": {
+   "name": "숲색",
+   "swatch": "#2f4f40",
+   "tints": [
+    "#2f4f40",
+    "#ece4d2",
+    "#f3ead4"
+   ]
+  },
+  "burgundy": {
+   "name": "포도주색",
+   "swatch": "#6d2c36",
+   "tints": [
+    "#6d2c36",
+    "#e9e4dc",
+    "#f2ead9"
+   ]
+  }
+ },
+ "cover": {
+  "torso": "0000000000000000000000000000000000000000000000000000c3ffc3ffc3ffe7ffc3ffe7ffe7ffc3ffc3ffc3ffc3ffc3ffc1ff81ff007ec3ff81ff00ff000000000000000000000000000000000000",
+  "arm_l": "00000000ffffffffffc7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ffc00000000000000000000000000000000000000000000000000000000",
+  "arm_r": "00000000ffffffffffc7ffefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ffc00000000000000000000000000000000000000000000000000000000"
+ },
+ "cover_inner": {
+  "torso": "00000000000000000000000000000000000000000000000000000000c3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff81ff007e81ff00e70000000000000000000000000000000000000000",
+  "arm_l": "00000000c01fe07fffc7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfe0000000000000000000000000000000000000000000000000000000000000",
+  "arm_r": "00000000c01fe07fffc7ffefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbbe0000000000000000000000000000000000000000000000000000000000000"
+ },
+ "springs": [],
+ "size": {
+  "triangles": 10088,
+  "vertices": 5519
+ }
+}

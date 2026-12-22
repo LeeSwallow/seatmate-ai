@@ -1,0 +1,77 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.varsity-jacket",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "야구 점퍼",
+  "summary": "모직 몸통에 가죽 소매를 단 캠퍼스 점퍼",
+  "description": "줄무늬 고무단과 똑딱단추, 가슴의 펠트 글자를 단 야구 점퍼다. 앞을 열고 줄무늬 티셔츠와 청바지 위에 입는다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "과잠",
+    "점퍼",
+    "캠퍼스",
+    "겉옷"
+  ],
+  "collections": [
+    "campus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "옷본, 모양, 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true,
+    "note": "처음부터 직접 만든 옷이다. 실제 상표나 남의 의상을 본뜨지 않았다."
+  },
+  "goes_with": [
+    "outfit.stripe-tee",
+    "outfit.straight-jeans",
+    "outfit.crew-socks",
+    "outfit.court-sneakers"
+  ],
+  "payload": {
+    "scene": "varsity_jacket.glb",
+    "manifest": "wear.json",
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "outer"
+    ],
+    "variants": [
+      {
+        "id": "navy",
+        "name": "남색",
+        "swatch": "#2b3a5c"
+      },
+      {
+        "id": "green",
+        "name": "숲색",
+        "swatch": "#2f4f40"
+      },
+      {
+        "id": "burgundy",
+        "name": "포도주색",
+        "swatch": "#6d2c36"
+      }
+    ],
+    "x-with": [
+      "stripe_tee",
+      "straight_jeans",
+      "crew_socks",
+      "court_sneakers"
+    ]
+  },
+  "thumbnail": "thumb.webp",
+  "size": {
+    "triangles": 10088,
+    "disk_mb": 6.37
+  }
+}

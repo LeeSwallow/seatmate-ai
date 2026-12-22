@@ -1,0 +1,69 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.crew-socks",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "골지 양말",
+  "summary": "발목 위까지 오는 골지 면양말",
+  "description": "세로 골이 선 목과 두 줄 무늬의 발목 양말이다. 흰 가죽 운동화와 함께 신는다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "양말",
+    "골지"
+  ],
+  "collections": [
+    "rest"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "옷본, 모양, 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true,
+    "note": "처음부터 직접 만든 옷이다. 실제 상표나 남의 의상을 본뜨지 않았다."
+  },
+  "goes_with": [
+    "outfit.court-sneakers"
+  ],
+  "payload": {
+    "scene": "crew_socks.glb",
+    "manifest": "wear.json",
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "socks"
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "name": "흰색",
+        "swatch": "#f5f2ec"
+      },
+      {
+        "id": "grey",
+        "name": "회색 줄",
+        "swatch": "#b9b8b8"
+      },
+      {
+        "id": "navy",
+        "name": "남색",
+        "swatch": "#33425f"
+      }
+    ],
+    "x-with": [
+      "court_sneakers"
+    ]
+  },
+  "thumbnail": "thumb.webp",
+  "size": {
+    "triangles": 3264,
+    "disk_mb": 0.4
+  }
+}

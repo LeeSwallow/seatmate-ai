@@ -1,0 +1,7 @@
+# link.ps1이 만드는 연결과 사본, 고도의 캐시
+modules/
+assets/
+addons/
+.godot/
+*.log
+probe/

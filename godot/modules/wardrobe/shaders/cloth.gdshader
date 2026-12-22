@@ -27,6 +27,8 @@ uniform float _RimLightingMix : hint_range(0.0, 1.0) = 1.0;
 uniform float _RimFresnelPower : hint_range(0.0, 100.0) = 5.0;
 uniform float _RimLift : hint_range(0.0, 1.0) = 0.02;
 
+const float TINT_LEAK = 0.15; // tint의 합이 이만큼 모자라도 다 물든 것으로 본다. 시험이 이 값을 읽는다
+
 varying vec3 face_normal;
 varying vec3 lit;
 varying vec3 shade;
@@ -38,8 +40,12 @@ void fragment() {
 	vec4 tex = texture(albedo_tex, UV);
 	vec3 orm = texture(orm_tex, UV).rgb;
 	vec3 mask = texture(tint_tex, UV).rgb;
-	float dyed = clamp(mask.r + mask.g + mask.b, 0.0, 1.0);
-	vec3 dye = tint_1.rgb * mask.r + tint_2.rgb * mask.g + tint_3.rgb * mask.b + vec3(1.0 - dyed);
+	// 물들지 않은 몫(bare). GPU용으로 눌러 담은 그림은 두 색이 만나는 자리에서 합이 1에 조금 못 미친다.
+	// 그 틈을 흰색으로 채우면 짙은 민무늬 천에 옅은 줄이 비치므로, 작은 틈은 다 물든 것으로 본다
+	float total = mask.r + mask.g + mask.b;
+	float bare = clamp((1.0 - total - TINT_LEAK) / (1.0 - TINT_LEAK), 0.0, 1.0);
+	vec3 dye = tint_1.rgb * mask.r + tint_2.rgb * mask.g + tint_3.rgb * mask.b;
+	dye = dye / max(total, 0.001) * (1.0 - bare) + vec3(bare);
 	vec3 base = tex.rgb * dye;
 	base *= mix(shade_hue.rgb, vec3(1.0), orm.r);
 	vec3 n = texture(normal_tex, UV).rgb;

@@ -16,6 +16,9 @@ const TONE := ["_Color", "_ShadeColor", "_ShadeShift", "_ShadeToony", "_ReceiveS
 ## 모델이 처음부터 입고 있는 옷. 자리마다 재질 이름에 들어 있는 글자
 const OWN := { top = "Tops", bottom = "Bottoms", shoes = "Shoes" }
 
+## 겉옷에 덮인 안쪽 옷의 점을 안으로 넣는 깊이(미터). 안쪽 옷과 살갗 사이의 여유(13mm쯤)보다 작다
+const TUCK := 0.004
+
 var skeleton: Skeleton3D
 var body: MeshInstance3D
 var worn := {} # 자리 → { item, variant, nodes }
@@ -56,7 +59,7 @@ func release() -> void:
 	for slot in worn.keys():
 		_drop(slot)
 	if is_instance_valid(body) and _whole:
-		body.mesh = _whole
+		_set_body(_whole)
 	_whole = null
 
 func _exit_tree() -> void:
@@ -203,7 +206,7 @@ func _mask() -> void:
 			hide[s] = true
 		skin = _merge(skin, BodyMap.read_cover(item.get("cover", {})))
 	if hide.is_empty() and skin.is_empty():
-		body.mesh = _whole
+		_set_body(_whole)
 	else:
 		var made := ArrayMesh.new()
 		for s in _surfaces:
@@ -219,9 +222,21 @@ func _mask() -> void:
 			made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 			made.surface_set_material(made.get_surface_count() - 1, s.material)
 			made.surface_set_name(made.get_surface_count() - 1, s.name)
-		body.mesh = made
+		_set_body(made)
 	for slot: String in worn:
 		_mask_inner(slot)
+
+## 몸의 메시를 바꿔 끼운다. 미리보기처럼 면마다 재질을 덮어쓴 캐릭터도 있어서, 덮어쓴 재질을 원래 재질에 맞춰 옮겨 준다
+func _set_body(mesh: Mesh) -> void:
+	var keep := {}
+	if body.mesh:
+		for i in body.mesh.get_surface_count():
+			var own := body.get_surface_override_material(i)
+			if own and body.mesh.surface_get_material(i):
+				keep[body.mesh.surface_get_material(i)] = own
+	body.mesh = mesh
+	for i in mesh.get_surface_count():
+		body.set_surface_override_material(i, keep.get(mesh.surface_get_material(i)))
 
 func _merge(a: PackedByteArray, b: PackedByteArray) -> PackedByteArray:
 	if a.is_empty():
@@ -243,7 +258,16 @@ static func _cut(index: PackedInt32Array, cells: PackedInt32Array, hidden: Packe
 		out.append(index[i + 2])
 	return out
 
-## 더 바깥에 입은 옷이 덮는 자리를 지운다
+## 덮인 칸의 점을 안으로 넣는다
+static func _tuck(points: PackedVector3Array, normals: PackedVector3Array, cells: PackedInt32Array, hidden: PackedByteArray) -> PackedVector3Array:
+	var out := points.duplicate()
+	for i in out.size():
+		if cells[i] >= 0 and hidden[cells[i]]:
+			out[i] -= normals[i] * TUCK
+	return out
+
+## 더 바깥에 입은 옷이 덮는 자리를 지운다.
+## 덮인 칸과 드러난 칸에 걸친 면은 남는데, 그 면에서 덮인 쪽의 점은 TUCK만큼 안으로 넣는다. 그러지 않으면 겉옷을 뚫고 나온 조각이 보인다
 func _mask_inner(slot: String) -> void:
 	var me: Dictionary = worn[slot]
 	var layer: int = me.item.get("layer", 1)
@@ -268,6 +292,7 @@ func _mask_inner(slot: String) -> void:
 				part.append(BodyMap.part_of(n.skin.get_bind_name(b)))
 			var cells := BodyMap.locate(arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_BONES], arrays[Mesh.ARRAY_WEIGHTS], part, _joints)
 			arrays[Mesh.ARRAY_INDEX] = _cut(arrays[Mesh.ARRAY_INDEX], cells, over)
+			arrays[Mesh.ARRAY_VERTEX] = _tuck(arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_NORMAL], cells, over)
 			if arrays[Mesh.ARRAY_INDEX].is_empty(): # 모두 덮이면 보이지 않는 면 하나만 남긴다. 재질의 차례를 지키기 위해서다
 				arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 0, 0])
 			made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, whole.surface_get_blend_shape_arrays(i))

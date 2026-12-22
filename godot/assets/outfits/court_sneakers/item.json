@@ -1,0 +1,70 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.court-sneakers",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "가죽 운동화",
+  "summary": "도톰한 고무 밑창의 흰 가죽 운동화",
+  "description": "앞코와 뒤축을 덧대어 박은 낮은 가죽 운동화다. 끈 네 줄과 도톰한 혀, 앞코의 작은 숨구멍이 있다. 골지 양말과 함께 신는다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "운동화",
+    "신발",
+    "가죽"
+  ],
+  "collections": [
+    "campus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "옷본, 모양, 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true,
+    "note": "처음부터 직접 만든 옷이다. 실제 상표나 남의 의상을 본뜨지 않았다."
+  },
+  "goes_with": [
+    "outfit.crew-socks"
+  ],
+  "payload": {
+    "scene": "court_sneakers.glb",
+    "manifest": "wear.json",
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "shoes"
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "name": "흰색",
+        "swatch": "#f4f1ec"
+      },
+      {
+        "id": "navy",
+        "name": "남색 포인트",
+        "swatch": "#33425f"
+      },
+      {
+        "id": "black",
+        "name": "검정",
+        "swatch": "#2c2c31"
+      }
+    ],
+    "x-with": [
+      "crew_socks"
+    ]
+  },
+  "thumbnail": "thumb.webp",
+  "size": {
+    "triangles": 6716,
+    "disk_mb": 1.18
+  }
+}

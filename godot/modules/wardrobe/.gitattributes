@@ -1,0 +1,2 @@
+# Windows PowerShell 5.1은 BOM 없는 파일을 CP949로 읽는다. 줄끝이 LF면 한글로 끝나는 주석이 다음 줄까지 삼킨다
+*.ps1 text eol=crlf
