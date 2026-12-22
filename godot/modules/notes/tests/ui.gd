@@ -1,12 +1,25 @@
 extends "window_script.gd"
 ## 진짜 화면에 소식을 넣어 쓰기, 지우기, 옮기기, 글, 도형, 태블릿, 저장까지 이어서 확인한다. 창 없이도 돈다.
 ##   pwsh -File tests/dev.ps1 test   (run.gd 다음에 이것도 돈다)
+##   pwsh -File tests/dev.ps1 run -s res://modules/notes/tests/ui.gd   (창을 띄우고 이것만)
 
 const Stroke := preload("../core/stroke.gd")
 const PageView := preload("../view/page_view.gd")
 const TextLayout := preload("../core/text_layout.gd")
 const Library := preload("../core/library.gd")
 
+## 시험이 넘기는 시계. 저절로 가지 않으므로 컴퓨터가 느려도 결과가 같다.
+class Ticks extends RefCounted:
+	var at := 100000
+
+	func ticks_msec() -> int:
+		return at
+
+	func skip(seconds: float) -> void:
+		at += int(seconds * 1000.0)
+
+
+var clock := Ticks.new()
 var demo: Node
 var screen: Control
 var view: PageView
@@ -27,9 +40,19 @@ func near(a: float, b: float, by: float, what: String) -> void:
 
 
 ## 종이의 한 점이 창의 어디인가. 태블릿 안이면 카메라로 본 자리를 준다.
+## 창 밖이면 눌러도 아무 일이 없어 엉뚱한 획을 견주게 되므로 여기서 틀렸다고 센다. 아래쪽은 reach로 먼저 끌어온다.
 func at(page: Vector2) -> Vector2:
 	var p: Vector2 = view.get_global_transform_with_canvas() * view.from_page(page)
-	return demo.tablet.seen_at(demo.camera, p) if through_tablet else p
+	if through_tablet:
+		p = demo.tablet.seen_at(demo.camera, p)
+	if not root.get_visible_rect().has_point(p):
+		check(false, "종이의 %s은(는) 창 밖 %s이라 누를 수 없다" % [page, p])
+	return p
+
+
+## 종이의 이 높이가 위쪽에 오도록 넘긴다. view.fit()이 처음 자리로 되돌린다.
+func reach(y: float) -> void:
+	view.pan(Vector2(0, 60.0 - view.from_page(Vector2(0, y)).y))
 
 
 func motion(p: Vector2, pressure := -1.0, tilt := Vector2.ZERO, flip := false, held := MOUSE_BUTTON_MASK_LEFT) -> void:
@@ -54,6 +77,12 @@ func button(p: Vector2, down: bool, index := MOUSE_BUTTON_LEFT, keys := {}) -> v
 	root.push_input(e, true)
 
 
+## 바퀴 한 칸. 윈도우의 고돗은 누름과 뗌을 함께 보낸다. 뗌이 빠지면 고돗이 단추 하나를 계속 눌린 것으로 센다.
+func wheel(p: Vector2, index: MouseButton, keys := {}) -> void:
+	button(p, true, index, keys)
+	button(p, false, index, keys)
+
+
 func key(code: Key, ctrl := false, shift := false, unicode := 0) -> void:
 	for down: bool in [true, false]:
 		var e := InputEventKey.new()
@@ -70,6 +99,13 @@ func type(text: String) -> void:
 		key(KEY_UNKNOWN, false, false, c.unicode_at(0))
 
 
+## 누르고 있는 동안의 한 프레임. 진짜 프레임을 넘기지 않으므로 누름과 뗌 사이에 다른 소식(포커스를 잃으면 앱은 획을 끝낸다)이 끼어들 틈이 없다.
+func held_frame() -> void:
+	if view.is_processing() and view.can_process(): # 고돗도 이럴 때만 부른다
+		view._process(0.0)
+	view._last_frame -= 1 # 다음 점은 다음 프레임에 온 것으로 센다
+
+
 ## 마우스(pressure가 음수)나 펜으로 한 획. 펜은 고돗처럼 눌림 소식에 필압을 싣지 않는다.
 func draw(way: Array, pen := false, tilt := Vector2.ZERO, flip := false, index := MOUSE_BUTTON_LEFT) -> void:
 	motion(at(way[0]), 0.0, tilt, flip, 0)
@@ -79,7 +115,7 @@ func draw(way: Array, pen := false, tilt := Vector2.ZERO, flip := false, index :
 		for k in range(1, steps + 1):
 			var p: Vector2 = Vector2(way[i - 1]).lerp(way[i], float(k) / steps)
 			motion(at(p), 0.35 + 0.4 * sin(PI * (i - 1 + float(k) / steps) / (way.size() - 1)) if pen else -1.0, tilt, flip)
-		await process_frame
+		held_frame()
 	button(at(way[-1]), false, index)
 	await process_frame
 
@@ -95,9 +131,14 @@ func last() -> Stroke:
 func go() -> void:
 	limit = 60.0
 	root.size = Vector2i(1600, 900)
+	if DisplayServer.get_name() == "headless": # 창이 없으면 고돗이 그리지 않아 이 소식이 오지 않는다. 기다리는 곳이 멈추지 않게 대신 알린다
+		process_frame.connect(func() -> void: RenderingServer.frame_post_draw.emit())
+	deafen()
+	DirAccess.make_dir_recursive_absolute(OUT + "store-demo") # 처음 돌리면 아직 없다
 	demo = fresh_demo()
 	screen = demo.module.make_screen()
 	view = screen.page_view
+	view.clock = clock
 	await wait(0.3)
 	await fresh_page()
 	await test_mouse()
@@ -119,6 +160,14 @@ func go() -> void:
 		await process_frame
 		quit(1)
 
+
+## 창에 오는 진짜 마우스, 글쇠, 포커스 소식을 듣지 않는다. 시험하는 동안 옆에서 다른 창을 쓰거나 글을 치고 있어도 결과가 같다.
+## 시험이 넣는 소식은 root.push_input으로 바로 가므로 그대로 들어간다. 닫기 단추는 듣는다.
+func deafen() -> void:
+	DisplayServer.window_set_input_event_callback(func(_e: InputEvent) -> void: pass)
+	DisplayServer.window_set_window_event_callback(func(what: DisplayServer.WindowEvent) -> void:
+		if what == DisplayServer.WINDOW_EVENT_CLOSE_REQUEST:
+			quit(1))
 
 func fresh_page() -> void:
 	screen.open_page(demo.module.library.add_page(screen.book_id, {"template": "ruled"}))
@@ -179,13 +228,24 @@ func test_erasers() -> void:
 
 
 func test_shapes() -> void:
-	button(at(Vector2(400, 1300)), true)
-	for i in 41:
-		var turn := TAU * i / 40.0
-		motion(at(Vector2(600, 1300) - Vector2(cos(turn), sin(turn)) * Vector2(200, 190)))
-	await wait(PageView.HOLD + 0.15)
+	clock.skip(1.0) # 펜을 놓은 지 오래되어 마우스로 본다
+	reach(1050)
+	var count: int = view.doc.strokes.size()
+	var ring := func(center: Vector2) -> void:
+		button(at(center - Vector2(200, 0)), true)
+		for i in 41:
+			var turn := TAU * i / 40.0
+			motion(at(center - Vector2(cos(turn), sin(turn)) * Vector2(200, 190)))
+	ring.call(Vector2(600, 1300))
+	clock.skip(PageView.HOLD - 0.05)
+	held_frame()
+	check(view.live != null and view.live.stroke.fit.is_empty(), "잠깐 멈춘 것으로는 다듬지 않는다")
+	motion(at(Vector2(400, 1300)) + Vector2(3, 0))
+	clock.skip(0.1)
+	held_frame()
+	check(view.live != null and view.live.stroke.fit.get("kind", "") == "ellipse", "손끝이 조금 떨려도 멈춘 것이고, 떼기 전에 보여 준다")
 	button(at(Vector2(400, 1300)), false)
-	check(last().fit.get("kind", "") == "ellipse", "멈추고 있으면 동그라미로 다듬는다")
+	check(view.doc.strokes.size() == count + 1 and last().fit.get("kind", "") == "ellipse", "멈추고 있으면 동그라미로 다듬는다")
 	check(last().points.size() > 20, "그린 점은 그대로 둔다")
 	button(at(Vector2(400, 1600)), true)
 	for i in 12:
@@ -196,8 +256,28 @@ func test_shapes() -> void:
 		e.button_mask = MOUSE_BUTTON_MASK_LEFT
 		root.push_input(e, true)
 	button(at(Vector2(840, 1600)), false)
-	check(last().fit.get("kind", "") == "line", "Shift는 자")
+	check(view.doc.strokes.size() == count + 2 and last().fit.get("kind", "") == "line", "Shift는 자")
 	await process_frame
+	# 계속 움직이면 오래 그려도 다듬지 않는다
+	ring.call(Vector2(1200, 1300))
+	for i in 4:
+		clock.skip(PageView.HOLD - 0.05)
+		held_frame()
+		motion(at(Vector2(1000, 1330 + i * 30)))
+	button(at(Vector2(1000, 1420)), false)
+	check(view.doc.strokes.size() == count + 3 and last().fit.is_empty(), "움직이는 동안에는 다듬지 않는다")
+	key(KEY_Z, true)
+	# 앱에서는 시계를 주지 않는다. 진짜 시간으로도 되는지 본다
+	view.clock = null
+	view._pen_at = -10000
+	ring.call(Vector2(1200, 1300))
+	OS.delay_msec(int(PageView.HOLD * 1000.0) + 50)
+	held_frame()
+	button(at(Vector2(1000, 1300)), false)
+	check(view.doc.strokes.size() == count + 3 and last().fit.get("kind", "") == "ellipse", "진짜 시간으로도 다듬는다")
+	view.clock = clock
+	key(KEY_Z, true)
+	check(view.doc.strokes.size() == count + 2, "다듬은 획도 한 번에 되돌린다")
 
 
 func test_lasso() -> void:
@@ -226,6 +306,7 @@ func test_lasso() -> void:
 
 
 func test_typing() -> void:
+	view.fit()
 	key(KEY_T)
 	button(at(Vector2(500, 700)), true)
 	button(at(Vector2(500, 700)), false)
@@ -302,11 +383,11 @@ func test_typing_ends() -> void:
 func test_view() -> void:
 	var before: float = view.zoom
 	var p := at(Vector2(900, 700))
-	button(p, true, MOUSE_BUTTON_WHEEL_UP, {&"ctrl_pressed": true})
+	wheel(p, MOUSE_BUTTON_WHEEL_UP, {&"ctrl_pressed": true})
 	check(view.zoom > before, "Ctrl+휠은 확대")
 	near(at(Vector2(900, 700)).distance_to(p), 0.0, 1.5, "가리킨 자리는 그대로")
 	var y: float = view.origin.y
-	button(p, true, MOUSE_BUTTON_WHEEL_DOWN)
+	wheel(p, MOUSE_BUTTON_WHEEL_DOWN)
 	check(view.origin.y < y, "휠은 옮기기")
 	key(KEY_0, true)
 	near(view.zoom, before, 0.001, "Ctrl+0은 너비 맞춤")
@@ -329,8 +410,7 @@ func drag(index: int, p: Vector2) -> void:
 
 func test_touch() -> void:
 	var count: int = view.doc.strokes.size()
-	await wait(0.55) # 펜을 뗀 직후에는 손바닥으로 본다
-	view._pen_at = -10000
+	clock.skip(PageView.PALM / 1000.0 + 0.05) # 펜을 뗀 직후에는 손바닥으로 본다
 	var y: float = view.origin.y
 	finger(0, Vector2(800, 600), true)
 	drag(0, Vector2(800, 500))
@@ -348,8 +428,11 @@ func test_touch() -> void:
 	fake.pressed = true
 	root.push_input(fake, true)
 	check(not view._down, "손가락이 만든 마우스는 버린다")
+	fake = fake.duplicate()
+	fake.pressed = false # 손가락을 떼면 이것도 온다
+	root.push_input(fake, true)
 	view.fit()
-	view._pen_at = Time.get_ticks_msec()
+	view._pen_at = clock.at
 	y = view.origin.y
 	finger(0, Vector2(800, 600), true)
 	drag(0, Vector2(800, 500))
@@ -381,7 +464,9 @@ func test_pages() -> void:
 func test_bus() -> void:
 	var bus: RefCounted = demo.ctx.bus
 	demo.module.library.edit_page(screen.page_id, {"title": "시험 범위"})
+	reach(1800)
 	await draw([Vector2(400, 2000), Vector2(500, 2000)])
+	view.fit()
 	check(bus.said(&"notes.writing").slice(-2) == [{"active": true}, {"active": false}], "쓰는 중 알림")
 	demo.module.library.save_now()
 	check(bus.said(&"note.saved")[-1] == {"id": screen.page_id, "title": "시험 범위"}, "note.saved")

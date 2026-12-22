@@ -52,6 +52,10 @@ var select_box := Rect2()
 var pen_seen := false # 진짜 펜을 본 적이 있는가
 var events := 0
 
+## 머문 시간을 재는 시계. ctx.clock처럼 생겼고 ticks_msec()을 가진 것을 주면 그것으로 잰다(시험이 시간을 앞당긴다).
+## 없으면 고돗의 시계를 쓴다. 벽시계(now)는 맞추다가 뒤로 갈 수 있어 여기에 쓰지 않는다.
+var clock: Object
+
 var _tiles_item: RID
 var _live_item: RID
 var _over_item: RID
@@ -309,6 +313,10 @@ func _draw_overlay() -> void:
 
 # ---------- 입력 ----------
 
+func _ticks() -> int:
+	return clock.ticks_msec() if clock != null and clock.has_method(&"ticks_msec") else Time.get_ticks_msec()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if doc == null:
 		return
@@ -341,7 +349,7 @@ func _motion(e: InputEventMouseMotion) -> void:
 	var real := (e.pressure > 0.0 and e.pressure < 1.0) or e.tilt != Vector2.ZERO
 	if real or e.pen_inverted:
 		pen_seen = true
-		_pen_at = Time.get_ticks_msec()
+		_pen_at = _ticks()
 	_inverted = e.pen_inverted
 	if e.pressure > 0.0:
 		_pressure = e.pressure
@@ -404,7 +412,7 @@ func _begin(e: InputEventMouseButton) -> void:
 	_active = mode
 	if e.button_index == MOUSE_BUTTON_MIDDLE or _space:
 		_active = Mode.HAND
-	elif e.button_index == MOUSE_BUTTON_RIGHT or (_inverted and Time.get_ticks_msec() - _pen_at < 300):
+	elif e.button_index == MOUSE_BUTTON_RIGHT or (_inverted and _ticks() - _pen_at < 300):
 		_active = Mode.ERASER # 펜의 옆 단추와 지우개 꼭지
 	if has_selection() and _active != Mode.HAND:
 		_grab = _handle_at(e.position)
@@ -463,11 +471,11 @@ func _start_ink(e: InputEvent) -> void:
 	s.grain = _grain(e)
 	s.started = Time.get_unix_time_from_system()
 	live = LiveInk.new(_live_item, s)
-	var real := Time.get_ticks_msec() - _pen_at < 300
+	var real := _ticks() - _pen_at < 300
 	live.push(to_page(e.position), _pressure if real else -1.0, 0, Vector2.ZERO)
 	_last_time = Time.get_ticks_usec()
 	_last_frame = Engine.get_process_frames()
-	_still_from = Time.get_ticks_msec()
+	_still_from = _ticks()
 	_still_at = e.position
 	writing.emit(true)
 
@@ -506,14 +514,14 @@ func _ink_to(e: InputEventMouseMotion) -> void:
 		live.show_fit(Shapes.line(Vector2(fit.points[0][0], fit.points[0][1]), at, true))
 	if e.position.distance_to(_still_at) > 5.0:
 		_still_at = e.position
-		_still_from = Time.get_ticks_msec()
+		_still_from = _ticks()
 
 
 func _check_hold() -> void:
 	if live == null or not shape_assist or not live.stroke.fit.is_empty():
 		return
-	if Time.get_ticks_msec() - _still_from > HOLD * 1000.0 and live.stroke.points.size() > 8:
-		_still_from = Time.get_ticks_msec() + 100000
+	if _ticks() - _still_from > HOLD * 1000.0 and live.stroke.points.size() > 8:
+		_still_from = _ticks() + 100000
 		var fit := Shapes.recognize(live.stroke.points)
 		if not fit.is_empty():
 			live.show_fit(fit)
@@ -525,7 +533,7 @@ func _end_ink() -> void:
 		return
 	var s := live.stroke
 	if not s.pressure.is_empty():
-		_pen_at = Time.get_ticks_msec()
+		_pen_at = _ticks()
 	InkMath.build(s)
 	doc.add([s], "획")
 	# 조각은 이 프레임에 다시 찍힌다. 반투명한 도구는 겹치면 진해지므로 바로 떼고, 나머지는 한 프레임 더 둔다
@@ -924,7 +932,7 @@ func is_editing() -> bool:
 
 func _touch(e: InputEvent) -> void:
 	# 펜을 쓰는 중이거나 막 뗀 참이면 손바닥이다
-	var palm := (_down and _active != Mode.HAND) or Time.get_ticks_msec() - _pen_at < PALM
+	var palm := (_down and _active != Mode.HAND) or _ticks() - _pen_at < PALM
 	if e is InputEventScreenTouch:
 		if e.pressed and not palm:
 			_touches[e.index] = e.position
