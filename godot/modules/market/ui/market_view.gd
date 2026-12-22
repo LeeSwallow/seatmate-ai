@@ -105,6 +105,7 @@ func _build() -> void:
 	_find.text_submitted.connect(func(_t: String) -> void:
 		if not cards.is_empty():
 			cards[0].cover.grab_focus())
+	_find.gui_input.connect(_on_find_key)
 	_filters = UI.flow(8)
 	_head = UI.pad(UI.column(10, [UI.row(10, [_find, _sorter()]), _filters]), ROOM, 18, ROOM, 12)
 	_main.add_child(_head)
@@ -602,17 +603,31 @@ func close() -> void:
 	market.tell_closed()
 
 
+## Esc 한 번에 한 걸음 물러난다: 자세히 보기 → 걸러 보기 → 둘러보기 → 닫기
+func step_back() -> void:
+	if detail:
+		leave_detail()
+	elif _filtering():
+		clear_filters()
+	elif place != "":
+		go("")
+	else:
+		close()
+
+
+# 찾기 칸은 Esc를 받으면 적기만 멈추고 삼킨다. 처음 초점이 여기에 있으니
+# 칸이 받기 전에 가로채서 다른 곳에서 누를 때와 똑같이 물러난다.
+# 한글을 조합하는 중이면 그 Esc는 조합을 끝내는 데 쓴다
+func _on_find_key(ev: InputEvent) -> void:
+	if ev.is_action_pressed("ui_cancel") and not _find.has_ime_text():
+		_find.accept_event()
+		step_back()
+
+
 func _unhandled_key_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if detail:
-			leave_detail()
-		elif _filtering():
-			clear_filters()
-		elif place != "":
-			go("")
-		else:
-			close()
+		step_back()
 	elif ev is InputEventKey and ev.pressed and detail == null and ((ev.keycode == KEY_F and ev.ctrl_pressed) or ev.keycode == KEY_SLASH):
 		get_viewport().set_input_as_handled()
 		_find.grab_focus()
