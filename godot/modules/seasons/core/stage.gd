@@ -9,7 +9,7 @@ const Pack := preload("pack.gd")
 const Anchors := preload("anchors.gd")
 const Loader := preload("loader.gd")
 const Lights := preload("../parts/string_lights.gd")
-const Window := preload("../parts/window.gd")
+const WindowPart := preload("../parts/window.gd") ## Godot의 Window와 이름이 겹치지 않게 Part를 붙인다
 const PARTS := {
 	"snow_globe": preload("../parts/snow_globe.gd"), "lantern": preload("../parts/lantern.gd"), "cocoa": preload("../parts/cocoa.gd"),
 	"gift": preload("../parts/nudge.gd"), "note": preload("../parts/nudge.gd"),
@@ -28,7 +28,7 @@ var _facts: Dictionary = {}
 var _props: Dictionary = {} # id → { node, body, part, spec }
 var _strings: Dictionary = {}
 var _glows: Array = [] # [OmniLight3D, 세기, 함께할 것]
-var _window: Window
+var _window: WindowPart
 var _live: Array[Node] = [] # tick을 부를 것
 var _shown: Dictionary = {} # 함께 꾸민 것
 var _all := false
@@ -276,7 +276,7 @@ func _open_window(w: Dictionary, sky: Dictionary) -> void:
 	if not _anchors.has("window.glass") or (w.is_empty() and sky.is_empty()):
 		return
 	var glass := _anchors.about("window.glass")
-	_window = Window.new()
+	_window = WindowPart.new()
 	add_child(_window)
 	var frost := _loader.take(pack.path(str(w.get("frost_map", "-")))) as Texture2D
 	if frost and float(w.get("frost", 0.0)) > 0.0:
