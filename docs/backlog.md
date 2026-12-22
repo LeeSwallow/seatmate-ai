@@ -28,6 +28,7 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r3-lod-debts | fix(godot): 예산에 빚으로 적어 둔 모델 17개의 LOD 줄이기(크리스마스 11, 강의실 5, 책상 1). `window_frame`과 `snow_globe`는 LOD1이 없다. 목표 숫자는 `kit/budget.json`의 `fix`에 있고, 끝나면 `check_budget.py --strict`가 0으로 끝난다 | 대기 |
 | r3-cast-budget | feat(godot): 인물과 옷의 예산 정하기. 지금은 세지 않고 이름만 알린다. 압축하지 않고 들어가는 그림도 함께 본다: 하린의 임시 옷과 머리색 18장 96.0MB, 차도연 11장 30.2MB, 본 앱의 `assets/props` 5장 26.7MB와 `assets/stage` 4장 16.0MB | 대기 |
 | r3-import-check | build(godot): `kit/import_rules.py --check`를 커밋 훅이나 CI에 붙이기. 지금은 사람이 돌려야 해서, 옛 캐시 위에서 다시 가져오다 기본값으로 돌아간 `.import`를 그대로 커밋할 수 있다. `r3-budget`의 pre-commit은 `.import`가 빠졌는지만 보고 설정은 보지 않는다. `kit/README.md`에는 이미 저장소에 든 `.import`가 되돌아갔으면 먼저 `git checkout`으로 되돌리고 다시 가져오라고 적는다(`import_rules.py`로만 고치면 uid가 새것으로 남는다) | 대기 |
+| r3-ignore-weights | build(godot): `godot/.gitignore`가 `*.gguf`와 `ai/llm`만 막아 `godot/ai/voice`와 `godot/ai/music`의 `.safetensors`, `.onnx`, `.pt`는 그대로 커밋될 수 있는 것. 목소리와 음악 브랜치를 합치기 전에 막는다 | 대기 |
 | r3-desk-catalog | fix(godot): 책상 모델과 `catalog.json`이 어긋난 것 맞추기. 책상 미리보기 시험 1400개 중 4개가 실패한다: earphone_case 세모 636(목록 316), tablet 1960(목록 1864), harin_notebook과 harin_candy_b의 겹침 | 대기 |
 | r4 | 웹 기능을 빠짐없이 옮긴다 | 진행 |
 | r4-seasons-window | fix(seasons): 계절 모듈이 혼자서도 읽히지 않는 문제 고치기 | 합침 |
@@ -70,7 +71,11 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | market-research | docs(market): 비슷한 상점과 장터 조사, 권고 M1~M16, 심사표 C1~C20 ([godot/docs/research/market.md](../godot/docs/research/market.md)) | 합침 |
 | r16-swatch-dots | fix(market): 자세히 보기의 색 점이 모두 검게 나와 흰색도 검은 점으로 보이는 것. 테마의 아이콘 색이 점을 물들인다. `ui/detail.gd`에서 `b.icon = _dot(...)`을 둔 뒤 색 단추의 아이콘 색(보통, 올림, 누름, 초점)을 흰색으로 덮는다. 새 옷 다섯 벌과 함께 바로 눈에 띄므로 먼저 한다 | 대기 |
 | r16-urgency-words | test(market): 급하게 만드는 낱말 목록 다듬기: 놓치는 말('마지막 기회', '선착순', '남은 수량')을 더하고, 잘못 잡는 말('선물 상자', '세일러', '슬퍼하는')을 뺀다. 조사 문서의 동물의 숲 문장과 7장 `run_ui.gd` 결과도 고친다 | 대기 |
-| r17 | 우리만의 산타 옷과 크리스마스 | 대기 |
+| r17 | 우리만의 산타 옷과 크리스마스 | 진행 |
+| r17-models-in-repo | fix(godot): 크리스마스, 강의실, 책상 모델이 저장소에 들어가게 `.gitignore`의 `models`를 `/models`로 좁히기. 고친 것은 `r4-gitignore-data-models`(`0bd56e5`)와 `r3-commit-models`(`9dddb74`)에서 이미 들어갔고, 여기서는 새로 복제한 곳에서 다 읽히는지 확인했다 | 합침 |
+| r17-tree-clip | fix(godot): 트리가 옆 책상의 가방을 뚫는 것. `season.json`의 트리나 `campus/layout.json`의 가방을 옮긴다. 리스도 걸이 없이 창 앞에 떠 있어 고리나 끈을 단다 | 대기 |
+| r17-seasons-module | feat(seasons): 계절 모듈을 규약대로 갖추기: `module.json`, `tests/run.gd`, 없는데 `dev/project.godot`이 가리키는 `demo.tscn`. 시험 방(`seasons/dev`의 `harin.gd`, `room.gd`)의 하린이 팔을 옆으로 벌리고 있고 낮 2시에 옷이 하얗게 날아가는 것도 함께 고친다. 그래야 R17 화면을 하린까지 넣고 심사할 수 있다 | 대기 |
+| r17-toggle | feat(godot): 크리스마스 방을 사용자가 켜고 끄기. 지금은 날짜(12월 1일~30일)와 시험용 명령줄로만 켜진다. 마켓 항목과 설정 스위치를 본 앱의 방에 잇는다 | 대기 |
 | r18 | 장기 기억: 저장, 정리, 꺼내기 | 대기 |
 | r19 | 오류와 문제 관리 | 대기 |
 | r20 | 화면과 그래픽 설정 | 대기 |
@@ -87,4 +92,5 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | first-10 | 처음 10분과 한 작품으로 보이는 화면 | 대기 |
 | soak | 두 시간 켜 두기: 메모리와 그리는 일 | 대기 |
 | install | 설치 파일과 모델 받기 | 대기 |
+| lic-credits | docs(godot): 에셋마다 출처와 조건을 `CREDITS.md`에 적기. 크리스마스, 강의실, 책상 모델은 저장소의 `tools/blender` 스크립트로 만들었지만 그렇게 적은 줄이 없다 | 대기 |
 | release-notes | 팔 때 필요한 것: 만든 이와 조건, AI 안내, 개인정보 | 사용자 |
