@@ -21,7 +21,10 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | --- | --- | --- |
 | r1 | 대학 세미나실로 보이는 방 | 대기 |
 | r2 | 책상 위에 놓인 진짜 같은 태블릿 | 대기 |
-| r3 | Blender 에셋의 폴리곤, 노말맵, LOD 예산 | 대기 |
+| r3 | Blender 에셋의 폴리곤, 노말맵, LOD 예산 | 진행 |
+| r3-commit-models | fix(godot): Blender로 만든 모델 101개와 그림의 가져오기 설정(`.import`)을 맞춰 저장소에 넣기 | 합침 |
+| r3-import-check | build(godot): `kit/import_rules.py --check`를 커밋 훅이나 CI에 붙이기. 지금은 사람이 돌려야 해서, 옛 캐시 위에서 다시 가져오다 기본값으로 돌아간 `.import`를 그대로 커밋할 수 있다. `r3-budget`의 pre-commit은 `.import`가 빠졌는지만 보고 설정은 보지 않는다. `kit/README.md`에는 이미 저장소에 든 `.import`가 되돌아갔으면 먼저 `git checkout`으로 되돌리고 다시 가져오라고 적는다(`import_rules.py`로만 고치면 uid가 새것으로 남는다) | 대기 |
+| r3-desk-catalog | fix(godot): 책상 모델과 `catalog.json`이 어긋난 것 맞추기. 책상 미리보기 시험 1400개 중 4개가 실패한다: earphone_case 세모 636(목록 316), tablet 1960(목록 1864), harin_notebook과 harin_candy_b의 겹침 | 대기 |
 | r4 | 웹 기능을 빠짐없이 옮긴다 | 진행 |
 | r4-seasons-window | fix(seasons): 계절 모듈이 혼자서도 읽히지 않는 문제 고치기 | 합침 |
 | r4-class-name-clash | fix(godot): 본 앱과 모듈의 이름 겹침 없애기 | 합침 |

@@ -1,11 +1,12 @@
 extends Node3D
 ## 시험용 세미나실. assets/campus의 배치표를 읽어 진짜 자리에 진짜 모델을 놓는다.
 ## 본 앱의 방이 아니다. 계절 소품이 방, 하린과 어울리는지 보려고 만든 무대다.
+## 에셋은 res://assets에만 연결한다. 같은 폴더를 다른 자리에 또 연결하면 가져올 때마다 저장소의 .import가 바뀐다.
 
 const COLORS := ["top", "bottom", "city", "sun", "room"]
 const Blend := preload("res://modules/seasons/core/light_preset.gd")
 
-var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://campus/layout.json"))
+var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/campus/layout.json"))
 var rows: Array = JSON.parse_string(FileAccess.get_file_as_string("res://outside/light.json"))
 var sun := DirectionalLight3D.new()
 var fill := DirectionalLight3D.new()
@@ -38,7 +39,7 @@ static func _v(a: Array) -> Vector3:
 
 
 func _put(name: String, at: Vector3, turn: float, folder := "campus") -> Node3D:
-	var path := "res://%s/models/%s.glb" % [folder, name]
+	var path := "res://assets/%s/models/%s.glb" % [folder, name]
 	if not ResourceLoader.exists(path):
 		return null
 	var node: Node3D = (load(path) as PackedScene).instantiate()
@@ -56,7 +57,8 @@ func _look(file: String, folder := "campus", tile := 0.0) -> StandardMaterial3D:
 	if _made.has(file):
 		return _made[file]
 	var m := StandardMaterial3D.new()
-	var base := "res://%s/textures/%s_" % [folder, file]
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var base := "res://assets/%s/textures/%s_" % [folder, file]
 	m.albedo_texture = load(base + "albedo.png")
 	if ResourceLoader.exists(base + "normal.png"):
 		m.normal_enabled = true
@@ -90,7 +92,7 @@ func _shell() -> void:
 
 
 func _desk() -> void:
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://desk/layout.json"))
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/desk/layout.json"))
 	for i: Dictionary in data.sets.campus.items:
 		if not i.has("at"):
 			continue
@@ -112,7 +114,7 @@ func _desk_look(name: String, part: String) -> Material:
 		sheet = "desk_paper"
 	if sheet == "desk_tablet":
 		var m := StandardMaterial3D.new()
-		m.albedo_texture = load("res://desk/textures/desk_tablet_mine_albedo.png")
+		m.albedo_texture = load("res://assets/desk/textures/desk_tablet_mine_albedo.png")
 		return m
 	return _look(sheet, "desk")
 

@@ -34,3 +34,17 @@ for p in props:
 - 한 장 찍어 보기: `blender.exe --background --factory-startup --python kit/preview.py -- 나올그림.png 모델.glb [--back] [--lod1] [--turn 28] [--pitch 18]`
 
 `pack_uv`, `bake_set`은 물건을 여러 개 넣어 그림 한 벌을 나눠 쓰게 하는 것이 기본이다. 그림이 늘어날수록 VRAM과 그리기 횟수가 늘어난다.
+
+## Godot으로 가져오는 설정
+
+뽑은 GLB와 그림은 `.import`와 함께 저장소에 넣는다. 빠지면 받는 사람마다 Godot의 기본값(압축 없음, 밉맵 없음)으로 들어간다. 강의실 한 묶음만 빠져도 그림이 VRAM을 120MB 더 쓰고, 천장 타일과 문에 붙인 글이 멀리서 자글거렸다.
+
+```sh
+godot --headless --path <묶음을 res://assets/<묶음>으로 연결한 프로젝트> --import
+python kit/import_rules.py ../../assets/<묶음>            # 설정을 고친다
+godot --headless --path <같은 프로젝트> --import
+python kit/import_rules.py --check ../../assets/<묶음>    # 0개가 다르다고 할 때까지 되풀이한다
+```
+
+- 새로 더하거나 다시 뽑은 뒤에는 `--check`를 돌린다. `.import`가 없거나, 설정이 다르거나, 가져오지 못한 채 남은 것이 있으면 1로 끝난다.
+- 셰이더 옆에 생기는 `.uid`도 함께 넣는다.
