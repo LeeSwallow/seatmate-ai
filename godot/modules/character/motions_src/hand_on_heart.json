@@ -1,0 +1,18 @@
+{
+ "id": "hand_on_heart",
+ "label": "가슴에 손",
+ "when": "고맙거나 뭉클할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.6,
+ "tail": 0.8,
+ "hold": 1.8,
+ "priority": 35,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["thanks"],
+ "emotions": ["touched", "happy", "shy"],
+ "keys": [
+  {"t": 0, "right": "on_heart", "grip_right": "flat", "nod": 0.1, "tilt": 0.06, "curl": 0.03}
+ ]
+}

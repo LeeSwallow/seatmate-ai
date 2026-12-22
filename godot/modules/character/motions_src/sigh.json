@@ -1,0 +1,21 @@
+{
+ "id": "sigh",
+ "label": "한숨 돌리기",
+ "when": "안심하거나 지쳤을 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.6,
+ "tail": 0.8,
+ "priority": 25,
+ "parts": ["core", "shoulders"],
+ "cooldown": "sigh",
+ "tags": ["tired", "calm"],
+ "emotions": ["neutral", "sulky", "sleepy", "touched"],
+ "events": [
+  {"at": 1.1, "face": "blow", "hold": 1.0}
+ ],
+ "keys": [
+  {"t": 0, "curl": -0.07, "shrug_r": 0.13, "shrug_l": 0.13, "lift": 0.06, "move": 0.9},
+  {"t": 1.1, "curl": 0.15, "shrug_r": -0.05, "shrug_l": -0.05, "lift": 0.0, "nod": 0.16, "lean": 0.03, "move": 1.1}
+ ]
+}

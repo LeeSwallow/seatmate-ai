@@ -1,0 +1,46 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "minigame.refs",
+  "kind": "minigame",
+  "version": "1.0.0",
+  "name": "참고문헌 정리",
+  "summary": "뒤섞인 참고문헌을 순서대로 놓습니다",
+  "description": "하린의 논문 참고문헌을 이름, 연도, 제목 차례로 맞춥니다. 제목과 이름은 모두 지어낸 것입니다. 틀리면 몇 줄만 옮기면 되는지 알려 줍니다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "쉬는 시간",
+    "차분한"
+  ],
+  "thumbnail": "thumb.png",
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "게임과 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "requires": {
+    "modules": [
+      "minigames"
+    ]
+  },
+  "size": {
+    "vram_mb": 6
+  },
+  "payload": {
+    "game": "refs",
+    "demo": "demo.tscn",
+    "minutes": 2,
+    "controls": [
+      "mouse",
+      "keyboard",
+      "pen"
+    ]
+  }
+}

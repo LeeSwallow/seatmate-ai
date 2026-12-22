@@ -1,0 +1,21 @@
+{
+ "id": "think",
+ "label": "턱에 손 대고 생각",
+ "when": "질문을 받고 생각할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 5.2,
+ "tail": 0.8,
+ "hold": 2.6,
+ "priority": 30,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["think", "ask"],
+ "emotions": ["curious", "serious", "neutral"],
+ "events": [
+  {"at": 0.5, "look": "up", "until": 3.0}
+ ],
+ "keys": [
+  {"t": 0, "right": "on_chin", "grip_right": "chin", "lean": 0.1, "tilt": 0.08, "curl": 0.04}
+ ]
+}

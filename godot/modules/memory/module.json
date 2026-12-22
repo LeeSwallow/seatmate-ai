@@ -1,0 +1,19 @@
+{
+  "id": "memory",
+  "version": "1.0.0",
+  "name": "장기 기억",
+  "entry": "memory.gd",
+  "screen": "ui/memory_screen.gd",
+  "demo": "demo.tscn",
+  "depends": ["theme"],
+  "listens": [
+    "memory.heard", "memory.ask", "memory.set", "memory.scope", "memory.edit", "memory.forget", "memory.asked",
+    "task.created", "task.changed", "task.completed", "task.deleted",
+    "focus.finished", "event.finished", "minigame.finished", "note.saved", "note.deleted"
+  ],
+  "emits": [
+    "memory.ready", "memory.added", "memory.forgotten", "memory.skipped",
+    "memory.block", "memory.forget_asked", "memory.unsure", "memory.settings", "memory.trouble"
+  ],
+  "data_version": 1
+}

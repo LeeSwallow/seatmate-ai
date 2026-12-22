@@ -1,0 +1,20 @@
+{
+ "id": "desk_nap",
+ "label": "엎드려 쉬기",
+ "when": "쉬는 시간에 잠깐 잘 때 바탕 자세",
+ "layer": "full",
+ "posture": "seated",
+ "loop": true,
+ "length": 6,
+ "priority": 0,
+ "gaze": 0.0,
+ "tags": ["base", "nap"],
+ "emotions": ["sleepy"],
+ "next": ["wake_up"],
+ "keys": [
+  {"t": 0, "right": "nap_right", "left": "nap_left", "grip": "flat", "lean": 0.84, "curl": 0.42, "nod": 0.16, "tilt": 0.25, "turn": -0.55, "sway_z": -0.05}
+ ],
+ "wiggles": [
+  {"ch": "curl", "amp": 0.012, "hz": 0.1667}
+ ]
+}

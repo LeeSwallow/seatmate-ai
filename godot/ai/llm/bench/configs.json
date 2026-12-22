@@ -1,0 +1,29 @@
+{
+  "12b": {
+    "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "draft": "mtp-gemma-4-12B-it-Q4_0.gguf",
+    "args": ["-c", "8192", "-np", "1", "-ngl", "99", "--jinja", "--reasoning", "off", "-fa", "on", "--spec-type", "draft-mtp"],
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+  },
+  "12b-nomtp": {
+    "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "args": ["-c", "8192", "-np", "1", "-ngl", "99", "--jinja", "--reasoning", "off", "-fa", "on"],
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+  },
+  "26b": {
+    "model": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "draft": "mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+    "args": ["-c", "8192", "-np", "1", "-ngl", "99", "--n-cpu-moe", "17", "--jinja", "--reasoning", "off", "-fa", "on", "--spec-type", "draft-mtp"],
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+  },
+  "26b-nomtp": {
+    "model": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "args": ["-c", "8192", "-np", "1", "-ngl", "99", "--n-cpu-moe", "17", "--jinja", "--reasoning", "off", "-fa", "on"],
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+  },
+  "raon": {
+    "model": "raon-1-mini-IQ4_XS-nosteer.gguf",
+    "args": ["-c", "8192", "-np", "1", "-ngl", "99", "--n-cpu-moe", "16", "--jinja", "--reasoning", "off", "-fa", "on"],
+    "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "presence_penalty": 1.5}
+  }
+}

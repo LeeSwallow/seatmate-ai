@@ -1,0 +1,23 @@
+{
+ "id": "wake_up",
+ "label": "화들짝 깨기",
+ "when": "졸다가 불렸을 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 2.8,
+ "tail": 0.6,
+ "priority": 45,
+ "gaze": 0.3,
+ "tags": ["tired", "surprise"],
+ "emotions": ["sleepy", "surprised", "flustered"],
+ "events": [
+  {"at": 0.0, "face": "startled", "hold": 1.0},
+  {"at": 1.5, "face": "awkward_smile", "hold": 1.2}
+ ],
+ "keys": [
+  {"t": 0, "right": {"from": "jumpy", "wrist": [-0.15, 0.84, 0.2]}, "left": {"from": "mirror:jumpy", "wrist": [0.15, 0.84, 0.2]}, "grip": "open", "nod": -0.08, "lift": 0.05, "lean": -0.05, "shrug_r": 0.16, "shrug_l": 0.16, "speed": 2.4},
+  {"t": 0.55, "right": "rest_right", "left": "rest_left", "grip": "rest", "shrug_r": 0.04, "shrug_l": 0.04, "turn": 0.3, "nod": 0.0},
+  {"t": 1.15, "turn": -0.3},
+  {"t": 1.7, "turn": -0.05, "nod": 0.06}
+ ]
+}

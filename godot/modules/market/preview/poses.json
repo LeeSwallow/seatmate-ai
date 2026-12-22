@@ -1,0 +1,16 @@
+{
+  "_": "옷을 살필 때 쓰는 자세. 각도(도). T자로 선 자세가 0이고 앞이 +Z, 왼쪽이 +X. [숙이기, 왼쪽으로 돌기, 기울기]",
+  "stand": { "label": "서기", "bones": {
+    "LeftUpperArm": [4, -4, -70], "RightUpperArm": [4, 4, 70], "LeftLowerArm": [0, -14, -4], "RightLowerArm": [0, 14, 4],
+    "LeftHand": [0, 0, -4], "RightHand": [0, 0, 4], "LeftUpperLeg": [0, 0, 1.5], "RightUpperLeg": [0, 0, -1.5], "Head": [2, 0, 0] }, "grip": 0.28 },
+  "wave": { "label": "인사", "bones": {
+    "LeftUpperArm": [4, -4, -70], "LeftLowerArm": [0, -16, -4], "RightUpperArm": [0, 14, -34], "RightLowerArm": [0, 6, -26],
+    "RightHand": [0, 0, -6], "LeftHand": [0, 0, -4], "Spine": [0, 0, 1.5], "Head": [0, 0, 5], "LeftUpperLeg": [0, 0, 1.5], "RightUpperLeg": [0, 0, -1.5] }, "grip": 0.08, "swing": { "RightLowerArm": [0, 0, 12, 1.5] } },
+  "open": { "label": "팔 벌리기", "bones": {
+    "LeftUpperArm": [0, 0, -24], "RightUpperArm": [0, 0, 24], "LeftLowerArm": [0, -6, 0], "RightLowerArm": [0, 6, 0],
+    "LeftUpperLeg": [0, 0, 3], "RightUpperLeg": [0, 0, -3] }, "grip": 0.15 },
+  "sit": { "label": "앉기", "seat": 0.45, "bones": {
+    "LeftUpperArm": [-22, -4, -68], "RightUpperArm": [-22, 4, 68], "LeftLowerArm": [0, -54, 0], "RightLowerArm": [0, 54, 0],
+    "LeftHand": [0, 0, -6], "RightHand": [0, 0, 6], "LeftUpperLeg": [-86, 0, 0], "RightUpperLeg": [-86, 0, 0],
+    "LeftLowerLeg": [84, 0, 0], "RightLowerLeg": [84, 0, 0], "Spine": [2, 0, 0] }, "grip": 0.3 }
+}

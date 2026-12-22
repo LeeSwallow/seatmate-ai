@@ -1,0 +1,36 @@
+{
+  "_": "하린이 게임 중에 하는 말. 묶음마다 겹치지 않게 돌아가며 나온다.",
+  "start": [
+    { "emotion": "happy", "text": "자판기 앞에 캔이 이만큼 있길래 다 들고 왔어." },
+    { "emotion": "smirk", "text": "어디까지 쌓을 수 있는지 보자. 난 네 개에서 무너졌어." }
+  ],
+  "good": [
+    { "emotion": "happy", "text": "오, 됐다." },
+    { "emotion": "neutral", "text": "좋아, 다음 거." },
+    { "emotion": "curious", "text": "다음은 뭐 올릴 거야?" },
+    { "emotion": "happy", "text": "잘 올라갔다." }
+  ],
+  "perfect": [
+    { "emotion": "surprised", "text": "와, 딱 맞았어." },
+    { "emotion": "proud", "text": "방금 거 봤지? 진짜 반듯해." },
+    { "emotion": "laugh", "text": "너 이거 해 봤지?" }
+  ],
+  "wobble": [
+    { "emotion": "surprised", "text": "어, 어, 흔들린다." },
+    { "emotion": "flustered", "text": "잠깐만, 나 숨 참을게." },
+    { "emotion": "flustered", "text": "책상 건드리면 안 돼." }
+  ],
+  "fall": [
+    { "emotion": "surprised", "text": "아, 떨어졌다. 괜찮아, 찌그러지진 않았어." },
+    { "emotion": "laugh", "text": "굴러간다, 굴러가. 내가 주워 올게." },
+    { "emotion": "pout", "text": "아깝다. 거의 됐는데." }
+  ],
+  "last": [
+    { "emotion": "curious", "text": "이제 하나 남았어. 천천히 해." },
+    { "emotion": "flustered", "text": "마지막이다. 왜 내가 떨리지?" }
+  ],
+  "end": [
+    { "emotion": "happy", "text": "다 치우기 전에 한 번만 더 보자. 좀 멋있다." },
+    { "emotion": "smirk", "text": "이거 다 마시려면 일주일은 걸리겠다." }
+  ]
+}

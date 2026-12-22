@@ -1,0 +1,22 @@
+{
+ "id": "look_window",
+ "label": "턱 괴고 창밖 보기",
+ "when": "쉬거나 비가 올 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 9.5,
+ "tail": 0.9,
+ "hold": 4.5,
+ "priority": 25,
+ "parts": ["core", "left"],
+ "cooldown": "hand",
+ "tags": ["break", "calm", "weather"],
+ "emotions": ["neutral", "sleepy", "touched"],
+ "events": [
+  {"at": 0.1, "look": "window"},
+  {"at": 2.2, "face": "gentle_smile", "hold": 3.5}
+ ],
+ "keys": [
+  {"t": 0, "left": "mirror:on_cheek", "grip_left": "cheek", "lean": 0.34, "lift": 0.28, "tilt": -0.05}
+ ]
+}

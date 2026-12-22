@@ -1,0 +1,54 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "theme.plum",
+  "kind": "theme",
+  "version": "1.0.0",
+  "name": "자두 잉크",
+  "summary": "펜에 넣은 보랏빛 잉크",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "보라",
+    "차분한"
+  ],
+  "collections": [
+    "winter"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "payload": {
+    "colors": {
+      "bg": "#efeaf2",
+      "inset": "#f6f3f8",
+      "line": "#ded6e4",
+      "accent": "#74308c",
+      "accent_down": "#5b2370",
+      "accent_soft": "#f0e2f5",
+      "accent_text": "#692a80",
+      "focus": "#74308c"
+    },
+    "dark_colors": {
+      "bg": "#141018",
+      "surface": "#1f1925",
+      "inset": "#292131",
+      "raised": "#2c2435",
+      "line": "#3d3349",
+      "accent": "#d9a8ea",
+      "accent_down": "#e7c5f3",
+      "on_accent": "#1e0b26",
+      "accent_soft": "#44294f",
+      "accent_text": "#e7c5f3",
+      "focus": "#e7c5f3"
+    }
+  }
+}

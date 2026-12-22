@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "smirk"
+label = "짓궂은 웃음"
+tags = PackedStringArray("tease")
+parts = {
+"MTH_Fun_R": 1.0,
+"EYE_Fun": 0.45,
+"BRW_Fun": 0.5,
+"EYE_Joy_L": 0.12
+}
+instead = {
+"relaxed": 0.55
+}
+tilt = 0.16
+lean = 0.1
+micro = PackedStringArray("micro_brow_one", "micro_smile")
+mark = "♪"
+motions = PackedStringArray("chin_rest", "lean_in", "wave")

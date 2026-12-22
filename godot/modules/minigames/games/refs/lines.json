@@ -1,0 +1,32 @@
+{
+  "_": "하린이 게임 중에 하는 말. {n}은 옮겨야 할 줄의 수.",
+  "start": [
+    { "emotion": "sleepy", "text": "내 참고문헌인데 순서가 다 섞였어. 좀 도와줘." },
+    { "emotion": "pout", "text": "교수님이 순서부터 고쳐 오래. 화분 말고 진짜 교수님." }
+  ],
+  "next": [
+    { "emotion": "flustered", "text": "한 장 더 있어. 이게 진짜 마지막이야." },
+    { "emotion": "neutral", "text": "뒷장도 봐 줘. 여기가 좀 심해." }
+  ],
+  "right": [
+    { "emotion": "happy", "text": "맞았다! 이대로 붙여 넣을게." },
+    { "emotion": "surprised", "text": "벌써 다 했어? 나 어제 이거 한 시간 했는데." },
+    { "emotion": "proud", "text": "이제 진짜 논문 같다. 참고문헌만." }
+  ],
+  "one": [
+    { "emotion": "curious", "text": "거의 다 됐어. 하나만 옮기면 돼." },
+    { "emotion": "curious", "text": "딱 하나 이상해. 표시해 둘게." }
+  ],
+  "some": [
+    { "emotion": "curious", "text": "{n}개만 옮기면 되겠다. 표시해 둘게." },
+    { "emotion": "neutral", "text": "음, {n}개가 자리가 아니야. 연도도 한번 봐 봐." }
+  ],
+  "titles": [
+    { "emotion": "laugh", "text": "제목 봤어? 이거 내가 진짜로 인용한 거야." },
+    { "emotion": "smirk", "text": "이런 연구는 누가 하나 했는데, 읽어 보니까 재밌더라." }
+  ],
+  "end": [
+    { "emotion": "happy", "text": "고마워. 이제 본문만 쓰면 돼. ...본문만." },
+    { "emotion": "touched", "text": "덕분에 오늘은 일찍 자겠다. 아마도." }
+  ]
+}

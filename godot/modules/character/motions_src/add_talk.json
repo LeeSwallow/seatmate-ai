@@ -1,0 +1,16 @@
+{
+ "id": "add_talk",
+ "label": "말할 때의 고갯짓",
+ "layer": "additive",
+ "posture": "any",
+ "parts": ["core"],
+ "loop": true,
+ "length": 3.625,
+ "priority": 0,
+ "tags": ["talk"],
+ "keep": true,
+ "keys": [
+  {"t": 0, "clip": {"name": "talk", "arms": [], "from": 0, "loop": true, "head": 0.5}}
+ ],
+ "when": "말할 때 더하는 고갯짓"
+}

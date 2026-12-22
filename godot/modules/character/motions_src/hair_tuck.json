@@ -1,0 +1,18 @@
+{
+ "id": "hair_tuck",
+ "label": "머리 넘기기",
+ "when": "쑥스럽거나 집중을 시작할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.0,
+ "tail": 0.7,
+ "priority": 30,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["shy", "calm"],
+ "emotions": ["shy", "neutral", "flustered", "touched"],
+ "keys": [
+  {"t": 0, "right": "to_ear", "grip_right": "soft", "tilt": 0.06, "nod": 0.04},
+  {"t": 0.9, "right": "behind_ear", "move": 0.7, "tilt": 0.1}
+ ]
+}

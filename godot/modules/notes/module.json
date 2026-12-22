@@ -1,0 +1,13 @@
+{
+  "id": "notes",
+  "version": "1.0.0",
+  "name": "노트와 펜글씨",
+  "entry": "notes_module.gd",
+  "screen": "view/notebook_view.gd",
+  "world_screen": "view/world_tablet.gd",
+  "demo": "demo.tscn",
+  "depends": [],
+  "emits": ["note.saved", "note.deleted", "notes.linked", "notes.link_opened", "notes.writing", "notes.full_wanted", "notes.close_wanted", "task.request"],
+  "listens": ["notes.open", "calendar.day_opened", "task.created", "task.changed", "task.completed", "task.listed", "theme.changed"],
+  "data_version": 1
+}

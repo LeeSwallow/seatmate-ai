@@ -1,0 +1,20 @@
+{
+ "id": "read_along",
+ "label": "손으로 짚으며 읽기",
+ "when": "공책이나 책을 읽을 때 바탕 자세",
+ "layer": "full",
+ "posture": "seated",
+ "loop": true,
+ "length": 8,
+ "priority": 0,
+ "tags": ["base", "focus", "notebook", "read"],
+ "emotions": ["neutral", "curious"],
+ "next": ["flip_page"],
+ "surfaces": [[-0.02, 0.3, 0.36, 0.25, 0.0085]],
+ "keys": [
+  {"t": 0, "right": {"from": "follow_line", "at": [0.0, 0.758, 0.35]}, "left": "on_page", "grip_right": "point_soft", "lean": 0.1, "curl": 0.05, "tilt": 0.05, "move": 0.6},
+  {"t": 0.7, "right": {"from": "follow_line", "at": [-0.16, 0.758, 0.35]}, "move": 3.0, "turn": -0.05},
+  {"t": 3.9, "right": {"from": "follow_line", "at": [-0.0, 0.758, 0.324]}, "move": 0.7, "turn": 0.03},
+  {"t": 4.7, "right": {"from": "follow_line", "at": [-0.15, 0.758, 0.324]}, "move": 2.8, "turn": -0.05}
+ ]
+}

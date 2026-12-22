@@ -1,0 +1,24 @@
+{
+ "id": "flip_page",
+ "label": "종이 넘기기",
+ "when": "다음 쪽으로 넘어갈 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 2.7,
+ "tail": 0.6,
+ "back": false,
+ "priority": 20,
+ "parts": ["core", "right"],
+ "tags": ["focus", "notebook", "read"],
+ "emotions": ["neutral", "curious"],
+ "surfaces": [[-0.02, 0.3, 0.36, 0.25, 0.0085]],
+ "events": [
+  {"at": 0.55, "cue": "page_flip"}
+ ],
+ "keys": [
+  {"t": 0, "right": "page_corner", "grip_right": "pinch", "lean": 0.08},
+  {"t": 0.6, "right": {"from": "page_corner", "at": [-0.05, 0.87, 0.37], "point": [0.35, -0.1, 0.93]}, "move": 0.45, "turn": 0.05},
+  {"t": 1.05, "right": {"from": "page_corner", "at": [0.07, 0.785, 0.36], "point": [0.6, -0.2, 0.78]}, "move": 0.45, "turn": 0.1},
+  {"t": 1.6, "right": {"from": "page_corner", "at": [0.0, 0.765, 0.33], "point": [0.5, -0.15, 0.85]}, "grip_right": "flat", "move": 0.35}
+ ]
+}

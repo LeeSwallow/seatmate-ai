@@ -1,0 +1,46 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "minigame.sill",
+  "kind": "minigame",
+  "version": "1.0.0",
+  "name": "창가 기억하기",
+  "summary": "커튼 뒤에서 하린이 무엇을 바꿨는지 찾습니다",
+  "description": "창가의 물건을 봐 두고, 커튼이 닫혔다 열린 뒤 달라진 곳을 찾습니다. 창밖은 시각과 계절에 따라 달라집니다. 화분 교수님은 옮기지 않습니다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "쉬는 시간",
+    "기억"
+  ],
+  "thumbnail": "thumb.png",
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "게임과 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "requires": {
+    "modules": [
+      "minigames"
+    ]
+  },
+  "size": {
+    "vram_mb": 19
+  },
+  "payload": {
+    "game": "sill",
+    "demo": "demo.tscn",
+    "minutes": 1.5,
+    "controls": [
+      "mouse",
+      "keyboard",
+      "pen"
+    ]
+  }
+}

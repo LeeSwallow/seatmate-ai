@@ -1,0 +1,20 @@
+{
+ "id": "v_sign",
+ "label": "브이",
+ "when": "기분 좋거나 사진 찍을 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 2.8,
+ "tail": 0.7,
+ "priority": 40,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["celebrate", "photo"],
+ "emotions": ["happy", "laugh", "proud", "smirk"],
+ "events": [
+  {"at": 0.25, "face": "beaming", "hold": 1.5}
+ ],
+ "keys": [
+  {"t": 0, "right": "v_side", "grip_right": "v", "tilt": 0.1, "speed": 1.2}
+ ]
+}

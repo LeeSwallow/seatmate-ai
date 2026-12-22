@@ -1,0 +1,34 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "voice.computer",
+  "kind": "voice",
+  "version": "1.0.0",
+  "name": "컴퓨터 목소리",
+  "summary": "윈도우에 설치된 한국어 음성",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "기본"
+  ],
+  "collections": [],
+  "credits": [
+    {
+      "name": "Microsoft",
+      "role": "윈도우에 들어 있는 음성"
+    }
+  ],
+  "license": {
+    "name": "소리 파일을 담지 않음",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true,
+    "note": "앱에 목소리를 넣지 않고, 컴퓨터에 이미 있는 음성으로 그 자리에서 읽는다."
+  },
+  "payload": {
+    "voice": "os",
+    "engine": "os",
+    "origin": "synthetic",
+    "live": "os",
+    "sample_text": "왔어? 오늘은 뭐부터 할 거야?"
+  }
+}

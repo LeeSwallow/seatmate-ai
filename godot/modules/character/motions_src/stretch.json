@@ -1,0 +1,17 @@
+{
+ "id": "stretch",
+ "label": "기지개",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.8,
+ "tail": 0.8,
+ "priority": 40,
+ "cooldown": "hand",
+ "gesture": "stretch",
+ "tags": ["break", "tired"],
+ "emotions": ["sleepy", "neutral", "happy"],
+ "keys": [
+  {"t": 0, "right": "over_head", "left": "mirror:over_head", "grip": "open", "lean": -0.08}
+ ],
+ "when": "오래 앉아 있다가 쉴 때"
+}

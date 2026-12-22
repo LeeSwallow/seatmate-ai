@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "doze"
+label = "꾸벅 조는 얼굴"
+kind = "micro"
+tags = PackedStringArray("tired")
+parts = {
+"EYE_Close": 0.93,
+"BRW_Sorrow": 0.2,
+"MTH_A": 0.06
+}
+instead = {
+"blink": 0.93
+}
+speed = 2.5
+hold = 3.0

@@ -1,0 +1,16 @@
+{
+ "id": "wave",
+ "label": "손 흔들기",
+ "layer": "upper",
+ "posture": "any",
+ "parts": ["core", "right"],
+ "length": 4,
+ "priority": 40,
+ "gesture": "wave",
+ "tags": ["greeting", "hello"],
+ "emotions": ["happy", "smirk", "neutral", "laugh"],
+ "keys": [
+  {"t": 0, "grip": "open", "clip": {"name": "greeting", "arms": ["right"], "from": 0.9, "head": 0.5, "fingers": false}}
+ ],
+ "when": "만났을 때 인사"
+}

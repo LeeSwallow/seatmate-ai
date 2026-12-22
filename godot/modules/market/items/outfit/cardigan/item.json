@@ -1,0 +1,46 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.cardigan",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "카디건",
+  "summary": "처음 입고 있던 편한 옷",
+  "description": "어디에나 무난하게 어울리는 기본 옷이다. 다른 옷을 불러오지 못하면 이 옷을 입는다.",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "기본",
+    "일상",
+    "카디건"
+  ],
+  "collections": [],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "캐릭터 모델에 포함",
+    "commercial": true,
+    "modify": true,
+    "redistribute": "free",
+    "note": "하린 모델의 그림을 고쳐 그린 옷이다. 조건은 캐릭터 항목을 따른다.",
+    "url": "https://vroid.pixiv.help/hc/en-us/articles/4402394424089"
+  },
+  "goes_with": [
+    "outfit.campus"
+  ],
+  "payload": {
+    "builtin": "cardigan",
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "top",
+      "bottom",
+      "shoes"
+    ]
+  },
+  "x-standin": true
+}

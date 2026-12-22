@@ -1,0 +1,75 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "expression_pack.joy",
+  "kind": "expression_pack",
+  "version": "1.0.0",
+  "name": "웃는 얼굴",
+  "summary": "잔잔한 미소부터 활짝 웃음까지",
+  "price": 0,
+  "released": "2026-12-20",
+  "tags": [
+    "기쁨"
+  ],
+  "collections": [
+    "focus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "motion_pack.cheer"
+  ],
+  "payload": {
+    "expressions": [
+      {
+        "id": "gentle_smile",
+        "name": "잔잔한 미소",
+        "shapes": {
+          "mth_fun": 0.5,
+          "brw_joy": 0.3
+        }
+      },
+      {
+        "id": "happy",
+        "name": "부드럽게 웃음",
+        "shapes": {
+          "mth_fun": 0.8,
+          "brw_joy": 0.5,
+          "eye_joy": 0.22
+        }
+      },
+      {
+        "id": "beaming",
+        "name": "눈웃음",
+        "shapes": {
+          "eye_joy": 0.8,
+          "mth_fun": 0.7
+        }
+      },
+      {
+        "id": "laugh",
+        "name": "활짝 웃음",
+        "shapes": {
+          "all_joy": 0.85
+        }
+      },
+      {
+        "id": "touched",
+        "name": "뭉클함",
+        "shapes": {
+          "mth_fun": 0.6,
+          "brw_sorrow": 0.4
+        }
+      }
+    ]
+  }
+}

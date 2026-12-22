@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "flustered"
+label = "당황"
+tags = PackedStringArray("shy")
+parts = {
+"ALL_Surprised": 0.35,
+"ALL_Sorrow": 0.3
+}
+instead = {
+"surprised": 0.35,
+"sad": 0.3
+}
+blush = 0.9
+lean = -0.08
+away = 0.7
+blink_rate = 1.8
+micro = PackedStringArray("micro_frown", "micro_smile")
+micro_every = Vector2(3, 6)
+mark = "?!"
+motions = PackedStringArray("hide_face", "scratch", "shake")

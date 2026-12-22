@@ -1,0 +1,19 @@
+{
+ "id": "clap",
+ "label": "박수",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.1,
+ "priority": 40,
+ "cooldown": "hand",
+ "gesture": "clap",
+ "tags": ["praise", "celebrate"],
+ "emotions": ["happy", "laugh", "proud", "touched"],
+ "keys": [
+  {"t": 0, "right": "together", "left": "mirror:together", "grip": "flat", "clip": {"name": "clap", "arms": [], "from": 0, "loop": true, "head": 0.5}}
+ ],
+ "wiggles": [
+  {"ch": "apart", "amp": 0.06, "hz": 2.387, "shape": "half", "from": 0, "to": 2.4, "fade": 0.01}
+ ],
+ "when": "크게 축하할 때"
+}

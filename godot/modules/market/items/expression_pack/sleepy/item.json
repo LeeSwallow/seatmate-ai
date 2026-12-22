@@ -1,0 +1,67 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "expression_pack.sleepy",
+  "kind": "expression_pack",
+  "version": "1.0.0",
+  "name": "졸린 얼굴",
+  "summary": "하품하고 꾸벅 조는 밤",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "졸림",
+    "휴식"
+  ],
+  "collections": [
+    "rest"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "motion_pack.rest"
+  ],
+  "payload": {
+    "expressions": [
+      {
+        "id": "sleepy",
+        "name": "졸림",
+        "shapes": {
+          "all_fun": 0.5,
+          "eye_close": 0.45
+        }
+      },
+      {
+        "id": "yawn",
+        "name": "하품",
+        "shapes": {
+          "mth_a": 0.9,
+          "eye_close": 0.8
+        }
+      },
+      {
+        "id": "doze",
+        "name": "꾸벅 졸기",
+        "shapes": {
+          "eye_close": 0.9
+        }
+      },
+      {
+        "id": "tired",
+        "name": "지친 얼굴",
+        "shapes": {
+          "brw_sorrow": 0.5,
+          "eye_close": 0.3
+        }
+      }
+    ]
+  }
+}

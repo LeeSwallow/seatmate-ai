@@ -1,0 +1,21 @@
+{
+ "id": "peek",
+ "label": "내 쪽 엿보기",
+ "when": "내 화면이 궁금할 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 3.4,
+ "tail": 0.7,
+ "hold": 1.6,
+ "priority": 30,
+ "parts": ["core", "shoulders"],
+ "cooldown": "peek",
+ "tags": ["tease", "listen"],
+ "emotions": ["curious", "smirk", "happy"],
+ "events": [
+  {"at": 0.3, "look": "tasks", "until": 2.0}
+ ],
+ "keys": [
+  {"t": 0, "side": 0.2, "twist": -0.22, "lean": 0.1, "tilt": 0.1}
+ ]
+}

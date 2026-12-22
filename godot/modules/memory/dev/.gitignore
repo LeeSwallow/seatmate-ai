@@ -1,0 +1,5 @@
+modules/
+.godot/
+shots/
+out/
+*.log

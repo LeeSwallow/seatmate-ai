@@ -1,0 +1,11 @@
+{
+  "id": "minigames",
+  "version": "1.0.0",
+  "name": "미니게임",
+  "entry": "minigames_module.gd",
+  "screen": "ui/games_screen.gd",
+  "depends": ["theme"],
+  "emits": ["minigame.finished", "minigames.opened", "minigames.closed", "minigames.daily", "minigames.said", "minigames.refused", "minigames.issues", "character.express"],
+  "listens": ["minigame.start", "calendar.range_opened", "focus.started", "focus.finished", "focus.quit", "focus.stopped", "theme.changed"],
+  "data_version": 1
+}

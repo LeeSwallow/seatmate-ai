@@ -1,0 +1,21 @@
+{
+ "id": "add_laugh",
+ "label": "웃음 들썩임",
+ "when": "웃는 동안 더하는 움직임",
+ "layer": "additive",
+ "posture": "any",
+ "priority": 0,
+ "parts": ["core"],
+ "emotions": [],
+ "loop": false,
+ "length": 1.8,
+ "tail": 0.4,
+ "tags": ["laugh"],
+ "keys": [
+  {"t": 0, "curl": 0.03}
+ ],
+ "wiggles": [
+  {"ch": "curl", "amp": 0.035, "hz": 4.4, "shape": "half", "from": 0, "to": 1.4, "fade": 0.3},
+  {"ch": "nod", "amp": 0.05, "hz": 4.4, "phase": 0.5, "shape": "half", "from": 0, "to": 1.4, "fade": 0.3}
+ ]
+}

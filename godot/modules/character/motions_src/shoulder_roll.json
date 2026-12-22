@@ -1,0 +1,22 @@
+{
+ "id": "shoulder_roll",
+ "label": "어깨 돌리기",
+ "when": "오래 앉아 뻐근할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.8,
+ "tail": 0.6,
+ "priority": 25,
+ "parts": ["core", "shoulders"],
+ "cooldown": "roll",
+ "tags": ["break", "tired"],
+ "emotions": ["neutral", "sleepy"],
+ "keys": [
+  {"t": 0}
+ ],
+ "wiggles": [
+  {"ch": "shrug_r", "amp": 0.34, "hz": 0.65, "shape": "half", "from": 0.1, "to": 3.2},
+  {"ch": "shrug_l", "amp": 0.34, "hz": 0.65, "shape": "half", "from": 0.1, "to": 3.2},
+  {"ch": "curl", "amp": 0.07, "hz": 0.65, "phase": 1.57, "from": 0.1, "to": 3.2}
+ ]
+}

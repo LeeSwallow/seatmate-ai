@@ -1,0 +1,27 @@
+{
+ "id": "phone_check",
+ "label": "폰 확인하기",
+ "when": "쉬는 시간에 연락을 볼 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 6.6,
+ "tail": 0.7,
+ "priority": 25,
+ "parts": ["core", "right"],
+ "cooldown": "phone",
+ "tags": ["break", "phone"],
+ "emotions": ["neutral", "happy", "curious"],
+ "events": [
+  {"at": 0.3, "prop": "phone", "until": 5.75},
+  {"at": 0.3, "look": "phone", "until": 5.4},
+  {"at": 3.2, "face": "micro_smile", "hold": 1.2}
+ ],
+ "keys": [
+  {"t": 0, "right": {"from": "phone_up", "wrist": [-0.2, 0.8, 0.22]}, "grip_right": "phone", "lean": 0.03, "speed": 1.2},
+  {"t": 0.35, "right": "phone_up", "nod": 0.05, "curl": 0.05},
+  {"t": 5.2, "right": {"from": "phone_up", "wrist": [-0.2, 0.8, 0.22]}}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [0.3, 1, 0], "amp": 0.004, "hz": 0.6, "shape": "noise"}
+ ]
+}

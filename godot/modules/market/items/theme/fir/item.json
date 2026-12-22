@@ -1,0 +1,60 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "theme.fir",
+  "kind": "theme",
+  "version": "1.0.0",
+  "name": "전나무와 리본",
+  "summary": "깊은 빨강과 전나무 초록",
+  "description": "버튼은 리본의 빨강, 바탕은 눈 온 날의 회백색이다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "크리스마스",
+    "겨울"
+  ],
+  "collections": [
+    "christmas"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "note_template.dot"
+  ],
+  "payload": {
+    "colors": {
+      "bg": "#eef0ec",
+      "inset": "#f5f6f2",
+      "line": "#d9ddd3",
+      "accent": "#a8323e",
+      "accent_down": "#8a2430",
+      "accent_soft": "#f8e3e2",
+      "accent_text": "#97283a",
+      "focus": "#1f6a4d",
+      "good": "#1b6246",
+      "good_soft": "#dcefe3"
+    },
+    "dark_colors": {
+      "bg": "#101613",
+      "surface": "#19211d",
+      "inset": "#212b26",
+      "raised": "#243029",
+      "line": "#33413a",
+      "accent": "#ff9d98",
+      "accent_down": "#ffb9b3",
+      "on_accent": "#2a0a0c",
+      "accent_soft": "#4a2224",
+      "accent_text": "#ffb9b3",
+      "focus": "#9adfbd"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "theme.blue",
+  "kind": "theme",
+  "version": "1.0.0",
+  "name": "맑은 파랑",
+  "summary": "처음 쓰던 색. 어디에나 무난하다",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "기본"
+  ],
+  "collections": [],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "payload": {
+    "options": {}
+  }
+}

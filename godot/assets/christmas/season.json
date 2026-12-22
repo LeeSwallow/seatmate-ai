@@ -1,0 +1,88 @@
+{
+  "_": "크리스마스 묶음. 값의 뜻은 docs/modules/seasons.md에 있다. at은 자리(anchor)에서 떨어진 거리(미터), turn은 위에서 봐서 반시계로 돌린 각도다.",
+  "format": "seatmate.season/1",
+  "id": "christmas",
+  "name": "크리스마스",
+  "about": "창가의 작은 트리와 전구, 눈 오는 창밖. 공부하는 자리는 그대로 둔다.",
+  "version": "1.0.0",
+  "dates": ["12-01~12-30"],
+  "place": "campus",
+  "priority": 10,
+
+  "facts": "models/props.json",
+  "materials": {
+    "xmas_cutout": "materials/xmas_cutout.tres",
+    "xmas_desk": "materials/xmas_desk.tres",
+    "xmas_gifts": "materials/xmas_gifts.tres"
+  },
+
+  "together": {
+    "star": { "name": "트리 꼭대기의 별", "until": "12-23" },
+    "gift": { "name": "하린의 선물", "until": "12-31" },
+    "wish": { "name": "접은 소원 쪽지", "until": "12-31" }
+  },
+
+  "props": [
+    { "id": "tree", "model": "models/tree.glb", "anchor": "desk.next", "at": [-0.02, 0, -0.60], "turn": 20, "scale": 0.62, "shadow": 0.42 },
+    { "id": "star", "model": "models/topper.glb", "anchor": "desk.next", "at": [-0.02, 0.758, -0.60], "turn": 58, "scale": 0.75, "with": "star" },
+    { "id": "gift_mid", "model": "models/gift_mid.glb", "anchor": "desk.next", "at": [0.24, 0, -0.33], "turn": 24, "scale": 0.72, "shadow": 0.26 },
+    { "id": "gift_book", "model": "models/gift_book.glb", "anchor": "desk.next", "at": [-0.02, 0, -0.18], "turn": -12, "scale": 0.8, "shadow": 0.26 },
+    { "id": "gift_small", "model": "models/gift_small.glb", "anchor": "desk.next", "at": [-0.23, 0, -0.30], "turn": -30, "scale": 0.8, "shadow": 0.2 },
+
+    { "id": "wreath", "model": "models/wreath.glb", "anchor": "window.middle", "at": [0.62, 0.50, 0.0], "turn": 0 },
+    { "id": "sill_a", "model": "models/garland.glb", "anchor": "window.sill", "at": [-0.45, 0, 0.03], "turn": 0 },
+    { "id": "sill_b", "model": "models/garland.glb", "anchor": "window.sill", "at": [0.58, 0, 0.03], "turn": 180 },
+    { "id": "board", "model": "models/garland_swag.glb", "anchor": "wall.board", "at": [-0.5, 0, 0.02] },
+    { "id": "board_b", "model": "models/garland_swag.glb", "anchor": "wall.board", "at": [0.5, 0, 0.02] },
+    { "id": "sock_a", "model": "models/stocking_red.glb", "anchor": "window.edge", "at": [1.18, 0, 0.012], "turn": 3 },
+    { "id": "sock_b", "model": "models/stocking_green.glb", "anchor": "window.edge", "at": [1.42, 0, 0.012], "turn": -4 },
+
+    { "id": "small_tree", "model": "models/desk_tree.glb", "anchor": "desk.hers", "at": [0.12, 0, -0.76], "shadow": 0.16 },
+    { "id": "snow_globe", "model": "models/snow_globe.glb", "anchor": "desk.hers", "at": [0.25, 0, 0.13], "turn": 40, "does": "snow_globe", "shadow": 0.12 },
+    { "id": "mug", "model": "models/mug.glb", "anchor": "desk.hers", "at": [-0.18, 0, -0.27], "turn": 200, "does": "cocoa", "shadow": 0.13 },
+    { "id": "cookies", "model": "models/cookies.glb", "anchor": "desk.hers", "at": [-0.20, 0, -0.47], "turn": 15, "shadow": 0.2 },
+    { "id": "lantern", "model": "models/lantern.glb", "anchor": "window.sill", "at": [1.28, 0, 0.02], "turn": 20, "does": "lantern" },
+
+    { "id": "snowman", "model": "models/snowman.glb", "anchor": "desk.mine", "at": [0.28, 0, -0.14], "turn": -80, "shadow": 0.12 },
+    { "id": "canes", "model": "models/candy_canes.glb", "anchor": "desk.mine", "at": [0.31, 0, 0.02], "turn": -20, "shadow": 0.12 },
+    { "id": "gift_tiny", "model": "models/gift_tiny.glb", "anchor": "desk.mine", "at": [0.16, 0, -0.30], "turn": -70, "does": "gift", "shadow": 0.12, "with": "gift" }
+  ],
+
+  "strings": [
+    { "id": "tree_lights", "on": "tree", "colors": ["#ffcd92", "#ffd9a3", "#ffc07a", "#ff9d86"], "size": 0.8, "power": 1.0 },
+    { "id": "small_lights", "on": "small_tree", "colors": ["#ffcd92", "#ffd9a3"], "size": 0.45, "power": 0.9 },
+    { "id": "window_lights", "anchor": "window.middle", "at": [0, 0.77, 0.03], "path": [[-2.0, 0, 0], [-1.0, 0, 0], [0, 0, 0], [1.0, 0, 0], [2.0, 0, 0]], "swags": 0.13, "every": 0.125, "colors": ["#ffcd92", "#ffd9a3", "#ffc07a"], "power": 1.0 }
+  ],
+
+  "glows": [
+    { "on": "tree", "at": [0, 0.75, 0.25], "color": "#ffb877", "range": 1.5, "power": 0.30 },
+    { "anchor": "window.middle", "at": [0.3, 0.65, 0.25], "color": "#ffb877", "range": 1.7, "power": 0.28 }
+  ],
+
+  "window": {
+    "frost_map": "textures/xmas_frost.png",
+    "frost": 0.30,
+    "paper_material": "materials/xmas_cutout.tres",
+    "paper_cells": [[0, 0, 0.333, 0.333], [0.333, 0, 0.667, 0.333], [0.667, 0, 1, 0.333]],
+    "papers": [
+      { "at": [-1.62, 1.52, -1.52], "size": 0.17, "cut": 0, "turn": 8 },
+      { "at": [-0.98, 1.40, -1.50], "size": 0.12, "cut": 1, "turn": -12 },
+      { "at": [-0.12, 1.58, -1.52], "size": 0.13, "cut": 2, "turn": 10 },
+      { "at": [0.98, 1.52, -1.52], "size": 0.16, "cut": 1, "turn": -6 },
+      { "at": [1.28, 1.36, -1.50], "size": 0.11, "cut": 0, "turn": 14 },
+      { "at": [1.95, 1.56, -1.52], "size": 0.15, "cut": 2, "turn": -8 }
+    ]
+  },
+
+  "weather": { "tell": "snow", "snow": 0.6, "pile": 0.7 },
+
+  "light": {
+    "name": "따뜻한 저녁",
+    "follow": "night",
+    "values": { "room": "#c08f78", "roomPower": 0.70, "fill": 0.26, "lamp": 3.8, "screen": 0.75, "sun": "#9fb0ee", "sunPower": 0.55, "bottom": "#2c3560", "top": "#0b1028" }
+  },
+
+  "outfits": { "tags": ["크리스마스", "겨울"], "collection": "christmas" },
+  "events": "events",
+  "music": { "slot": "season.christmas", "folder": "music" }
+}

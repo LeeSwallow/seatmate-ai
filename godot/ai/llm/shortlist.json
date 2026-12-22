@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-22",
+  "engine": {
+    "name": "llama.cpp b13598 (commit a1798caa4)",
+    "files": [
+      { "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13598/llama-b13598-bin-win-cuda-13.5-x64.zip", "sha256": "52b0010384fa842cffbbec999d5b221c24487fba0f335a102a24f7e68ab1ca2a" },
+      { "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13598/cudart-llama-bin-win-cuda-13.5-x64.zip", "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba" }
+    ]
+  },
+  "models": [
+    {
+      "id": "gemma-4-12B-it-qat",
+      "license": "Apache-2.0",
+      "weights": { "url": "https://huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF/resolve/980b060c40a8539ac159e0501a3e0f66a6365af3/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf", "bytes": 6716356800, "sha256": "90fd44e29e0d7cffeb0fd00dc73cfdab9ed0b0e95306ecf7821ea634c940c370" },
+      "draft": { "type": "draft-mtp", "url": "https://huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF/resolve/980b060c40a8539ac159e0501a3e0f66a6365af3/MTP/mtp-gemma-4-12B-it-Q4_0.gguf", "bytes": 253708800, "sha256": "fcb35dea42c71333db904cee11baac525c9ef872818ee3753f6cb156f3c6f4f6" },
+      "start_args": "-ngl 99 -c 8192 -np 1 --jinja --reasoning off",
+      "sampling": { "temperature": 1.0, "top_p": 0.95, "top_k": 64 }
+    },
+    {
+      "id": "gemma-4-26B-A4B-it-qat",
+      "license": "Apache-2.0",
+      "weights": { "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF/resolve/7b92b5b28818151e8669af2e45e88d6086f490dd/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf", "bytes": 14249047104, "sha256": "a7c5bc715f5ff8e99a3e8901ce7d2b42b402c669bf24f7c5250747633d0f5891" },
+      "draft": { "type": "draft-mtp", "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF/resolve/7b92b5b28818151e8669af2e45e88d6086f490dd/MTP/mtp-gemma-4-26B-A4B-it-Q4_0.gguf", "bytes": 251939328, "sha256": "7272d97595f0d4c74bd7b623492b7dbdaafd8b7c72f329a8270ba4eca68f768a" },
+      "start_args": "-ngl 99 --n-cpu-moe 17 -c 8192 -np 1 --jinja --reasoning off",
+      "sampling": { "temperature": 1.0, "top_p": 0.95, "top_k": 64 }
+    },
+    {
+      "id": "Raon-1-mini",
+      "license": "Apache-2.0",
+      "weights": { "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf/resolve/ff44f2890c82a1e6090bce0a54804edc8b0a47cb/raon-1-mini-IQ4_XS.gguf", "bytes": 16210359040, "sha256": "15d2fca1851f66296d29f2d0db39d9a09762c78a76209cd28c4f4e9ce29e38ff" },
+      "prepare": "strip_raon_steering.py 원본.gguf raon-1-mini-IQ4_XS-nosteer.gguf",
+      "draft": { "type": "draft-dflash", "note": "b13598에는 draft-dflash2도 있음. 공식 빌드에서 되는지 미확인", "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf/resolve/ff44f2890c82a1e6090bce0a54804edc8b0a47cb/dflash-raon-1-mini-Q8_0.gguf", "bytes": 732539232, "sha256": "7ddb422341cb3ae9abf312a8e26385e0c0ada4c104dd2c8a8556aa75e8c39cac" },
+      "start_args": "-ngl 99 --n-cpu-moe 16 -c 8192 -np 1 --jinja --reasoning off",
+      "sampling": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "presence_penalty": 1.5 }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "_": "마켓 설정. free_mode를 끄면 값이 적힌 항목은 포인트로 연다. 실제 돈은 받지 않는다.",
+  "free_mode": true,
+  "points_per_focus_minute": 1,
+  "new_days": 30,
+  "preview": { "_": "MB. one은 미리보기 하나, total은 들고 있는 것 모두", "one_mb": 192, "total_mb": 288, "keep": 2, "thumbs_mb": 48 }
+}

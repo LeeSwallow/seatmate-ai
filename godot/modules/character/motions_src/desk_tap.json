@@ -1,0 +1,24 @@
+{
+ "id": "desk_tap",
+ "label": "책상 톡톡",
+ "when": "눈길을 끌 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 2.2,
+ "tail": 0.6,
+ "priority": 35,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["tease", "explain"],
+ "emotions": ["smirk", "serious", "firm", "curious"],
+ "events": [
+  {"at": 0.62, "cue": "desk_tap"},
+  {"at": 0.98, "cue": "desk_tap"}
+ ],
+ "keys": [
+  {"t": 0, "right": "tap_spot", "grip_right": "point_soft", "lean": 0.08, "twist": -0.08, "speed": 1.3}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [0, 1, -0.1], "amp": 0.024, "hz": 2.8, "shape": "half", "from": 0.3, "to": 1.37, "fade": 0.1}
+ ]
+}

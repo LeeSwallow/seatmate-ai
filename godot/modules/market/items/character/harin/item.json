@@ -1,0 +1,50 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "character.harin",
+  "kind": "character",
+  "version": "1.0.0",
+  "name": "서하린",
+  "summary": "말을 걸고 싶어 하는 옆자리 동료",
+  "description": "조용히 일하고 싶어 구석 자리를 골랐는데, 옆자리에는 자꾸 말을 걸고 싶다. 일할 때는 꾹 참고 쉬는 시간이 되면 장난을 건다.",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "기본"
+  ],
+  "collections": [
+    "office",
+    "campus"
+  ],
+  "credits": [
+    {
+      "name": "pixiv Inc.",
+      "role": "바탕 모델(VRoid AvatarSample_A)",
+      "url": "https://vroid.com/en/studio"
+    },
+    {
+      "name": "SeatMate",
+      "role": "설정, 표정, 동작"
+    }
+  ],
+  "license": {
+    "name": "VRoid 샘플 모델 조건",
+    "url": "https://vroid.pixiv.help/hc/en-us/articles/4402394424089",
+    "commercial": true,
+    "modify": true,
+    "redistribute": "free",
+    "note": "CC0가 아니다. 파일을 돈 받고 다시 나눠 주거나 CC0로 표시해 나눠 주면 안 된다. 앱을 유료로 팔기 전에 조건을 다시 확인한다."
+  },
+  "goes_with": [
+    "outfit.campus",
+    "outfit.office"
+  ],
+  "payload": {
+    "scene": "res://assets/character/character.vrm",
+    "age": 22,
+    "original": true,
+    "height_cm": 160,
+    "outfit": "outfit.cardigan",
+    "intro": "옆자리의 하린입니다."
+  },
+  "x-standin": true
+}

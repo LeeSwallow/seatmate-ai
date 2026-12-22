@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "awe"
+label = "감탄"
+kind = "blend"
+tags = PackedStringArray("surprise", "joy")
+parts = {
+"EYE_Surprised": 0.5,
+"BRW_Surprised": 0.8,
+"MTH_O": 0.42
+}
+instead = {
+"surprised": 0.5
+}
+lean = 0.06
+speed = 12.0
+blink_rate = 0.5
+mark = "!"
+motions = PackedStringArray("small_clap")

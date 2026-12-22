@@ -1,0 +1,26 @@
+{
+ "id": "pen_tap",
+ "label": "펜으로 톡톡",
+ "when": "막혀서 생각할 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 3.6,
+ "back": false,
+ "priority": 20,
+ "parts": ["core", "right"],
+ "tags": ["think", "focus", "notebook"],
+ "emotions": ["neutral", "curious", "serious"],
+ "surfaces": [[-0.02, 0.3, 0.36, 0.25, 0.0085]],
+ "events": [
+  {"at": 0.1, "prop": "pen"},
+  {"at": 0.95, "cue": "pen_tap"},
+  {"at": 1.35, "cue": "pen_tap"},
+  {"at": 1.75, "cue": "pen_tap"}
+ ],
+ "keys": [
+  {"t": 0, "right": {"from": "write", "at": [-0.1, 0.757, 0.33]}, "grip_right": "pen", "lean": 0.1, "tilt": 0.1, "turn": 0.04, "lift": 0.04}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [0, 1, -0.2], "amp": 0.02, "hz": 2.5, "shape": "half", "from": 0.75, "to": 2.35, "fade": 0.15}
+ ]
+}

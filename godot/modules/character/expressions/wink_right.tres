@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wink_right"
+label = "오른쪽 눈 찡긋"
+kind = "micro"
+tags = PackedStringArray("tease")
+parts = {
+"EYE_Joy_R": 1.0,
+"MTH_Fun_R": 0.8,
+"BRW_Fun_R": 0.4,
+"MTH_Fun": 0.1
+}
+instead = {
+"relaxed": 0.5
+}
+speed = 20.0
+hold = 0.55

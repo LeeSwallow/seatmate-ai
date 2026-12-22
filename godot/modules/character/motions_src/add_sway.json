@@ -1,0 +1,21 @@
+{
+ "id": "add_sway",
+ "label": "리듬 타기",
+ "when": "음악이 나올 때 더하는 움직임",
+ "layer": "additive",
+ "posture": "any",
+ "priority": 0,
+ "parts": ["core"],
+ "emotions": [],
+ "loop": true,
+ "length": 4,
+ "tags": ["music"],
+ "keys": [
+  {"t": 0}
+ ],
+ "wiggles": [
+  {"ch": "side", "amp": 0.03, "hz": 0.5},
+  {"ch": "tilt", "amp": 0.06, "hz": 0.5, "phase": -0.6},
+  {"ch": "nod", "amp": 0.05, "hz": 1.0, "shape": "half"}
+ ]
+}

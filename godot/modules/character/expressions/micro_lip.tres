@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "micro_lip"
+label = "입술 꾹"
+kind = "micro"
+parts = {
+"MTH_Down": 0.3,
+"MTH_Angry": 0.2
+}
+speed = 11.0
+hold = 0.5

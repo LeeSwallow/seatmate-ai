@@ -1,0 +1,65 @@
+{
+ "about": "책상 위의 배치. 단위는 미터와 도. 자리 좌표를 쓴다: 앉은 사람의 앞이 +z, 하린 의자가 원점, 내 자리는 -x 쪽. at은 [x, z] 또는 [x, 책상에서 뜬 높이, z]. turn 0이면 물건의 앞이 앉은 사람을 보고, 위에서 봐서 반시계로 돈다. 이 파일만 고치면 배치가 바뀐다.",
+ "desk_height": 0.745,
+ "sets": {
+  "campus": {
+   "items": [
+    { "id": "my_tablet", "prop": "tablet", "owner": "mine", "at": [-1.42, 0.50] },
+    { "id": "my_stylus", "prop": "stylus", "owner": "mine", "in": "my_tablet" },
+    { "id": "my_notebook", "prop": "notebook_mine", "at": [-1.715, 0.435], "turn": -7 },
+    { "id": "my_draft", "prop": "thesis_draft", "at": [-1.105, 0.47], "turn": 8 },
+    { "id": "my_draft_page", "prop": "thesis_page", "at": [-0.90, 0.0004, 0.565], "turn": 17 },
+    { "id": "my_red_pen", "prop": "pen_red", "at": [-1.095, 0.0035, 0.425], "turn": 52 },
+    { "id": "my_cup", "prop": "cup_takeaway", "at": [-1.665, 0.665], "turn": 24 },
+    { "id": "my_handout", "prop": "handout", "at": [-2.05, 0.52], "turn": -13 },
+    { "id": "my_highlighter", "prop": "highlighter", "at": [-1.985, 0.002, 0.44], "turn": -66 },
+    { "id": "my_textbook", "prop": "textbook_observe", "at": [-2.14, 0.76], "turn": 82 },
+    { "id": "my_sticky", "prop": "sticky_pad", "at": [-1.205, 0.70], "turn": -10 },
+
+    { "id": "harin_tablet", "prop": "tablet", "owner": "harin", "at": [0, 0.487] },
+    { "id": "harin_stylus", "prop": "stylus", "owner": "harin", "in": "harin_tablet" },
+    { "id": "harin_notebook", "prop": "notebook_harin", "at": [-0.29, 0.415], "turn": -9 },
+    { "id": "harin_pen", "prop": "pen_yellow_clip", "at": [-0.265, 0.0066, 0.385], "turn": 40 },
+    { "id": "harin_can", "prop": "can_redbean", "at": [0.255, 0.575], "turn": 160 },
+    { "id": "harin_phone", "prop": "phone", "at": [0.265, 0.355], "turn": 6 },
+    { "id": "harin_pencil_case", "prop": "pencil_case", "at": [0.02, 0.715], "turn": 175 },
+    { "id": "harin_book_big", "prop": "textbook_numbers", "at": [0.50, 0.70], "turn": 96 },
+    { "id": "harin_book_small", "prop": "textbook_writing", "at": [0.505, 0.019, 0.695], "turn": 88 },
+    { "id": "harin_note", "prop": "note_folded", "at": [-0.32, 0.655], "turn": 150 },
+    { "id": "harin_student_id", "prop": "student_id", "at": [0.46, 0.37], "turn": 14 },
+    { "id": "harin_earphones", "prop": "earphone_case", "at": [0.355, 0.60], "turn": 22 },
+    { "id": "harin_candy_a", "prop": "candy_strawberry", "at": [-0.232, 0.605], "turn": 30 },
+    { "id": "harin_candy_b", "prop": "candy_strawberry", "at": [-0.205, 0.555], "turn": 105 },
+    { "id": "harin_binder", "prop": "ring_binder", "at": [0.86, 0.60], "turn": -4 },
+    { "id": "harin_bag_hook", "prop": "bag_hook", "at": [0.62, 0.10] }
+   ]
+  },
+  "office": {
+   "items": [
+    { "id": "my_mat", "prop": "desk_mat", "at": [-1.42, 0.40] },
+    { "id": "my_monitor", "prop": "office_monitor", "at": [-1.42, 0.74], "screen": "live" },
+    { "id": "my_keyboard", "prop": "office_keyboard", "at": [-1.42, 0.0022, 0.44] },
+    { "id": "my_mouse", "prop": "office_mouse", "at": [-1.685, 0.0022, 0.42] },
+    { "id": "my_mug", "prop": "office_mug", "at": [-1.10, 0.50], "turn": 30 },
+    { "id": "my_notebook", "prop": "notebook_mine", "at": [-1.95, 0.42], "turn": -8 },
+
+    { "id": "harin_mat", "prop": "desk_mat", "at": [0, 0.40] },
+    { "id": "harin_monitor", "prop": "office_monitor", "at": [0, 0.74] },
+    { "id": "harin_keyboard", "prop": "office_keyboard", "at": [0, 0.0022, 0.44] },
+    { "id": "harin_mouse", "prop": "office_mouse", "at": [-0.265, 0.0022, 0.42] },
+    { "id": "harin_mug", "prop": "office_mug", "at": [0.40, 0.42], "turn": 150 },
+    { "id": "harin_lamp", "prop": "office_lamp", "at": [0.62, 0.74], "turn": 0 },
+    { "id": "harin_pen_cup", "prop": "pen_cup", "at": [0.44, 0.66], "turn": 40 },
+    { "id": "harin_sticky", "prop": "sticky_pad", "at": [0.47, 0.50], "turn": 8 },
+    { "id": "harin_phone", "prop": "phone", "at": [0.27, 0.33], "turn": 5 }
+   ]
+  }
+ },
+ "cameras": {
+  "about": "from, to는 자리 좌표. 태블릿을 옮기면 DeskSet.camera_for()가 화면에 맞춰 다시 계산하므로, 숫자는 참고와 확인용이다",
+  "my_tablet": { "tablet": "my_tablet", "pose": 0, "fov": 36, "fill": 0.6, "low": 0.022, "tip": 0 },
+  "my_tablet_close": { "tablet": "my_tablet", "pose": 0, "fov": 30, "fill": 0.86, "low": 0, "tip": 0 },
+  "writing": { "tablet": "my_tablet", "pose": 1, "fov": 34, "fill": 0.72, "low": 0.008, "tip": 6 },
+  "harin_tablet": { "tablet": "harin_tablet", "pose": 0, "fov": 32, "fill": 0.55, "low": 0.02, "tip": 0 }
+ }
+}

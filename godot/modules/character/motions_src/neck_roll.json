@@ -1,0 +1,25 @@
+{
+ "id": "neck_roll",
+ "label": "목 돌리기",
+ "when": "오래 앉아 뻐근할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 5.2,
+ "tail": 0.7,
+ "priority": 25,
+ "parts": ["core", "shoulders"],
+ "gaze": 0.0,
+ "cooldown": "roll",
+ "tags": ["break", "tired"],
+ "emotions": ["neutral", "sleepy"],
+ "events": [
+  {"at": 0.4, "face": "shut_eyes", "hold": 3.6}
+ ],
+ "keys": [
+  {"t": 0, "nod": 0.1, "move": 0.6}
+ ],
+ "wiggles": [
+  {"ch": "tilt", "amp": 0.3, "hz": 0.25, "from": 0.3, "to": 4.4, "fade": 0.8},
+  {"ch": "nod", "amp": 0.24, "hz": 0.25, "phase": 1.57, "from": 0.3, "to": 4.4, "fade": 0.8}
+ ]
+}

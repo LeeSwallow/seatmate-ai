@@ -1,0 +1,18 @@
+{
+ "id": "thumbs_up",
+ "label": "엄지 척",
+ "layer": "upper",
+ "posture": "any",
+ "parts": ["core", "right"],
+ "length": 2.7,
+ "hold": 1,
+ "priority": 40,
+ "cooldown": "hand",
+ "gesture": "thumbs_up",
+ "tags": ["praise", "yes"],
+ "emotions": ["happy", "proud", "smirk"],
+ "keys": [
+  {"t": 0, "right": "thumb", "grip_right": "mocap:yes:left:0.9", "clip": {"name": "yes", "arms": [], "from": 0.2, "head": 0.6}}
+ ],
+ "when": "잘했다고 할 때"
+}

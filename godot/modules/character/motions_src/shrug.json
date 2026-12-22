@@ -1,0 +1,19 @@
+{
+ "id": "shrug",
+ "label": "어깨 으쓱",
+ "when": "모르겠다고 할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 2.4,
+ "tail": 0.6,
+ "priority": 40,
+ "cooldown": "hand",
+ "tags": ["ask", "tease"],
+ "emotions": ["curious", "smirk", "neutral", "flustered"],
+ "events": [
+  {"at": 0.1, "face": "micro_brow_one", "hold": 1.3}
+ ],
+ "keys": [
+  {"t": 0, "right": "palm_side", "left": "mirror:palm_side", "grip": "open", "shrug_r": 0.26, "shrug_l": 0.26, "tilt": 0.12, "speed": 1.4}
+ ]
+}

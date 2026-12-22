@@ -1,0 +1,16 @@
+{
+ "id": "hide_face",
+ "label": "얼굴 가리기",
+ "layer": "upper",
+ "posture": "any",
+ "length": 4.2,
+ "hold": 2,
+ "priority": 45,
+ "gesture": "hide_face",
+ "tags": ["shy"],
+ "emotions": ["shy", "flustered"],
+ "keys": [
+  {"t": 0, "right": "on_eyes", "left": "mirror:on_eyes", "grip": "cover", "lean": 0.12}
+ ],
+ "when": "부끄러워 얼굴을 가릴 때"
+}

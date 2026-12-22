@@ -1,0 +1,56 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "motion_pack.talk",
+  "kind": "motion_pack",
+  "version": "1.0.0",
+  "name": "대화 몸짓",
+  "summary": "고개를 끄덕이고, 턱을 괴고, 손사래",
+  "description": "이야기를 들을 때와 말할 때 쓰는 몸짓이다. 끄면 하린이 이 몸짓을 쓰지 않는다.",
+  "price": 0,
+  "released": "2026-12-20",
+  "tags": [
+    "대화"
+  ],
+  "collections": [
+    "office"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "expression_pack.tease"
+  ],
+  "payload": {
+    "motions": [
+      {
+        "id": "nod",
+        "name": "끄덕이기"
+      },
+      {
+        "id": "lean_in",
+        "name": "몸 기울이기"
+      },
+      {
+        "id": "chin_rest",
+        "name": "턱 괴기"
+      },
+      {
+        "id": "shake",
+        "name": "손사래"
+      },
+      {
+        "id": "scratch",
+        "name": "머리 긁적이기"
+      }
+    ]
+  }
+}

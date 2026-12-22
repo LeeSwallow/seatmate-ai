@@ -1,0 +1,24 @@
+{
+ "id": "point_tablet",
+ "label": "화면 가리키기",
+ "when": "하린의 화면을 같이 볼 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 3.8,
+ "tail": 0.7,
+ "hold": 1.6,
+ "priority": 35,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["explain", "screen"],
+ "emotions": ["neutral", "curious", "happy", "serious"],
+ "events": [
+  {"at": 0.05, "look": "work", "until": 1.7}
+ ],
+ "keys": [
+  {"t": 0, "right": "to_tablet", "grip_right": "point", "lean": 0.12, "twist": 0.1}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [0, 0.2, 1], "amp": 0.018, "hz": 1.8, "shape": "half", "from": 0.7, "to": 1.9}
+ ]
+}

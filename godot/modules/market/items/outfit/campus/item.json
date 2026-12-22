@@ -1,0 +1,60 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.campus",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "대학생룩",
+  "summary": "과잠, 줄무늬 티셔츠, 데님 치마",
+  "description": "가슴에 H가 붙은 남색 과잠을 앞을 열고 입었다.",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "과잠",
+    "데님",
+    "편한"
+  ],
+  "collections": [
+    "campus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "캐릭터 모델에 포함",
+    "commercial": true,
+    "modify": true,
+    "redistribute": "free",
+    "note": "하린 모델의 그림을 고쳐 그린 옷이다. 조건은 캐릭터 항목을 따른다.",
+    "url": "https://vroid.pixiv.help/hc/en-us/articles/4402394424089"
+  },
+  "goes_with": [
+    "theme.blue"
+  ],
+  "payload": {
+    "textures": {
+      "Body_00_SKIN": {
+        "albedo": "body_campus.png"
+      },
+      "Tops": {
+        "albedo": "top_campus.png"
+      },
+      "Bottoms": {
+        "albedo": "bottom_campus.png"
+      }
+    },
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "top",
+      "bottom"
+    ],
+    "skip_poses": [
+      "sit"
+    ]
+  },
+  "x-standin": true
+}

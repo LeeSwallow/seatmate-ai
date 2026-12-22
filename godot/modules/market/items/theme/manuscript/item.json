@@ -1,0 +1,59 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "theme.manuscript",
+  "kind": "theme",
+  "version": "1.0.0",
+  "name": "원고지",
+  "summary": "누런 종이와 붉은 칸",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "종이",
+    "따뜻한"
+  ],
+  "collections": [
+    "campus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "note_template.ruled"
+  ],
+  "payload": {
+    "colors": {
+      "bg": "#f0eadc",
+      "surface": "#fffcf4",
+      "inset": "#f7f1e3",
+      "raised": "#fffcf4",
+      "line": "#e2d6bf",
+      "accent": "#a34a26",
+      "accent_down": "#853a1c",
+      "accent_soft": "#f8e5d8",
+      "accent_text": "#8e3f1f",
+      "focus": "#a34a26"
+    },
+    "dark_colors": {
+      "bg": "#17130d",
+      "surface": "#221d15",
+      "inset": "#2c261c",
+      "raised": "#30291e",
+      "line": "#433a2b",
+      "accent": "#f3b089",
+      "accent_down": "#f9cbb0",
+      "on_accent": "#2a1206",
+      "accent_soft": "#4c2f1f",
+      "accent_text": "#f9cbb0",
+      "focus": "#f9cbb0"
+    }
+  }
+}

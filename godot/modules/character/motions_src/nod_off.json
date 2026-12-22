@@ -1,0 +1,28 @@
+{
+ "id": "nod_off",
+ "label": "꾸벅꾸벅 졸기",
+ "when": "집중이 길어져 조는 장면",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 9.2,
+ "tail": 0.6,
+ "hold": 7.4,
+ "priority": 25,
+ "parts": ["core"],
+ "cooldown": "doze",
+ "gaze": 0.0,
+ "tags": ["tired"],
+ "emotions": ["sleepy", "neutral"],
+ "next": ["wake_up"],
+ "events": [
+  {"at": 0.8, "face": "doze", "hold": 6.8}
+ ],
+ "keys": [
+  {"t": 0, "nod": 0.14, "curl": 0.06, "move": 1.2},
+  {"t": 1.5, "nod": 0.5, "curl": 0.14, "tilt": 0.1, "move": 1.7},
+  {"t": 3.35, "nod": 0.2, "tilt": 0.04, "speed": 2.2},
+  {"t": 3.9, "nod": 0.58, "curl": 0.17, "tilt": 0.17, "move": 1.9},
+  {"t": 6.0, "nod": 0.32, "tilt": 0.1, "speed": 2.0},
+  {"t": 6.5, "nod": 0.52, "curl": 0.17, "tilt": 0.15, "move": 1.2}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "shake",
+ "label": "손사래",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.2,
+ "priority": 40,
+ "gesture": "shake",
+ "tags": ["no"],
+ "emotions": ["flustered", "pout", "surprised", "huffy", "serious"],
+ "keys": [
+  {"t": 0, "grip": "open", "clip": {"name": "reject", "arms": ["right", "left"], "from": 0.4, "head": 0, "fingers": false}}
+ ],
+ "wiggles": [
+  {"ch": "turn", "amp": 0.13, "hz": 1.75, "from": 0, "to": 2.5, "fade": 0.2}
+ ],
+ "when": "두 손을 저으며 아니라고 할 때"
+}

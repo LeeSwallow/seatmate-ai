@@ -1,0 +1,18 @@
+{
+ "id": "slump",
+ "label": "축 늘어지기",
+ "layer": "upper",
+ "posture": "seated",
+ "parts": ["core"],
+ "length": 5.3,
+ "tail": 0.8,
+ "hold": 2.5,
+ "priority": 30,
+ "gesture": "slump",
+ "tags": ["sad", "tired"],
+ "emotions": ["sulky", "sleepy"],
+ "keys": [
+  {"t": 0, "lean": 0.42}
+ ],
+ "when": "기운이 빠졌을 때"
+}

@@ -1,0 +1,12 @@
+{
+  "_": "마켓의 갈래. mode는 one(하나만 고름), many(여러 개 켜고 끔), launch(누르면 시작함). 순서대로 왼쪽 메뉴에 나온다.",
+  "outfit":          { "label": "옷",        "mode": "one",    "use": "입기",   "using": "입는 중",   "default": "outfit.cardigan" },
+  "character":       { "label": "캐릭터",    "mode": "one",    "use": "함께하기", "using": "함께하는 중", "default": "character.harin" },
+  "motion_pack":     { "label": "동작",      "mode": "many",   "use": "켜기",   "using": "켜짐",     "default": "" },
+  "expression_pack": { "label": "표정",      "mode": "many",   "use": "켜기",   "using": "켜짐",     "default": "" },
+  "minigame":        { "label": "미니게임",  "mode": "launch", "use": "시작",   "using": "",         "default": "" },
+  "note_template":   { "label": "노트 서식", "mode": "launch", "use": "쓰기",   "using": "",         "default": "" },
+  "theme":           { "label": "테마",      "mode": "one",    "use": "적용",   "using": "적용 중",  "default": "theme.blue" },
+  "room_pack":       { "label": "방과 계절", "mode": "one",    "use": "적용",   "using": "적용 중",  "default": "room_pack.plain" },
+  "voice":           { "label": "목소리",    "mode": "one",    "use": "적용",   "using": "적용 중",  "default": "" }
+}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "determined"
+label = "의욕 가득"
+kind = "blend"
+tags = PackedStringArray("joy", "focus")
+parts = {
+"BRW_Angry": 0.55,
+"EYE_Angry": 0.15,
+"MTH_Fun": 0.65
+}
+instead = {
+"relaxed": 0.5,
+"angry": 0.2
+}
+nod = -0.04
+mark = "!"
+motions = PackedStringArray("cheer")

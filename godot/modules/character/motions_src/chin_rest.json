@@ -1,0 +1,20 @@
+{
+ "id": "chin_rest",
+ "label": "턱 괴기",
+ "layer": "upper",
+ "posture": "seated",
+ "parts": ["core", "right"],
+ "length": 9.8,
+ "tail": 0.8,
+ "hold": 2.5,
+ "priority": 30,
+ "cooldown": "hand",
+ "gesture": "chin_rest",
+ "tags": ["listen", "tease"],
+ "emotions": ["smirk", "happy", "curious", "neutral", "shy"],
+ "zoom": 0.25,
+ "keys": [
+  {"t": 0, "right": "on_cheek", "grip": "cheek", "lean": 0.4, "lift": 0.32}
+ ],
+ "when": "이야기를 재미있게 들을 때"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "theme.moss",
+  "kind": "theme",
+  "version": "1.0.0",
+  "name": "이끼 정원",
+  "summary": "오래 봐도 편한 짙은 초록",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "초록",
+    "차분한"
+  ],
+  "collections": [
+    "focus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "payload": {
+    "colors": {
+      "bg": "#e9eee8",
+      "inset": "#f2f6f1",
+      "line": "#d3dcd1",
+      "accent": "#2c6b4f",
+      "accent_down": "#1f5440",
+      "accent_soft": "#ddeee3",
+      "accent_text": "#225a43",
+      "focus": "#2c6b4f"
+    },
+    "dark_colors": {
+      "bg": "#0f1512",
+      "surface": "#18211c",
+      "inset": "#202b25",
+      "raised": "#23302a",
+      "line": "#31403a",
+      "accent": "#8ed6b2",
+      "accent_down": "#aee5c9",
+      "on_accent": "#08170f",
+      "accent_soft": "#1f3f31",
+      "accent_text": "#aee5c9",
+      "focus": "#aee5c9"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "room_pack.plain",
+  "kind": "room_pack",
+  "version": "1.0.0",
+  "name": "평소의 방",
+  "summary": "꾸미지 않은 원래 방",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "기본"
+  ],
+  "collections": [],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "payload": {
+    "builtin": "plain"
+  },
+  "x-standin": true
+}

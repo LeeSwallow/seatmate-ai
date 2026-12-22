@@ -1,0 +1,6 @@
+addons/
+avatar/
+modules/
+shots/
+.godot/
+*.log

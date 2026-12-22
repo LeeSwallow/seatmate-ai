@@ -1,0 +1,23 @@
+{
+ "id": "sit_browse",
+ "label": "마우스 잡고 읽기",
+ "layer": "full",
+ "posture": "seated",
+ "base": "type",
+ "loop": true,
+ "length": 6,
+ "priority": 0,
+ "tags": ["base", "focus", "work", "keyboard"],
+ "emotions": ["neutral", "serious", "curious"],
+ "next": ["sit_type"],
+ "keys": [
+  {"t": 0, "right": "on_mouse"}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [1, 0, 0.4], "amp": 0.006, "hz": 0.34, "shape": "noise"}
+ ],
+ "taps": [
+  {"hand": "right", "finger": "Index", "at": [1.6, 4.4], "lift": 0.007, "time": 0.16}
+ ],
+ "when": "화면을 넘겨 보며 읽을 때 바탕 자세"
+}

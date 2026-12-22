@@ -1,0 +1,17 @@
+{
+ "id": "scratch",
+ "label": "머리 긁적이기",
+ "layer": "upper",
+ "posture": "any",
+ "parts": ["core", "right"],
+ "length": 3,
+ "priority": 40,
+ "cooldown": "hand",
+ "gesture": "scratch",
+ "tags": ["awkward", "think"],
+ "emotions": ["flustered", "curious", "shy"],
+ "keys": [
+  {"t": 0, "clip": {"name": "confused", "arms": ["right"], "from": 0, "head": 0.5}}
+ ],
+ "when": "머쓱할 때"
+}

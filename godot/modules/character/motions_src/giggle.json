@@ -1,0 +1,22 @@
+{
+ "id": "giggle",
+ "label": "입 가리고 웃기",
+ "layer": "upper",
+ "posture": "any",
+ "parts": ["core", "right"],
+ "length": 3.7,
+ "priority": 40,
+ "cooldown": "hand",
+ "gesture": "giggle",
+ "tags": ["laugh"],
+ "emotions": ["laugh", "happy", "shy"],
+ "keys": [
+  {"t": 0, "right": "on_mouth", "grip": "cover", "lean": 0.1}
+ ],
+ "wiggles": [
+  {"ch": "nod", "amp": 0.03, "hz": 4.2, "from": 0.6, "to": 2.6, "fade": 0.4},
+  {"ch": "shrug_r", "amp": 0.02, "hz": 4.2, "shape": "half", "from": 0.6, "to": 2.6, "fade": 0.4},
+  {"ch": "shrug_l", "amp": 0.02, "hz": 4.2, "shape": "half", "from": 0.6, "to": 2.6, "fade": 0.4}
+ ],
+ "when": "입을 가리고 웃을 때"
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tired"
+label = "지친 얼굴"
+kind = "blend"
+tags = PackedStringArray("tired")
+parts = {
+"BRW_Sorrow": 0.5,
+"MTH_Down": 0.25,
+"EYE_Close": 0.3
+}
+instead = {
+"sad": 0.2,
+"blink": 0.3
+}
+nod = 0.12
+speed = 5.0
+blink_rate = 1.3
+motions = PackedStringArray("neck_roll", "shoulder_roll", "rub_eyes", "yawn")

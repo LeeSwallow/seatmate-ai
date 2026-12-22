@@ -1,0 +1,47 @@
+{
+  "_": "하린이 게임 중에 하는 말. {thing}은 물건 이름, {left}는 남은 수.",
+  "start": [
+    { "emotion": "smirk", "text": "창가에 있는 거 잘 봐 둬. 커튼 치고 하나 바꿀 거야." },
+    { "emotion": "curious", "text": "잘 봐. 교수님은 안 건드려. 혼나니까." }
+  ],
+  "closed": [
+    { "emotion": "laugh", "text": "보지 마, 보지 마. 바꾸는 중이야." },
+    { "emotion": "smirk", "text": "뭐로 하지. 이거? 아니면 이거?" },
+    { "emotion": "happy", "text": "잠깐만. 아, 떨어뜨릴 뻔했다." },
+    { "emotion": "smirk", "text": "이번 건 좀 어려울걸." }
+  ],
+  "open": [
+    { "emotion": "curious", "text": "자, 뭐가 달라졌게?" },
+    { "emotion": "smirk", "text": "됐다. 어디게?" },
+    { "emotion": "curious", "text": "찾아 봐. 힌트는 없어." }
+  ],
+  "open-two": [
+    { "emotion": "smirk", "text": "이번엔 두 군데야. 천천히 봐." },
+    { "emotion": "curious", "text": "둘 다 찾아야 해. 하나는 쉬워." }
+  ],
+  "right": [
+    { "emotion": "surprised", "text": "와, 바로 찾네." },
+    { "emotion": "pout", "text": "들켰네. 자신 있었는데." },
+    { "emotion": "laugh", "text": "맞아, 거기. 너 눈 좋다." },
+    { "emotion": "happy", "text": "정답. 다음 거 간다." }
+  ],
+  "more": [
+    { "emotion": "curious", "text": "맞았어. 하나 더 있어." },
+    { "emotion": "happy", "text": "거기 맞아. 나머지 하나는?" }
+  ],
+  "wrong": [
+    { "emotion": "laugh", "text": "아니야, 그건 처음부터 거기 있었어." },
+    { "emotion": "smirk", "text": "거긴 안 건드렸는데? 한 번 더 봐." }
+  ],
+  "professor": [
+    { "emotion": "surprised", "text": "교수님을 의심한 거야? 나 진짜 안 옮겼어." }
+  ],
+  "tell": [
+    { "emotion": "proud", "text": "여기였어. 이번 건 내가 이겼다." },
+    { "emotion": "happy", "text": "정답은 여기. 이건 나도 헷갈렸겠다." }
+  ],
+  "end": [
+    { "emotion": "smirk", "text": "다음엔 네가 바꿔. 내가 맞힐래." },
+    { "emotion": "happy", "text": "이제 다 제자리에 돌려놔야겠다. 어디였더라?" }
+  ]
+}

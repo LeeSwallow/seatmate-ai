@@ -1,0 +1,9 @@
+{
+  "_": "모음. 항목의 collections에 이름을 적으면 여기에 모인다. 날짜로 잠그거나 없애지 않는다. order가 작을수록 앞에 온다.",
+  "christmas": { "label": "크리스마스", "summary": "산타 옷, 트리와 전구, 눈 오는 창가", "tint": "#a8323e", "order": 1 },
+  "winter":    { "label": "겨울",       "summary": "두꺼운 니트와 따뜻한 방",          "tint": "#4d6f9c", "order": 2 },
+  "campus":    { "label": "대학교",     "summary": "세미나실과 과잠",                  "tint": "#2f4a78", "order": 3 },
+  "office":    { "label": "회사",       "summary": "단정한 옷과 깔끔한 책상",          "tint": "#5d6472", "order": 4 },
+  "focus":     { "label": "집중",       "summary": "공부할 때 쓰기 좋은 것",           "tint": "#2c7a5e", "order": 5 },
+  "rest":      { "label": "쉬는 시간",  "summary": "가볍게 하고 돌아오는 것",          "tint": "#8a5a2b", "order": 6 }
+}

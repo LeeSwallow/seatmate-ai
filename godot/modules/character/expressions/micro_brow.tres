@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "micro_brow"
+label = "눈썹 살짝"
+kind = "micro"
+parts = {
+"BRW_Surprised": 0.35
+}
+speed = 12.0
+hold = 0.3

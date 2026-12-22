@@ -1,0 +1,28 @@
+{
+ "id": "sip",
+ "label": "한 모금 마시기",
+ "when": "쉬는 시간이나 말하기 전",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 6.4,
+ "tail": 0.6,
+ "priority": 30,
+ "parts": ["core", "right"],
+ "cooldown": "sip",
+ "tags": ["break", "drink"],
+ "emotions": ["neutral", "happy", "sleepy"],
+ "events": [
+  {"at": 0.62, "prop": "mug", "until": 5.45},
+  {"at": 0.62, "cue": "mug_lift"},
+  {"at": 1.75, "face": "sip", "hold": 1.6},
+  {"at": 5.4, "cue": "mug_down"}
+ ],
+ "keys": [
+  {"t": 0, "right": "mug_desk", "grip_right": "mug", "lean": 0.05},
+  {"t": 0.75, "right": "mug_chest", "move": 0.6},
+  {"t": 1.4, "right": {"from": "mug_mouth", "wrist": [-0.084, -0.045, 0.16]}, "move": 0.5},
+  {"t": 2.0, "right": "mug_mouth", "lift": 0.1, "move": 0.6},
+  {"t": 3.4, "right": "mug_chest", "lift": 0.0, "move": 0.7},
+  {"t": 4.5, "right": "mug_desk", "lean": 0.05, "move": 0.8}
+ ]
+}

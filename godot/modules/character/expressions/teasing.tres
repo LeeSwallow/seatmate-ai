@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "teasing"
+label = "떠보는 눈빛"
+kind = "blend"
+tags = PackedStringArray("tease")
+parts = {
+"MTH_Fun_R": 0.75,
+"BRW_Surprised_L": 0.75,
+"EYE_Fun": 0.35
+}
+instead = {
+"relaxed": 0.5
+}
+tilt = 0.12
+lean = 0.06
+mark = "♪"
+motions = PackedStringArray("chin_rest", "peek")

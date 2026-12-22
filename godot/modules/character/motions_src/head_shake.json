@@ -1,0 +1,18 @@
+{
+ "id": "head_shake",
+ "label": "고개 젓기",
+ "when": "가볍게 아니라고 할 때",
+ "layer": "head",
+ "posture": "any",
+ "length": 1.8,
+ "tail": 0.5,
+ "priority": 20,
+ "tags": ["no"],
+ "emotions": ["pout", "firm", "neutral", "serious"],
+ "keys": [
+  {"t": 0}
+ ],
+ "wiggles": [
+  {"ch": "turn", "amp": 0.2, "hz": 1.7, "from": 0, "to": 1.35, "fade": 0.25}
+ ]
+}

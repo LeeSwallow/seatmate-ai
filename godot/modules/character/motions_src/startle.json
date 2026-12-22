@@ -1,0 +1,18 @@
+{
+ "id": "startle",
+ "label": "움찔",
+ "when": "깜짝 놀랐을 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 2.0,
+ "tail": 0.7,
+ "priority": 45,
+ "tags": ["surprise"],
+ "emotions": ["surprised", "flustered"],
+ "events": [
+  {"at": 0.0, "face": "startled", "hold": 0.9}
+ ],
+ "keys": [
+  {"t": 0, "right": "jumpy", "left": "mirror:jumpy", "grip": "open", "shrug_r": 0.2, "shrug_l": 0.2, "lean": -0.08, "nod": -0.05, "speed": 2.6}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "events",
+  "version": "1.0.0",
+  "name": "이벤트와 이야기",
+  "entry": "events_module.gd",
+  "depends": [],
+  "emits": [
+    "event.started", "event.finished", "dialogue.say", "character.look", "character.express", "character.play", "minigame.start",
+    "events.ready", "events.facts_wanted", "events.choices", "events.shot", "events.affection", "events.command", "events.note", "events.promise", "events.memory_asked", "events.moment", "events.dated", "events.catalog", "events.issues", "calendar.stamp"
+  ],
+  "listens": [
+    "focus.started", "focus.finished", "focus.quit", "focus.stopped", "task.created", "task.changed", "task.completed", "minigame.finished", "minigames.opened", "minigames.closed",
+    "calendar.day_opened", "calendar.countdowns", "calendar.slots", "calendar.range_opened",
+    "events.trigger", "events.facts", "events.advance", "events.choose", "events.skip", "events.hold", "events.play"
+  ],
+  "data_version": 2
+}

@@ -1,0 +1,14 @@
+{
+ "id": "sit_rest",
+ "label": "쉬는 자세",
+ "layer": "full",
+ "posture": "seated",
+ "loop": true,
+ "length": 2,
+ "priority": 0,
+ "gesture": "none",
+ "tags": ["base", "idle"],
+ "keep": true,
+ "keys": [],
+ "when": "쉬는 바탕 자세"
+}

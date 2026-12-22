@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "micro_frown"
+label = "스치는 찡그림"
+kind = "micro"
+parts = {
+"BRW_Sorrow": 0.4,
+"EYE_Angry": 0.1
+}
+speed = 14.0
+hold = 0.25

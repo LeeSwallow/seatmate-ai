@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sly"
+label = "속셈 있는 웃음"
+kind = "blend"
+tags = PackedStringArray("tease")
+parts = {
+"MTH_Fun": 0.7,
+"EYE_Fun": 0.85,
+"BRW_Angry": 0.3
+}
+instead = {
+"relaxed": 0.7
+}
+tilt = 0.1
+nod = 0.06
+mark = "♪"

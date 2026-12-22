@@ -1,0 +1,11 @@
+{
+  "id": "theme",
+  "version": "1.0.0",
+  "name": "글꼴과 화면 조각",
+  "entry": "theme_module.gd",
+  "library": "ui.gd",
+  "depends": [],
+  "emits": ["theme.changed"],
+  "listens": ["theme.set"],
+  "data_version": 1
+}

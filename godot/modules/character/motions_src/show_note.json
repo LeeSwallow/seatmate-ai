@@ -1,0 +1,25 @@
+{
+ "id": "show_note",
+ "label": "쪽지 들어 보이기",
+ "when": "적은 것을 보여 줄 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 4.6,
+ "tail": 0.7,
+ "hold": 2.2,
+ "priority": 35,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["note", "explain"],
+ "emotions": ["happy", "smirk", "proud", "neutral"],
+ "events": [
+  {"at": 0.12, "prop": "note", "until": 4.1}
+ ],
+ "keys": [
+  {"t": 0, "right": {"from": "note_up", "wrist": [-0.2, 0.84, 0.24]}, "grip_right": "pinch", "speed": 1.2},
+  {"t": 0.3, "right": "note_up", "tilt": 0.08, "lean": 0.03}
+ ],
+ "wiggles": [
+  {"ch": "right.turn", "axis": [1, 0, 0], "amp": 0.05, "hz": 0.8, "shape": "noise", "from": 0.8, "to": 3.6}
+ ]
+}

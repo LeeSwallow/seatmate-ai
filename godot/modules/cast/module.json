@@ -1,0 +1,11 @@
+{
+  "id": "cast",
+  "version": "1.0.0",
+  "name": "함께 나오는 사람들",
+  "entry": "cast_module.gd",
+  "assets": "res://assets/cast",
+  "depends": [],
+  "emits": ["cast.ready", "cast.arrived", "cast.left", "cast.said", "cast.turn", "cast.problem", "cast.provide", "character.look", "character.play", "dialogue.say"],
+  "listens": ["cast.enter", "cast.leave", "cast.place", "cast.pose", "cast.gesture", "cast.play", "cast.express", "cast.look", "cast.say", "cast.talk_together", "cast.stop_talking", "cast.wear", "cast.crowd", "cast.light", "market.ask_providers", "character.motion_started"],
+  "data_version": 1
+}

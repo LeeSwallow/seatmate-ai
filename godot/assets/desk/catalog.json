@@ -1,0 +1,723 @@
+{
+ "about": "책상 물건 목록. tools/blender/desk/pack.py가 쓴다. 손으로 고치지 말 것. 크기는 mm, foot_center는 원점에서 바닥 가운데까지(m), tris는 [LOD0, LOD1]",
+ "tablet": {
+  "screen_m": [
+   0.272,
+   0.17
+  ],
+  "body_m": [
+   0.289,
+   0.187,
+   0.005900000000000001
+  ],
+  "lean_stand": 24.0,
+  "rise_write": 27.2,
+  "crease_m": 0.096,
+  "leg_m": 0.101,
+  "gap_stand_m": 0.08789,
+  "gap_write_m": 0.1765
+ },
+ "props": {
+  "bag_hook": {
+   "file": "models/bag_hook.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    46.0,
+    66.3,
+    62.3
+   ],
+   "foot_center": [
+    0.0,
+    -0.0188
+   ],
+   "tris": [
+    376,
+    156
+   ],
+   "slots": [],
+   "no_ground": true
+  },
+  "can_redbean": {
+   "file": "models/can_redbean.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    53.0,
+    104.0,
+    53.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    434,
+    182
+   ],
+   "slots": [],
+   "ground_mm": [
+    46.0,
+    104.0,
+    46.0
+   ],
+   "round": true
+  },
+  "can_tangerine": {
+   "file": "models/can_tangerine.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    53.0,
+    104.0,
+    53.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    434,
+    182
+   ],
+   "slots": [],
+   "ground_mm": [
+    46.0,
+    104.0,
+    46.0
+   ],
+   "round": true
+  },
+  "candy_strawberry": {
+   "file": "models/candy_strawberry.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    50.0,
+    23.8,
+    20.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    312,
+    131
+   ],
+   "slots": []
+  },
+  "cup_takeaway": {
+   "file": "models/cup_takeaway.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    92.2,
+    128.6,
+    91.3
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    568,
+    238
+   ],
+   "slots": [],
+   "ground_mm": [
+    59.0,
+    128.0,
+    59.0
+   ],
+   "round": true
+  },
+  "desk_mat": {
+   "file": "models/desk_mat.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    640.0,
+    2.0,
+    250.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    78,
+    32
+   ],
+   "slots": [],
+   "no_ground": true
+  },
+  "earphone_case": {
+   "file": "models/earphone_case.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    60.0,
+    23.0,
+    47.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    316,
+    132
+   ],
+   "slots": []
+  },
+  "handout": {
+   "file": "models/handout.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    216.7,
+    8.4,
+    301.7
+   ],
+   "foot_center": [
+    0.0026,
+    0.0022
+   ],
+   "tris": [
+    102,
+    51
+   ],
+   "slots": [],
+   "no_ground": true
+  },
+  "highlighter": {
+   "file": "models/highlighter.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    14.4,
+    16.2,
+    117.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    86,
+    36
+   ],
+   "slots": []
+  },
+  "note_folded": {
+   "file": "models/note_folded.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    86.0,
+    37.1,
+    68.2
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    24,
+    10
+   ],
+   "slots": []
+  },
+  "notebook_harin": {
+   "file": "models/notebook_harin.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    186.8,
+    12.5,
+    261.0
+   ],
+   "foot_center": [
+    -0.0009,
+    -0.0
+   ],
+   "tris": [
+    572,
+    171
+   ],
+   "slots": []
+  },
+  "notebook_mine": {
+   "file": "models/notebook_mine.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    186.8,
+    12.5,
+    261.0
+   ],
+   "foot_center": [
+    -0.0009,
+    -0.0
+   ],
+   "tris": [
+    572,
+    171
+   ],
+   "slots": []
+  },
+  "office_keyboard": {
+   "file": "models/office_keyboard.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    360.0,
+    18.9,
+    125.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    1042,
+    437
+   ],
+   "slots": []
+  },
+  "office_lamp": {
+   "file": "models/office_lamp.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    270.6,
+    461.0,
+    144.0
+   ],
+   "foot_center": [
+    0.0,
+    0.0
+   ],
+   "tris": [
+    746,
+    380
+   ],
+   "slots": [
+    "lamp_bulb"
+   ],
+   "ground_mm": [
+    144.0,
+    28.0,
+    144.0
+   ],
+   "round": true
+  },
+  "office_monitor": {
+   "file": "models/office_monitor.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    536.0,
+    465.0,
+    170.0
+   ],
+   "foot_center": [
+    0.0,
+    0.004
+   ],
+   "tris": [
+    416,
+    182
+   ],
+   "slots": [
+    "monitor_screen"
+   ],
+   "ground_mm": [
+    220.0,
+    6.0,
+    170.0
+   ]
+  },
+  "office_mouse": {
+   "file": "models/office_mouse.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    60.0,
+    27.9,
+    104.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    236,
+    98
+   ],
+   "slots": [],
+   "round": true
+  },
+  "office_mug": {
+   "file": "models/office_mug.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    112.3,
+    87.4,
+    80.2
+   ],
+   "foot_center": [
+    0.0,
+    0.0
+   ],
+   "tris": [
+    430,
+    180
+   ],
+   "slots": [],
+   "ground_mm": [
+    70.0,
+    87.0,
+    70.0
+   ],
+   "round": true
+  },
+  "pen_cup": {
+   "file": "models/pen_cup.glb",
+   "atlas": "desk_office",
+   "size_mm": [
+    72.0,
+    159.7,
+    70.9
+   ],
+   "foot_center": [
+    0.0,
+    0.0
+   ],
+   "tris": [
+    392,
+    163
+   ],
+   "slots": [],
+   "ground_mm": [
+    68.0,
+    90.0,
+    68.0
+   ],
+   "round": true
+  },
+  "pen_red": {
+   "file": "models/pen_red.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    10.0,
+    11.8,
+    143.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    86,
+    36
+   ],
+   "slots": []
+  },
+  "pen_yellow_clip": {
+   "file": "models/pen_yellow_clip.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    8.8,
+    10.6,
+    138.6
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    118,
+    48
+   ],
+   "slots": []
+  },
+  "pencil_case": {
+   "file": "models/pencil_case.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    209.7,
+    53.7,
+    52.0
+   ],
+   "foot_center": [
+    0.0,
+    0.0
+   ],
+   "tris": [
+    376,
+    156
+   ],
+   "slots": [],
+   "ground_mm": [
+    196.0,
+    44.0,
+    50.0
+   ]
+  },
+  "phone": {
+   "file": "models/phone.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    72.0,
+    7.9,
+    148.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    332,
+    152
+   ],
+   "slots": [
+    "phone_screen"
+   ]
+  },
+  "ring_binder": {
+   "file": "models/ring_binder.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    240.2,
+    36.0,
+    314.0
+   ],
+   "foot_center": [
+    0.0009,
+    -0.0
+   ],
+   "tris": [
+    348,
+    146
+   ],
+   "slots": []
+  },
+  "sticky_coral": {
+   "file": "models/sticky_coral.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    50.0,
+    7.0,
+    50.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    24,
+    10
+   ],
+   "slots": [],
+   "double_sided": true,
+   "no_ground": true
+  },
+  "sticky_mint": {
+   "file": "models/sticky_mint.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    50.0,
+    7.0,
+    50.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    24,
+    10
+   ],
+   "slots": [],
+   "double_sided": true,
+   "no_ground": true
+  },
+  "sticky_pad": {
+   "file": "models/sticky_pad.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    56.9,
+    20.6,
+    55.6
+   ],
+   "foot_center": [
+    0.0006,
+    -0.0
+   ],
+   "tris": [
+    90,
+    37
+   ],
+   "slots": []
+  },
+  "sticky_yellow": {
+   "file": "models/sticky_yellow.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    50.0,
+    7.0,
+    50.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    24,
+    10
+   ],
+   "slots": [],
+   "double_sided": true,
+   "no_ground": true
+  },
+  "student_id": {
+   "file": "models/student_id.glb",
+   "atlas": "desk_props",
+   "size_mm": [
+    165.8,
+    3.8,
+    172.2
+   ],
+   "foot_center": [
+    0.0354,
+    -0.0546
+   ],
+   "tris": [
+    386,
+    192
+   ],
+   "slots": [],
+   "no_ground": true
+  },
+  "stylus": {
+   "file": "models/stylus.glb",
+   "atlas": "desk_tablet",
+   "size_mm": [
+    8.7,
+    8.3,
+    164.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    140,
+    58
+   ],
+   "slots": []
+  },
+  "tablet": {
+   "file": "models/tablet.glb",
+   "atlas": "desk_tablet",
+   "size_mm": [
+    300.3,
+    177.3,
+    190.0
+   ],
+   "foot_center": [
+    0.0,
+    0.0065
+   ],
+   "tris": [
+    1864,
+    794
+   ],
+   "slots": [
+    "tablet_screen"
+   ],
+   "ground_mm": [
+    290.0,
+    6.1,
+    190.0
+   ]
+  },
+  "textbook_numbers": {
+   "file": "models/textbook_numbers.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    171.3,
+    19.0,
+    240.0
+   ],
+   "foot_center": [
+    -0.0006,
+    -0.0
+   ],
+   "tris": [
+    128,
+    52
+   ],
+   "slots": []
+  },
+  "textbook_observe": {
+   "file": "models/textbook_observe.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    183.3,
+    24.0,
+    252.0
+   ],
+   "foot_center": [
+    -0.0007,
+    -0.0
+   ],
+   "tris": [
+    128,
+    52
+   ],
+   "slots": []
+  },
+  "textbook_writing": {
+   "file": "models/textbook_writing.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    153.3,
+    16.0,
+    218.0
+   ],
+   "foot_center": [
+    -0.0007,
+    -0.0
+   ],
+   "tris": [
+    128,
+    52
+   ],
+   "slots": []
+  },
+  "thesis_draft": {
+   "file": "models/thesis_draft.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    210.0,
+    12.0,
+    299.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.001
+   ],
+   "tris": [
+    206,
+    86
+   ],
+   "slots": []
+  },
+  "thesis_page": {
+   "file": "models/thesis_page.glb",
+   "atlas": "desk_paper",
+   "size_mm": [
+    210.0,
+    6.0,
+    297.0
+   ],
+   "foot_center": [
+    0.0,
+    -0.0
+   ],
+   "tris": [
+    60,
+    29
+   ],
+   "slots": [],
+   "no_ground": true
+  }
+ }
+}

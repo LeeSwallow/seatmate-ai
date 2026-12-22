@@ -1,0 +1,20 @@
+{
+ "id": "shush",
+ "label": "쉿",
+ "when": "조용히 하자고 할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 2.7,
+ "tail": 0.7,
+ "priority": 40,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["tease", "focus"],
+ "emotions": ["smirk", "serious", "happy"],
+ "events": [
+  {"at": 0.3, "face": "micro_smile", "hold": 1.4}
+ ],
+ "keys": [
+  {"t": 0, "right": "on_lips", "grip_right": "point", "lean": 0.06, "tilt": 0.06}
+ ]
+}

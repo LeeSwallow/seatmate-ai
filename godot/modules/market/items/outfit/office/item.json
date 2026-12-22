@@ -1,0 +1,62 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "outfit.office",
+  "kind": "outfit",
+  "version": "1.0.0",
+  "name": "오피스룩",
+  "summary": "회색 재킷과 하늘색 블라우스",
+  "description": "무릎까지 오는 치마에 얇은 재킷을 걸친 출근 차림이다.",
+  "price": 0,
+  "released": "2026-12-19",
+  "tags": [
+    "출근",
+    "재킷",
+    "단정한"
+  ],
+  "collections": [
+    "office"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "캐릭터 모델에 포함",
+    "commercial": true,
+    "modify": true,
+    "redistribute": "free",
+    "note": "하린 모델의 그림을 고쳐 그린 옷이다. 조건은 캐릭터 항목을 따른다.",
+    "url": "https://vroid.pixiv.help/hc/en-us/articles/4402394424089"
+  },
+  "goes_with": [
+    "room_pack.plain"
+  ],
+  "payload": {
+    "textures": {
+      "Body_00_SKIN": {
+        "albedo": "body_office.png"
+      },
+      "Tops": {
+        "albedo": "top_office.png"
+      },
+      "Bottoms": {
+        "albedo": "bottom_office.png"
+      }
+    },
+    "fits": [
+      "character.harin"
+    ],
+    "covers": [
+      "top",
+      "bottom"
+    ],
+    "skip_poses": [
+      "sit",
+      "wave",
+      "open"
+    ]
+  },
+  "x-standin": true
+}

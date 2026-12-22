@@ -1,0 +1,16 @@
+{
+ "id": "add_chat",
+ "label": "신나서 말할 때의 고갯짓",
+ "layer": "additive",
+ "posture": "any",
+ "parts": ["core"],
+ "loop": true,
+ "length": 3.625,
+ "priority": 0,
+ "tags": ["talk"],
+ "emotions": ["happy", "laugh", "smirk"],
+ "keys": [
+  {"t": 0, "clip": {"name": "chat", "arms": [], "from": 0, "loop": true, "head": 0.6}}
+ ],
+ "when": "신나게 말할 때 더하는 움직임"
+}

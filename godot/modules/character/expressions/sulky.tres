@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sulky"
+label = "시무룩"
+tags = PackedStringArray("sad")
+parts = {
+"ALL_Sorrow": 0.6,
+"MTH_Down": 0.122,
+"MTH_Angry": 0.175,
+"BRW_Angry": 0.14,
+"EYE_Angry": 0.07
+}
+instead = {
+"sad": 0.6,
+"angry": 0.15
+}
+blush = 0.15
+tilt = -0.14
+nod = 0.26
+away = 0.6
+micro = PackedStringArray("micro_lip")
+mark = "..."
+motions = PackedStringArray("slump")

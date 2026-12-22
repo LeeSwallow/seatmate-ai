@@ -1,0 +1,46 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "minigame.cans",
+  "kind": "minigame",
+  "version": "1.0.0",
+  "name": "캔 쌓기",
+  "summary": "자판기 캔을 골라 높이 쌓습니다",
+  "description": "흔들리는 캔을 때맞춰 놓아 탑을 만듭니다. 넓은 캔을 아래에 두면 덜 흔들립니다. 무너져도 떨어진 캔만 굴러가고 남은 캔으로 계속합니다. 날마다 캔의 종류와 차례가 달라집니다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "쉬는 시간",
+    "한 손"
+  ],
+  "thumbnail": "thumb.png",
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "게임과 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "requires": {
+    "modules": [
+      "minigames"
+    ]
+  },
+  "size": {
+    "vram_mb": 9
+  },
+  "payload": {
+    "game": "cans",
+    "demo": "demo.tscn",
+    "minutes": 1,
+    "controls": [
+      "mouse",
+      "keyboard",
+      "pen"
+    ]
+  }
+}

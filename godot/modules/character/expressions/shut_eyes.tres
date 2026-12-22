@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "shut_eyes"
+label = "눈 감기"
+kind = "micro"
+tags = PackedStringArray("calm")
+parts = {
+"EYE_Close": 1.0,
+"MTH_Fun": 0.15
+}
+instead = {
+"blink": 1.0
+}
+speed = 7.0
+hold = 1.5

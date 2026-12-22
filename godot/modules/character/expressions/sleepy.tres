@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sleepy"
+label = "졸림"
+tags = PackedStringArray("tired")
+parts = {
+"ALL_Fun": 0.5,
+"EYE_Close": 0.45
+}
+instead = {
+"relaxed": 0.5,
+"blink": 0.45
+}
+tilt = 0.2
+nod = 0.18
+speed = 6.0
+blink_rate = 1.5
+mark = "zZ"
+motions = PackedStringArray("yawn", "stretch", "nod_off", "rub_eyes")

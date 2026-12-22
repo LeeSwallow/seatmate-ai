@@ -1,0 +1,31 @@
+{
+  "id": "character",
+  "version": "1.0.0",
+  "name": "하린의 동작과 표정",
+  "entry": "character_module.gd",
+  "depends": [],
+  "emits": [
+    "character.ready",
+    "character.motion_started",
+    "character.motion_finished",
+    "character.motion_rejected",
+    "character.prop",
+    "character.cue"
+  ],
+  "listens": [
+    "character.play",
+    "character.stop",
+    "character.release",
+    "character.express",
+    "character.look",
+    "character.activity",
+    "character.talk",
+    "character.mouth",
+    "character.pet",
+    "character.settings_changed",
+    "dialogue.say",
+    "focus.started",
+    "focus.finished"
+  ],
+  "data_version": 1
+}

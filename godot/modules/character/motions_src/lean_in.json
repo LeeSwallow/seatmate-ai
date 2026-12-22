@@ -1,0 +1,19 @@
+{
+ "id": "lean_in",
+ "label": "몸 기울이기",
+ "layer": "upper",
+ "posture": "seated",
+ "parts": ["core"],
+ "length": 6.8,
+ "tail": 0.8,
+ "hold": 2.5,
+ "priority": 30,
+ "gesture": "lean_in",
+ "tags": ["listen", "close"],
+ "emotions": ["curious", "smirk", "serious", "happy"],
+ "zoom": 0.5,
+ "keys": [
+  {"t": 0, "lean": 0.24, "lift": 0.192}
+ ],
+ "when": "관심이 생겨 가까이 올 때"
+}

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gentle_smile"
+label = "잔잔한 미소"
+kind = "blend"
+tags = PackedStringArray("joy", "calm")
+parts = {
+"MTH_Fun": 0.42,
+"EYE_Joy": 0.1,
+"BRW_Joy": 0.2
+}
+instead = {
+"happy": 0.2
+}
+blush = 0.1
+micro = PackedStringArray("micro_squint")

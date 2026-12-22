@@ -1,0 +1,73 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "expression_pack.tease",
+  "kind": "expression_pack",
+  "version": "1.0.0",
+  "name": "장난기",
+  "summary": "짓궂은 웃음과 속셈 있는 눈빛",
+  "price": 0,
+  "released": "2026-12-20",
+  "tags": [
+    "장난"
+  ],
+  "collections": [
+    "office"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "motion_pack.talk"
+  ],
+  "payload": {
+    "expressions": [
+      {
+        "id": "smirk",
+        "name": "짓궂은 웃음",
+        "shapes": {
+          "mth_fun": 0.6,
+          "eye_fun": 0.45
+        }
+      },
+      {
+        "id": "sly",
+        "name": "속셈 있는 웃음",
+        "shapes": {
+          "mth_fun": 0.7,
+          "brw_angry": 0.3
+        }
+      },
+      {
+        "id": "teasing",
+        "name": "떠보는 눈빛",
+        "shapes": {
+          "eye_fun": 0.6
+        }
+      },
+      {
+        "id": "pout",
+        "name": "뾰로통",
+        "shapes": {
+          "mth_angry": 0.5,
+          "brw_angry": 0.4
+        }
+      },
+      {
+        "id": "huffy",
+        "name": "발끈",
+        "shapes": {
+          "all_angry": 0.5
+        }
+      }
+    ]
+  }
+}

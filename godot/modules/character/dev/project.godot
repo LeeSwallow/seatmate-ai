@@ -1,0 +1,21 @@
+; 이 폴더는 이 모듈만 시험하는 프로젝트다. 본 앱은 project.godot이 든 하위 폴더를 건너뛴다.
+config_version=5
+
+[application]
+
+config/name="SeatMate character module (dev)"
+run/main_scene="res://modules/character/demo.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/Godot-MToon-Shader/plugin.cfg", "res://addons/vrm/plugin.cfg")
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2

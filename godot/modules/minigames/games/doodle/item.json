@@ -1,0 +1,46 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "minigame.doodle",
+  "kind": "minigame",
+  "version": "1.0.0",
+  "name": "낙서 맞히기",
+  "summary": "공책에 그리면 하린이 무엇인지 맞힙니다",
+  "description": "펜, 마우스, 키보드로 그립니다. 그림 솜씨로 점수를 매기지 않습니다. 끝나면 낙서 한 장이 달력에 남습니다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "쉬는 시간",
+    "펜"
+  ],
+  "thumbnail": "thumb.png",
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "게임과 그림"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "requires": {
+    "modules": [
+      "minigames"
+    ]
+  },
+  "size": {
+    "vram_mb": 6
+  },
+  "payload": {
+    "game": "doodle",
+    "demo": "demo.tscn",
+    "minutes": 2,
+    "controls": [
+      "mouse",
+      "keyboard",
+      "pen"
+    ]
+  }
+}

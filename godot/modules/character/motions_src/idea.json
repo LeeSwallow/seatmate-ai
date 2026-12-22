@@ -1,0 +1,22 @@
+{
+ "id": "idea",
+ "label": "떠올랐다",
+ "when": "좋은 생각이 났을 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 2.6,
+ "tail": 0.7,
+ "priority": 40,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["think", "surprise"],
+ "emotions": ["happy", "surprised", "proud", "curious"],
+ "events": [
+  {"at": 0.15, "face": "awe", "hold": 1.1},
+  {"at": 0.12, "cue": "idea"}
+ ],
+ "keys": [
+  {"t": 0, "right": {"from": "finger_up", "wrist": [-0.21, 0.95, 0.22]}, "grip_right": "point", "lift": 0.02, "lean": 0.04, "speed": 1.3},
+  {"t": 0.35, "right": "finger_up", "lift": 0.08, "shrug_r": 0.05, "speed": 1.6}
+ ]
+}

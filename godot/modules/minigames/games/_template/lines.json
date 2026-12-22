@@ -1,0 +1,6 @@
+{
+  "start": [{ "emotion": "happy", "text": "작은 번호부터 누르면 돼." }],
+  "half": [{ "emotion": "curious", "text": "벌써 반이나 했어?" }],
+  "wrong": [{ "emotion": "laugh", "text": "그거 말고. 더 작은 거 있어." }],
+  "end": [{ "emotion": "happy", "text": "다 했다. 빠른데?" }]
+}

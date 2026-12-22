@@ -1,0 +1,53 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "motion_pack.cheer",
+  "kind": "motion_pack",
+  "version": "1.0.0",
+  "name": "칭찬 몸짓",
+  "summary": "박수, 엄지 척, 손 흔들기",
+  "description": "집중을 마쳤을 때나 할 일을 끝냈을 때 쓰는 몸짓이다.",
+  "price": 0,
+  "released": "2026-12-20",
+  "tags": [
+    "응원",
+    "인사"
+  ],
+  "collections": [
+    "focus"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "expression_pack.joy"
+  ],
+  "payload": {
+    "motions": [
+      {
+        "id": "clap",
+        "name": "박수"
+      },
+      {
+        "id": "thumbs_up",
+        "name": "엄지 척"
+      },
+      {
+        "id": "wave",
+        "name": "손 흔들기"
+      },
+      {
+        "id": "giggle",
+        "name": "입 가리고 웃기"
+      }
+    ]
+  }
+}

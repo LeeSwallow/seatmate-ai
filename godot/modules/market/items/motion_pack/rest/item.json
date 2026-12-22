@@ -1,0 +1,49 @@
+{
+  "schema": "seatmate.item/1",
+  "id": "motion_pack.rest",
+  "kind": "motion_pack",
+  "version": "1.0.0",
+  "name": "쉬는 시간 몸짓",
+  "summary": "기지개를 켜고 축 늘어지기",
+  "description": "쉬는 시간과 늦은 밤에 쓰는 몸짓이다.",
+  "price": 0,
+  "released": "2026-12-22",
+  "tags": [
+    "휴식",
+    "졸림"
+  ],
+  "collections": [
+    "rest"
+  ],
+  "credits": [
+    {
+      "name": "SeatMate",
+      "role": "만듦"
+    }
+  ],
+  "license": {
+    "name": "직접 만듦",
+    "commercial": true,
+    "modify": true,
+    "redistribute": true
+  },
+  "goes_with": [
+    "expression_pack.sleepy"
+  ],
+  "payload": {
+    "motions": [
+      {
+        "id": "stretch",
+        "name": "기지개"
+      },
+      {
+        "id": "slump",
+        "name": "축 늘어지기"
+      },
+      {
+        "id": "hide_face",
+        "name": "얼굴 가리기"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "arms_fold",
+ "label": "팔짱",
+ "when": "삐쳤거나 단호할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 5.2,
+ "tail": 0.8,
+ "hold": 2.8,
+ "priority": 35,
+ "cooldown": "hand",
+ "tags": ["tease", "firm"],
+ "emotions": ["pout", "huffy", "firm", "smirk"],
+ "keys": [
+  {"t": 0, "right": "fold_out", "left": "fold_in", "grip": "flat", "lean": -0.04, "lift": 0.02}
+ ]
+}

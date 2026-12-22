@@ -1,0 +1,22 @@
+# Godot 캐시와 기록
+.godot/
+*.log
+__pycache__/
+*.pyc
+
+# 받아 오는 큰 것: tools/setup.ps1이 받는다. 저장소에는 올리지 않는다.
+*.gguf
+/ai/llm/models/
+/ai/llm/bin/
+/ai/finetune/.cache/
+/ai/finetune/.python/
+/ai/finetune/.venv/
+/ai/finetune/unsloth_compiled_cache/
+/ai/finetune/runs/
+/ai/finetune/logs/
+/ai/finetune/tools/
+/ai/finetune/data/tokenizers/
+/tools/godot/4.8-stable/
+/tools/godot/downloads/
+/tools/godot/user/
+/tools/godot/out/

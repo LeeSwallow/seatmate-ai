@@ -1,0 +1,26 @@
+{
+ "id": "drum_fingers",
+ "label": "손가락 두드리기",
+ "when": "기다릴 때",
+ "layer": "upper",
+ "posture": "seated",
+ "length": 3.4,
+ "tail": 0.5,
+ "priority": 15,
+ "parts": ["right"],
+ "tags": ["wait", "think"],
+ "emotions": ["neutral", "pout", "curious"],
+ "events": [
+  {"at": 0.5, "cue": "finger_drum"},
+  {"at": 1.5, "cue": "finger_drum"}
+ ],
+ "keys": [
+  {"t": 0, "right": "drum", "grip_right": "keys"}
+ ],
+ "taps": [
+  {"hand": "right", "finger": "Little", "at": [0.5, 1.2, 1.9], "lift": 0.024, "time": 0.24},
+  {"hand": "right", "finger": "Ring", "at": [0.59, 1.29, 1.99], "lift": 0.024, "time": 0.24},
+  {"hand": "right", "finger": "Middle", "at": [0.68, 1.38, 2.08], "lift": 0.024, "time": 0.24},
+  {"hand": "right", "finger": "Index", "at": [0.77, 1.47, 2.17], "lift": 0.024, "time": 0.24}
+ ]
+}

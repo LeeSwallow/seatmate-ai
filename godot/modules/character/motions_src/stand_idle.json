@@ -1,0 +1,20 @@
+{
+ "id": "stand_idle",
+ "label": "서 있기",
+ "when": "일어서 있을 때 바탕 자세",
+ "layer": "full",
+ "posture": "standing",
+ "loop": true,
+ "length": 6,
+ "priority": 0,
+ "tags": ["base", "stand"],
+ "emotions": ["neutral"],
+ "keys": [
+  {"t": 0, "right": "side_right", "left": "mirror:side_right", "grip": "rest"}
+ ],
+ "wiggles": [
+  {"ch": "sway_x", "amp": 0.008, "hz": 0.1667},
+  {"ch": "side", "amp": 0.012, "hz": 0.1667},
+  {"ch": "curl", "amp": 0.006, "hz": 0.333}
+ ]
+}

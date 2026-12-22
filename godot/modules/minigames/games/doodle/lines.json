@@ -1,0 +1,35 @@
+{
+  "_": "하린이 게임 중에 하는 말. {guess}는 하린이 떠올린 것, {word}는 답. 뒤에 조사를 붙이지 않는다.",
+  "start": [
+    { "emotion": "curious", "text": "내 공책에 그려도 돼. 뭔지 맞혀 볼게." },
+    { "emotion": "smirk", "text": "나 이런 거 잘 맞혀. 틀려도 웃지 마." }
+  ],
+  "guess": [
+    { "emotion": "curious", "text": "{guess}?" },
+    { "emotion": "curious", "text": "어, {guess}?" },
+    { "emotion": "smirk", "text": "알겠다. {guess}. ...아니야?" },
+    { "emotion": "neutral", "text": "지금은 {guess} 같은데." },
+    { "emotion": "curious", "text": "{guess}? 좀 더 그려 봐." }
+  ],
+  "right": [
+    { "emotion": "happy", "text": "{word}! 맞지?" },
+    { "emotion": "proud", "text": "알았다, {word}! 나 빠르지?" },
+    { "emotion": "laugh", "text": "{word}! 이건 바로 보였어." },
+    { "emotion": "surprised", "text": "아, {word}! 잘 그리는데?" }
+  ],
+  "late": [
+    { "emotion": "laugh", "text": "{guess}? 아니지, {word}!" },
+    { "emotion": "curious", "text": "{guess} 아니면 {word}. 뒤에 거 맞지?" }
+  ],
+  "lost": [
+    { "emotion": "flustered", "text": "모르겠어. 아, {word}? 다시 보니까 맞네." },
+    { "emotion": "laugh", "text": "{word}? 난 계속 {guess}인 줄 알았어." },
+    { "emotion": "pout", "text": "{word}? 이건 내가 못 맞힌 거야. 그림은 귀여워." }
+  ],
+  "empty": [
+    { "emotion": "laugh", "text": "아직 아무것도 안 그렸는데?" }
+  ],
+  "end": [
+    { "emotion": "happy", "text": "이 장은 안 찢을래. 그냥 둘 거야." }
+  ]
+}

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "neutral"
+label = "평소 얼굴"
+tags = PackedStringArray("base")
+parts = {}
+micro = PackedStringArray("micro_smile", "micro_brow")
+micro_every = Vector2(9, 18)

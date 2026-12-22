@@ -1,0 +1,23 @@
+{
+ "id": "bye_wave",
+ "label": "손 흔들어 배웅",
+ "when": "하루를 마치고 헤어질 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.6,
+ "tail": 0.7,
+ "priority": 45,
+ "parts": ["core", "right"],
+ "tags": ["bye", "greeting"],
+ "emotions": ["happy", "neutral", "touched", "sleepy"],
+ "events": [
+  {"at": 0.2, "face": "beaming", "hold": 2.0}
+ ],
+ "keys": [
+  {"t": 0, "right": "bye", "grip_right": "open", "tilt": 0.12, "twist": -0.08}
+ ],
+ "wiggles": [
+  {"ch": "right.turn", "axis": [0, 1, 0], "amp": 0.3, "hz": 2.1, "from": 0.35, "to": 2.8},
+  {"ch": "right.wrist", "axis": [1, 0, 0.3], "amp": 0.022, "hz": 2.1, "phase": -0.5, "from": 0.35, "to": 2.8}
+ ]
+}

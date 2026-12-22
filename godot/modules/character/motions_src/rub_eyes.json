@@ -1,0 +1,25 @@
+{
+ "id": "rub_eyes",
+ "label": "눈 비비기",
+ "when": "졸리거나 눈이 피로할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 3.2,
+ "tail": 0.7,
+ "priority": 30,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "gaze": 0.3,
+ "tags": ["tired"],
+ "emotions": ["sleepy", "touched"],
+ "events": [
+  {"at": 0.25, "face": "shut_eyes", "hold": 1.9}
+ ],
+ "keys": [
+  {"t": 0, "right": "rub", "grip_right": "soft", "nod": 0.12, "tilt": 0.06}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [1, 0, 0], "amp": 0.007, "hz": 2.2, "from": 0.5, "to": 2.3},
+  {"ch": "right.wrist", "axis": [0, 1, 0], "amp": 0.006, "hz": 2.2, "phase": 1.57, "from": 0.5, "to": 2.3}
+ ]
+}

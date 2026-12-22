@@ -1,0 +1,15 @@
+{
+ "id": "head_tilt",
+ "label": "고개 갸웃",
+ "when": "짧게 되물을 때",
+ "layer": "head",
+ "posture": "any",
+ "length": 2.0,
+ "tail": 0.6,
+ "priority": 20,
+ "tags": ["ask"],
+ "emotions": ["curious", "neutral", "smirk"],
+ "keys": [
+  {"t": 0, "tilt": 0.24, "turn": -0.04}
+ ]
+}

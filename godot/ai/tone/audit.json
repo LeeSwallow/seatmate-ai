@@ -1,0 +1,1399 @@
+{
+ "meta": {
+  "what": "대학교 대사와, 대학교에서 함께 쓰는 회사 대사의 말투 감사. 모두 제안이며 원본은 고치지 않았다.",
+  "how_to_edit": "status를 accepted, rejected로 바꾸거나 proposed 글을 고친 뒤 node build_seed.mjs를 다시 돌린다. rejected면 원문을 쓴다.",
+  "severity": {
+   "major": "틀렸거나 앞뒤가 안 맞는다. 고쳐야 한다",
+   "minor": "어색하다. 고치면 낫다",
+   "taste": "취향이다. 그대로 두어도 된다"
+  },
+  "checked": {
+   "campus_lines": 380,
+   "own": 195,
+   "shared_with_office": 185,
+   "harin": 309,
+   "narration": 9,
+   "user_choice": 62
+  },
+  "flagged": 42,
+  "by_severity": {
+   "major": 10,
+   "minor": 27,
+   "taste": 5
+  },
+  "by_category": {
+   "inconsistent": 9,
+   "unclear": 14,
+   "translated": 12,
+   "clever": 1,
+   "written": 6
+  },
+  "twins": 14
+ },
+ "items": [
+  {
+   "id": "campus/held-back/beat/1",
+   "source": "src/campus.ts:175",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "neutral",
+   "gesture": "none",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "조용히 하는 거 쉽다고 했잖아. 그거 거짓말이야.",
+   "problem": "하린은 \"조용히 하는 거 쉽다\"고 말한 적이 없다. 첫 완료 장면(first-finish)에서 오히려 \"말 걸고 싶은 거 세 번 참았어\"라고 했다. 없던 말을 \"했잖아\"로 되짚으니 사용자가 기억을 뒤지게 된다.",
+   "proposed": "나 처음에 말 걸고 싶은 거 세 번 참았다고 했잖아. 그거 거짓말이야.",
+   "note": "실제로 했던 말로 바꾸면 다음 줄 \"매번 참는 거야\"와 \"셀 수 있었으면 그걸로 논문 썼지\"까지 한 줄로 이어진다.",
+   "apply_to": [
+    "campus/held-back/beat/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/offer-first-3/beat/0",
+   "source": "src/story.ts:567",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "breakEnd"
+   ],
+   "emotion": "smirk",
+   "gesture": "chin_rest",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "네 할 일 중에 뭐부터 끝낼지 나 알 것 같아. 쪽지에 적어 볼까? 틀리면 부탁 하나 들어줄게.",
+   "problem": "대학교에서는 1, 2단계에도 이 장면이 나오는데, 그때 하린이 지키는 약속은 음료수(1단계)와 학식(2단계)이다. \"부탁 하나 들어줄게\"라고 해 놓고 음료수를 준다.",
+   "proposed": "네 할 일 중에 뭐부터 끝낼지 나 알 것 같아. 쪽지에 적어 볼까? 틀리면 내가 뭐 하나 해 줄게.",
+   "note": "네 단계의 약속(음료수, 학식, 솔직한 대답, 소원)에 모두 맞는 말이라 회사 3, 4단계에서도 그대로 쓸 수 있다.",
+   "apply_to": [
+    "campus/offer-first-3/beat/0",
+    "office/offer-first-3/beat/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/offer-next-3/beat/0",
+   "source": "src/story.ts:583",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "breakEnd"
+   ],
+   "emotion": "smirk",
+   "gesture": "chin_rest",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "이번엔 몇 분 할지 내가 맞혀 볼까? 틀리면 부탁 하나 들어줄게.",
+   "problem": "위와 같다. 1, 2단계에서 약속한 것과 실제로 주는 것이 다르다.",
+   "proposed": "이번엔 몇 분 할지 내가 맞혀 볼까? 틀리면 뭐 하나 해 줄게.",
+   "apply_to": [
+    "campus/offer-next-3/beat/0",
+    "office/offer-next-3/beat/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/voice-preview/line/0",
+   "source": "src/config/voice.ts:29",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "settings"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "안녕하세요, 옆자리 서하린이에요. 오늘은 뭐부터 할까요?",
+   "problem": "설정에서 목소리를 미리 들을 때 나오는 말이다. 대학교에서는 처음부터 반말인데 여기만 존댓말이 나온다.",
+   "proposed": "안녕, 옆자리 서하린이야. 오늘은 뭐부터 할까?",
+   "note": "회사용 문장은 그대로 두고, 장소에 따라 고르게 한다.",
+   "apply_to": [
+    "campus/voice-preview/line/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/crush/1",
+   "source": "src/story.ts:867",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "shy",
+   "gesture": "none",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "알면서 왜 물어봐. ...아니야, 모르면 됐어.",
+   "problem": "\"너 나 좋아하지?\"에 대한 대답이다. 대학교는 단계와 상관없이 이 대사를 쓰므로, 처음 만난 날에도 \"알면서 왜 물어봐\"라고 해 버린다. 4단계까지 아껴 둔 본심이 첫날 나온다.",
+   "proposed": "그건 지금 대답 안 할래. ...자, 공부해, 공부.",
+   "note": "direction-guide 7절도 본심은 4단계 이야기에서만 들킨다고 적었다. 제안은 회사 1, 2단계 대사를 반말로 옮긴 것이다. 3단계부터는 지금 대사를 써도 된다. 그러려면 대학교 채팅도 단계를 봐야 한다.",
+   "apply_to": [
+    "campus/chat/crush/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/blush/1",
+   "source": "src/story.ts:868",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "shy",
+   "gesture": "none",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "...네가 자꾸 보니까 그렇지.",
+   "problem": "위와 같은 까닭이다. 회사는 1, 2단계에 다른 대사를 쓰는데 대학교는 처음부터 3단계 대사가 나온다.",
+   "proposed": "나 원래 얼굴 잘 빨개져. 진짜야.",
+   "note": "회사 1, 2단계 대사를 반말로 옮긴 것이다.",
+   "apply_to": [
+    "campus/chat/blush/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/pocky/choice/0/reply",
+   "source": "src/campus.ts:268",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "shy",
+   "gesture": "none",
+   "bonus": 3,
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "...그런 걸 뭘 또 물어봐. 얼른 먹어.",
+   "problem": "사용자는 \"내 생각 나서 샀구나\"라고 했지 묻지 않았다. \"뭘 또 물어봐\"는 묻지 않은 말에 대한 대답이다.",
+   "proposed": "...그런 걸 뭘 또 콕 집어서 말해. 얼른 먹어.",
+   "apply_to": [
+    "campus/pocky/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/thesis-title/choice/1/reply",
+   "source": "src/campus.ts:97",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "flustered",
+   "gesture": "none",
+   "bonus": 3,
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "major",
+   "original": "그냥 흔한 옆자리 얘기야. ...조사한 사람이 너 한 명이긴 한데.",
+   "problem": "\"조사한 사람이 너 한 명\"은 네가 조사를 했다는 뜻으로 들린다. 조사를 받은 쪽이라야 농담이 된다. \"흔한 옆자리 얘기\"도 무슨 말인지 한 번에 안 들어온다.",
+   "proposed": "그냥 옆자리 사람 얘기라니까. ...조사 대상이 너 한 명이긴 한데.",
+   "apply_to": [
+    "campus/thesis-title/choice/1/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/silence/variant/0",
+   "source": "src/campus.ts:303",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "silence"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "major",
+   "original": "무슨 생각 해? 난 저녁 뭐 먹을지 생각 중이었는데.",
+   "problem": "시간 조건이 없어서 아침에도, 밤 11시에도 \"저녁 뭐 먹을지\"가 나온다.",
+   "proposed": "무슨 생각 해? 난 이따 뭐 먹을지 생각 중이었는데.",
+   "note": "회사 대사도 \"뭐 먹을지\"라고만 한다.",
+   "apply_to": [
+    "campus/silence/variant/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/cheek-1/variant/1",
+   "source": "src/campus.ts:313",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2
+   ],
+   "trigger": [
+    "cheek"
+   ],
+   "emotion": "flustered",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "major",
+   "original": "뭐, 뭐 하는 거야. 사람들 보잖아.",
+   "problem": "\"뭐, 뭐 하는 거야\" 같은 더듬기는 일본 만화 번역에서 온 말투다. 소리로 읽으면 더 티가 난다. \"사람들 보잖아\"는 밤에 둘만 남았을 때 거짓말이 된다.",
+   "proposed": "아니, 갑자기 뭐 하는 거야. 누가 보면 어쩌려고.",
+   "note": "\"누가 보면 어쩌려고\"는 둘만 있을 때도 맞는 말이다.",
+   "apply_to": [
+    "campus/cheek-1/variant/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/laugh/0",
+   "source": "src/story.ts:883",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "laugh",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "왜 웃어. 나도 웃기잖아.",
+   "problem": "\"나도 웃기잖아\"는 \"나도 웃긴 사람이잖아\"로 들린다. 덩달아 웃게 된다는 뜻이면 \"나까지\"라야 한다.",
+   "proposed": "왜 웃어. 나까지 웃기잖아.",
+   "apply_to": [
+    "campus/chat/laugh/0",
+    "office/chat-close/laugh/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/margin-note/choice/0/reply",
+   "source": "src/campus.ts:85",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "flustered",
+   "gesture": "none",
+   "bonus": 3,
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "관찰은 무슨. 옆에 있으니까 그냥 보이는 거야. ...생각보다는 뺄게.",
+   "problem": "\"생각보다는 뺄게\"는 귀로 들으면 \"생각하기보다는 빼겠다\"로 들린다. 공책에 적은 낱말이라는 표시가 없다.",
+   "proposed": "관찰은 무슨. 옆에 있으니까 그냥 보이는 거야. ...\"생각보다\"라는 말은 뺄게.",
+   "apply_to": [
+    "campus/margin-note/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/first-hello/choice/0/reply",
+   "source": "src/campus.ts:26",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "bonus": 1,
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "응, 있어. 방금 들었잖아. 아래에서 시간 고르고 시작하면, 끝날 때까지 조용히 할게.",
+   "problem": "지정석 얘기를 하다가 아무 말 없이 화면 쓰는 법으로 넘어간다. \"있었어?\"에 \"있어\"로 답해 때도 어긋난다. \"시작하면,\" 뒤의 쉼표도 글 버릇이다.",
+   "proposed": "응, 방금 말했잖아. 자, 아래에서 시간 고르고 시작해 봐. 끝날 때까지 나 진짜 조용히 할게.",
+   "note": "\"아래에서\"는 Godot 화면에서 단추가 다른 곳에 있으면 함께 고쳐야 한다.",
+   "apply_to": [
+    "campus/first-hello/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/vending-machine/choice/1/reply",
+   "source": "src/campus.ts:73",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "laugh",
+   "gesture": "none",
+   "bonus": 2,
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "들켰네. 네 표정 보고 싶었어. 자, 진짜 네 건 이거야.",
+   "problem": "\"네 표정 보고 싶었어\"는 \"네 얼굴이 그리웠어\"로도 들린다. 왜 그랬는지 대는 말인데 이유라는 표시가 없어 따로 논다.",
+   "proposed": "들켰네. 네가 무슨 표정 지을지 궁금해서 그랬어. 자, 진짜 네 건 이거야.",
+   "apply_to": [
+    "campus/vending-machine/choice/1/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/plant-professor/choice/0/reply",
+   "source": "src/campus.ts:60",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "laugh",
+   "gesture": "none",
+   "bonus": 2,
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "며칠만 안 찾아가면 바로 티가 나거든. 그래서 맨날 눈치 봐.",
+   "problem": "바로 옆 창가에 있는 화분을 \"찾아간다\"고 하니 화분 얘기인지 교수님 얘기인지 흐리다. \"며칠만\" 뒤에는 \"-면\"보다 \"-도\"가 온다.",
+   "proposed": "며칠만 안 챙겨도 바로 티가 나거든. 그래서 맨날 눈치 봐.",
+   "note": "\"챙기다\"는 화분에도 교수님에게도 맞아 농담이 살아 있다.",
+   "apply_to": [
+    "campus/plant-professor/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/festival/choice/0/reply",
+   "source": "src/campus.ts:258",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "happy",
+   "gesture": "none",
+   "bonus": 3,
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "좋아. 근데 반은 내가 나눌게. 네가 하면 나 조금 줄 것 같아.",
+   "problem": "\"반은 내가 나눌게\"는 절반만 나누겠다는 말로 들린다. 나누는 일을 맡겠다는 뜻이다.",
+   "proposed": "좋아. 근데 나누는 건 내가 할게. 네가 하면 나 조금 줄 것 같아.",
+   "apply_to": [
+    "campus/festival/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/sakura/beat/1",
+   "source": "src/campus.ts:246",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "오늘 거 끝내면 보러 갈래? 멀리서 봐도 되고.",
+   "problem": "\"보러 갈래?\" 바로 뒤의 \"멀리서 봐도 되고\"가 무슨 뜻인지 흐리다. 가자는 건지 말자는 건지 모른다.",
+   "proposed": "오늘 거 끝내면 보러 갈래? 집에 가는 길에 잠깐 봐도 되고.",
+   "apply_to": [
+    "campus/sakura/beat/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/rainy-season/variant/0",
+   "source": "src/campus.ts:252",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "pout",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "장마라더니 빨래가 이틀째 안 말라. 양말이 하나 남았어.",
+   "problem": "양말 \"하나\"는 한 짝인지 한 켤레인지 모른다.",
+   "proposed": "장마라더니 빨래가 이틀째 안 말라. 이제 양말 한 켤레 남았어.",
+   "apply_to": [
+    "campus/rainy-season/variant/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/complete/variant/2",
+   "source": "src/campus.ts:297",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "너 집중하는 동안 나 두 줄 썼어. 많이 쓴 거야.",
+   "problem": "무엇을 두 줄 썼는지 없다. 논문 얘기를 아직 못 들은 사용자에게도 나오는 대사다.",
+   "proposed": "너 집중하는 동안 나 논문 두 줄 썼어. 많이 쓴 거야.",
+   "note": "server/campus.ts 말투 예시에도 같은 문장이 있다. 함께 고친다.",
+   "apply_to": [
+    "campus/complete/variant/2"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/back-3/variant/2",
+   "source": "src/story.ts:661",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "back"
+   ],
+   "emotion": "happy",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "응, 나 여기 있어.",
+   "problem": "아무도 부르지 않았는데 \"응\"으로 대답한다. \"나 여기 있어\"도 I'm here를 옮긴 말 같다.",
+   "proposed": "어, 왔네. 나 계속 여기 있었어.",
+   "apply_to": [
+    "campus/back-3/variant/2",
+    "office/back-3/variant/2"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/greet/1",
+   "source": "src/story.ts:876",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "happy",
+   "gesture": "wave",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "안녕. 보니까 좋네.",
+   "problem": "무엇을 보니까 좋은지 빠졌다. 다른 대사에서는 모두 \"얼굴 보니까\"라고 한다.",
+   "proposed": "안녕. 얼굴 보니까 좋네.",
+   "apply_to": [
+    "campus/chat/greet/1",
+    "office/chat-close/greet/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/command/todo_done/failed/0",
+   "source": "src/story.ts:997",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "command"
+   ],
+   "emotion": "neutral",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "minor",
+   "original": "음, 어떤 걸 말하는 건지 모르겠네. 목록에서 직접 체크해야겠다.",
+   "problem": "\"직접 체크해야겠다\"는 하린이 하겠다는 말로 들린다. 해야 하는 사람은 사용자다.",
+   "proposed": "음, 어떤 걸 말하는 건지 모르겠네. 목록에서 직접 눌러야 되나 봐.",
+   "note": "모든 단계에서 쓰는 혼잣말이라 \"체크해 줘\"로 바꾸면 회사 1, 2단계에서 반말이 된다.",
+   "apply_to": [
+    "campus/command/todo_done/failed/0",
+    "office/command/todo_done/failed/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/askback/0",
+   "source": "src/story.ts:836",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "happy",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "나? 나는 괜찮아. 물어봐 줘서 고마워.",
+   "problem": "\"물어봐 줘서 고마워\"는 Thanks for asking을 그대로 옮긴 말이다. 친구가 \"너는 안 피곤해?\" 했을 때 이렇게 답하지 않는다.",
+   "proposed": "나? 난 괜찮아. 웬일로 내 걱정을 다 해 주네.",
+   "apply_to": [
+    "campus/chat/askback/0",
+    "office/chat-close/askback/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/command/todo_move/close/1",
+   "source": "src/story.ts:1001",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "command"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "옮겼어. 그날의 네가 고생하겠네.",
+   "problem": "\"그날의 네가\"는 영어 the you of that day의 꼴이다. 재치를 부리다 말이 꼬였다.",
+   "proposed": "옮겼어. 너 그날 좀 바쁘겠다.",
+   "apply_to": [
+    "campus/command/todo_move/close/1",
+    "office/command/todo_move/close/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/hateme/1",
+   "source": "src/story.ts:852",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "serious",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "아니야. 그건 장난으로도 그렇다고 안 할래.",
+   "problem": "\"장난으로도 그렇다고 안 할래\"는 I won't say so even as a joke의 순서다. \"그렇다고\"가 무엇을 가리키는지도 멀다.",
+   "proposed": "아니야. 그런 말은 장난으로도 안 해.",
+   "apply_to": [
+    "campus/chat/hateme/1",
+    "office/chat-close/hateme/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/complain/0",
+   "source": "src/story.ts:866",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "pout",
+   "gesture": "nod",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "아, 그거 진짜 싫지. 그 마음 알아.",
+   "problem": "\"그 마음 알아\"는 I know that feeling을 옮긴 말이고 상담하는 사람 같다. 또래끼리는 \"뭔지 알아\"라고 한다.",
+   "proposed": "아, 그거 진짜 싫지. 뭔지 알아.",
+   "apply_to": [
+    "campus/chat/complain/0",
+    "office/chat-close/complain/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/selfdown/0",
+   "source": "src/story.ts:851",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "serious",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "난 그렇게 생각 안 해. 장난 아니고 진짜로.",
+   "problem": "\"난 그렇게 생각 안 해\"는 I don't think so다. \"난 바보야\" 하는 친구에게는 먼저 아니라고 한다.",
+   "proposed": "아니야, 내가 보기엔 전혀 안 그래. 장난 아니고 진짜로.",
+   "note": "direction-guide 7절의 반응표에도 같은 첫마디가 있다.",
+   "apply_to": [
+    "campus/chat/selfdown/0",
+    "office/chat-close/selfdown/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/last-semester/choice/0/reply",
+   "source": "src/campus.ts:155",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "flustered",
+   "gesture": "none",
+   "bonus": 5,
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "...넌 그런 말을 어떻게 그렇게 쉽게 해? 나 잠깐 창문 좀 볼게.",
+   "problem": "고개를 돌리는 핑계라면 \"창밖\"을 본다. \"창문을 본다\"는 유리창을 들여다본다는 말이다.",
+   "proposed": "...넌 그런 말을 어떻게 그렇게 쉽게 해? 나 잠깐 창밖 좀 볼게.",
+   "apply_to": [
+    "campus/last-semester/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/pocky/beat/0",
+   "source": "src/campus.ts:266",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "smirk",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "오늘 빼빼로 데이잖아. 여기선 다른 이름이지만. 자, 하나 먹어.",
+   "problem": "\"다른 이름이지만\"은 a different name의 순서다. 입말은 \"이름이 다르지만\"이다.",
+   "proposed": "오늘 빼빼로 데이잖아. 여기선 이름이 좀 다르지만. 자, 하나 먹어.",
+   "apply_to": [
+    "campus/pocky/beat/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/free-seat/choice/0/text",
+   "source": "src/campus.ts:109",
+   "shared": false,
+   "who": "user",
+   "level": [
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "flustered",
+   "gesture": "none",
+   "bonus": 4,
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "왜 여기였는데?",
+   "problem": "\"왜 여기였는데?\"는 Why here?, なんでここだったの?의 꼴이다. 바로 앞에서 \"앉고 싶어서 그랬어\"라고 했으니 그 말을 받으면 된다.",
+   "proposed": "왜 여기 앉고 싶었는데?",
+   "note": "사용자가 고르는 말이다.",
+   "apply_to": [
+    "campus/free-seat/choice/0/text"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/vacation/choice/1/reply",
+   "source": "src/campus.ts:144",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "shy",
+   "gesture": "none",
+   "bonus": 4,
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "과자. 매운 걸로. ...그리고 잘 갔다 왔다고 말해 주기.",
+   "problem": "\"잘 갔다 왔다고 말해 주기\"는 일본어 ただいま 인사를 풀어 쓴 것처럼 들린다. 언제 말하라는지도 빠졌다.",
+   "proposed": "과자. 매운 걸로. ...그리고 돌아오면 나한테 제일 먼저 말해 주기.",
+   "apply_to": [
+    "campus/vacation/choice/1/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/like/1",
+   "source": "src/campus.ts:327",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "shy",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "minor",
+   "original": "잠깐만. 그런 말은 좀 천천히 해.",
+   "problem": "고백 한마디에 \"천천히 해\"라고 하면 말 속도를 늦추라는 뜻으로 들린다. take it slow가 비친다.",
+   "proposed": "잠깐만. 그런 말은 예고 좀 하고 해.",
+   "apply_to": [
+    "campus/chat/like/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/sakura/choice/0/reply",
+   "source": "src/campus.ts:248",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "happy",
+   "gesture": "none",
+   "bonus": 3,
+   "category": "clever",
+   "category_ko": "멋 부림",
+   "severity": "minor",
+   "original": "그럼 빨리 끝내자. 꽃은 안 기다려 주니까.",
+   "problem": "\"꽃은 안 기다려 주니까\"는 노래 가사 같은 경구다. 하린이 아니라 작가의 말로 들린다.",
+   "proposed": "그럼 빨리 끝내자. 비 한번 오면 다 떨어진단 말이야.",
+   "apply_to": [
+    "campus/sakura/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/help/0",
+   "source": "src/story.ts:842",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "neutral",
+   "gesture": "none",
+   "category": "written",
+   "category_ko": "글말",
+   "severity": "minor",
+   "original": "할 일 적기, 음악 틀기, 타이머 시작은 내가 할 수 있어. \"25분 시작\"처럼 말해 줘.",
+   "problem": "\"할 일 적기, 음악 틀기, 타이머 시작은\"은 설명서의 목차다. 소리로 들으면 기능 안내가 된다.",
+   "proposed": "할 일 적어 주는 거랑 음악 틀어 주는 거, 타이머 켜는 건 내가 할 수 있어. \"25분 시작\"처럼 말해 줘.",
+   "apply_to": [
+    "campus/chat/help/0",
+    "office/chat-close/help/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/two-seats/beat/1",
+   "source": "src/campus.ts:117",
+   "shared": false,
+   "who": "narration",
+   "level": [
+    3,
+    4
+   ],
+   "trigger": [
+    "complete"
+   ],
+   "emotion": "neutral",
+   "gesture": "none",
+   "category": "written",
+   "category_ko": "글말",
+   "severity": "minor",
+   "original": "아무렇지 않게 말하면서 펜 뚜껑만 열었다 닫는다.",
+   "problem": "되풀이하는 손장난이면 \"열었다 닫았다 한다\"가 맞다. \"열었다 닫는다\"는 한 번만 한 것이다.",
+   "proposed": "아무렇지 않게 말하면서 펜 뚜껑만 열었다 닫았다 한다.",
+   "note": "속마음 줄이다.",
+   "apply_to": [
+    "campus/two-seats/beat/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/silence/variant/2",
+   "source": "src/campus.ts:303",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "silence"
+   ],
+   "emotion": "surprised",
+   "gesture": "none",
+   "category": "inconsistent",
+   "category_ko": "앞뒤가 안 맞음",
+   "severity": "minor",
+   "original": "아, 교수님 물 줘야 되는데. ...내 화분 이름 말이야.",
+   "problem": "다른 장면에서는 \"교수님 물 드리는 거\", \"교수님 물도 드려야\"라고 높이는데 여기서만 \"물 줘야\"다. 높여 말해야 진짜 교수님 얘기인 줄 알다가 웃게 된다.",
+   "proposed": "아, 교수님 물 드려야 되는데. ...내 화분 이름 말이야.",
+   "apply_to": [
+    "campus/silence/variant/2"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/crisis/0",
+   "source": "src/campus.ts:323",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "serious",
+   "gesture": "none",
+   "category": "written",
+   "category_ko": "글말",
+   "severity": "minor",
+   "original": "이건 장난 안 칠게. 혼자 있지 말고 지금 가까운 사람이나 자살예방상담전화 109에 꼭 연락해. 24시간 받아.",
+   "problem": "\"이건 장난 안 칠게\"는 \"이걸로 장난치지 않겠다\"를 줄이다 어색해졌다. 가장 또렷해야 하는 말이다.",
+   "proposed": "장난 안 치고 말할게. 혼자 있지 말고 지금 가까운 사람이나 자살예방상담전화 109에 꼭 연락해. 24시간 받아.",
+   "note": "번호와 안내는 그대로 두었다.",
+   "apply_to": [
+    "campus/chat/crisis/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/care/0",
+   "source": "src/story.ts:837",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "serious",
+   "gesture": "none",
+   "category": "written",
+   "category_ko": "글말",
+   "severity": "taste",
+   "original": "그랬구나. 오늘은 장난 안 칠게. 좀 쉬었다 해.",
+   "problem": "\"그랬구나\"는 상담사 말투의 첫머리다. AI 티 규칙(M16)은 막고, direction-guide의 반응표는 이 말을 쓴다. 두 문서가 다르니 사람이 정해야 한다.",
+   "proposed": "많이 힘들었나 보네. 오늘은 장난 안 칠게. 좀 쉬었다 해.",
+   "apply_to": [
+    "campus/chat/care/0",
+    "office/chat-close/care/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/angry/0",
+   "source": "src/story.ts:839",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "serious",
+   "gesture": "none",
+   "category": "written",
+   "category_ko": "글말",
+   "severity": "taste",
+   "original": "지금 많이 짜증 났구나. 나 조용히 있을게.",
+   "problem": "\"많이 짜증 났구나\"도 상대 감정에 이름을 붙여 돌려주는 상담 말투다. 편을 들어 주는 쪽이 친구답다.",
+   "proposed": "아, 진짜 짜증 났겠다. 나 조용히 있을게.",
+   "apply_to": [
+    "campus/chat/angry/0",
+    "office/chat-close/angry/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/chat/selfdown/1",
+   "source": "src/story.ts:851",
+   "shared": true,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "chat"
+   ],
+   "emotion": "serious",
+   "gesture": "none",
+   "category": "translated",
+   "category_ko": "번역투",
+   "severity": "taste",
+   "original": "난 네 옆자리라서 좋아. 그것만 알아 둬.",
+   "problem": "\"그것만 알아 둬\"는 더빙 영화의 마무리 말이다.",
+   "proposed": "난 네 옆자리라서 좋은데. 빈말 아니야.",
+   "apply_to": [
+    "campus/chat/selfdown/1",
+    "office/chat-close/selfdown/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/first-hello/beat/1",
+   "source": "src/campus.ts:21",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive"
+   ],
+   "emotion": "happy",
+   "gesture": "wave",
+   "category": "written",
+   "category_ko": "글말",
+   "severity": "taste",
+   "original": "안녕, 나 서하린. 너도 이 세미나지? 우리 둘 다 4학년이네.",
+   "problem": "처음 본 사람의 학년을 어떻게 알았는지 없이 \"4학년이네\"라고 한다. 사용자에게 설정을 알려 주려는 줄로 읽힌다.",
+   "proposed": "안녕, 나 서하린이야. 너도 이 세미나지? 명단 보니까 우리 둘 다 4학년이더라.",
+   "note": "\"명단\"이 새로 들어간다. 싫으면 \"너도 4학년이지?\"로 묻는 쪽도 된다.",
+   "apply_to": [
+    "campus/first-hello/beat/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "campus/festival/beat/0",
+   "source": "src/campus.ts:256",
+   "shared": false,
+   "who": "harin",
+   "level": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "trigger": [
+    "arrive",
+    "complete"
+   ],
+   "emotion": "happy",
+   "gesture": "none",
+   "category": "unclear",
+   "category_ko": "뜻이 흐림",
+   "severity": "taste",
+   "original": "지금 학교 축제 기간이래. 야키소바 냄새 여기까지 나.",
+   "problem": "4년째 다니는 학교의 축제를 \"기간이래\"라고 남 얘기처럼 전한다.",
+   "proposed": "지금 학교 축제잖아. 야키소바 냄새가 여기까지 나.",
+   "apply_to": [
+    "campus/festival/beat/0"
+   ],
+   "status": "proposed"
+  }
+ ],
+ "twins": [
+  {
+   "id": "office/chat-polite/askback/0",
+   "source": "src/story.ts:774",
+   "same_problem_as": "campus/chat/askback/0",
+   "original": "저요? 저는 괜찮아요. 물어봐 줘서 고마워요.",
+   "proposed": "저요? 전 괜찮아요. 웬일로 제 걱정을 다 해 주시네요.",
+   "apply_to": [
+    "office/chat-polite/askback/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/care/0",
+   "source": "src/story.ts:776",
+   "same_problem_as": "campus/chat/care/0",
+   "original": "그랬구나. 오늘은 장난 안 칠게요. 좀 쉬었다 해요.",
+   "proposed": "많이 힘들었나 봐요. 오늘은 장난 안 칠게요. 좀 쉬었다 해요.",
+   "apply_to": [
+    "office/chat-polite/care/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/angry/0",
+   "source": "src/story.ts:780",
+   "same_problem_as": "campus/chat/angry/0",
+   "original": "지금 많이 짜증 났구나. 저 조용히 있을게요.",
+   "proposed": "아, 진짜 짜증 났겠어요. 저 조용히 있을게요.",
+   "apply_to": [
+    "office/chat-polite/angry/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/complain/0",
+   "source": "src/story.ts:807",
+   "same_problem_as": "campus/chat/complain/0",
+   "original": "아, 그거 진짜 싫죠. 그 마음 알아요.",
+   "proposed": "아, 그거 진짜 싫죠. 뭔지 알아요.",
+   "apply_to": [
+    "office/chat-polite/complain/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/selfdown/0",
+   "source": "src/story.ts:792",
+   "same_problem_as": "campus/chat/selfdown/0",
+   "original": "저는 그렇게 생각 안 해요. 장난 아니고 진짜로요.",
+   "proposed": "아니에요, 제가 보기엔 전혀 안 그래요. 장난 아니고 진짜로요.",
+   "apply_to": [
+    "office/chat-polite/selfdown/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/selfdown/1",
+   "source": "src/story.ts:792",
+   "same_problem_as": "campus/chat/selfdown/1",
+   "original": "저는 대리님 옆자리라서 좋아요. 그것만 알아 둬요.",
+   "proposed": "저는 대리님 옆자리라서 좋은데요. 빈말 아니에요.",
+   "apply_to": [
+    "office/chat-polite/selfdown/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/hateme/1",
+   "source": "src/story.ts:793",
+   "same_problem_as": "campus/chat/hateme/1",
+   "original": "아니에요. 그건 장난으로도 그렇다고 안 할래요.",
+   "proposed": "아니에요. 그런 말은 장난으로도 안 해요.",
+   "apply_to": [
+    "office/chat-polite/hateme/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/help/0",
+   "source": "src/story.ts:783",
+   "same_problem_as": "campus/chat/help/0",
+   "original": "할 일 적기, 음악 틀기, 타이머 시작은 제가 할 수 있어요. \"25분 시작\"처럼 말해 주세요.",
+   "proposed": "할 일 적어 드리는 거랑 음악 틀어 드리는 거, 타이머 켜는 건 제가 할 수 있어요. \"25분 시작\"처럼 말해 주세요.",
+   "apply_to": [
+    "office/chat-polite/help/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/laugh/0",
+   "source": "src/story.ts:824",
+   "same_problem_as": "campus/chat/laugh/0",
+   "original": "왜 웃어요. 저도 웃기잖아요.",
+   "proposed": "왜 웃어요. 저까지 웃기잖아요.",
+   "apply_to": [
+    "office/chat-polite/laugh/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/chat-polite/crisis/0",
+   "source": "src/story.ts:772",
+   "same_problem_as": "campus/chat/crisis/0",
+   "original": "대리님, 이건 장난 안 칠게요. 혼자 있지 말고 지금 가까운 사람이나 자살예방상담전화 109에 꼭 연락해요. 24시간 받아요.",
+   "proposed": "대리님, 장난 안 치고 말할게요. 혼자 있지 말고 지금 가까운 사람이나 자살예방상담전화 109에 꼭 연락해요. 24시간 받아요.",
+   "apply_to": [
+    "office/chat-polite/crisis/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/command/todo_move/polite/1",
+   "source": "src/story.ts:1000",
+   "same_problem_as": "campus/command/todo_move/close/1",
+   "original": "옮겼어요. 그날의 대리님이 고생하겠네요.",
+   "proposed": "옮겼어요. 대리님 그날 좀 바쁘겠네요.",
+   "apply_to": [
+    "office/command/todo_move/polite/1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/pepero-3/choice/0/reply",
+   "source": "src/story.ts:469",
+   "same_problem_as": "campus/pocky/choice/0/reply",
+   "original": "...그런 걸 뭘 또 물어봐. 얼른 먹어.",
+   "proposed": "...그런 걸 뭘 또 콕 집어서 말해. 얼른 먹어.",
+   "apply_to": [
+    "office/pepero-3/choice/0/reply"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/silence/variant/0",
+   "source": "src/story.ts:729",
+   "same_problem_as": "campus/silence/variant/2",
+   "original": "아, 부장님 물 줘야 되는데. ...제 화분 이름이에요.",
+   "proposed": "아, 부장님 물 드려야 되는데. ...제 화분 이름이에요.",
+   "apply_to": [
+    "office/silence/variant/0"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "office/silence-3/variant/2",
+   "source": "src/story.ts:649",
+   "same_problem_as": "campus/silence/variant/2",
+   "original": "아, 부장님 물 줘야 되는데. ...내 화분 이름 말이야.",
+   "proposed": "아, 부장님 물 드려야 되는데. ...내 화분 이름 말이야.",
+   "apply_to": [
+    "office/silence-3/variant/2"
+   ],
+   "status": "proposed"
+  }
+ ],
+ "structural": [
+  {
+   "where": [
+    "campus/remember-3/beat/0",
+    "office/remember/beat/0"
+   ],
+   "problem": "기억은 \"금요일에 토익 시험이 있다\"처럼 \"~다\"로 끝나는 메모로 저장된다. {memory} 자리에 그대로 넣으면 \"이 얘기 했었잖아. 금요일에 토익 시험이 있다.\"가 되어 대화가 아니라 메모 낭독이 된다.",
+   "suggest": "글자만 고쳐서는 풀리지 않는다. 이 장면은 기억을 AI에게 넘겨 한 문장으로 말하게 하고, AI가 없을 때만 지금 대사를 쓴다."
+  },
+  {
+   "where": [
+    "campus/reveal-won-3/*",
+    "campus/reveal-lost-3/*"
+   ],
+   "problem": "{note}도 \"이번엔 25분 할 것 같다\"처럼 메모체다. 다만 접어 둔 쪽지를 소리 내어 읽는 장면이라 어색하지 않다.",
+   "suggest": "그대로 둔다."
+  },
+  {
+   "where": [
+    "campus/no-laugh/choice/1/reply",
+    "campus/chat/laugh/1"
+   ],
+   "problem": "\"푸흡.\", \"하하,\"는 글로 적은 소리다. 음성 합성이 글자 그대로 읽으면 어색하다.",
+   "suggest": "목소리를 켰을 때는 이 글자를 읽지 않고 웃음소리나 표정으로 바꾼다. 음성을 맡은 쪽이 정한다."
+  },
+  {
+   "where": [
+    "campus/chat/start/0",
+    "campus/chat/help/0",
+    "campus/first-hello/choice/*/reply"
+   ],
+   "problem": "\"시작 버튼\", \"아래에서\"처럼 화면 위치를 말하는 대사다.",
+   "suggest": "Godot 화면의 단추 위치가 정해지면 다시 확인한다."
+  },
+  {
+   "where": [
+    "campus/chat/*"
+   ],
+   "problem": "대학교의 AI 없는 대답은 단계를 보지 않는다(src/script.ts의 replyAt). 그래서 3단계용 대사가 첫날부터 나온다.",
+   "suggest": "crush와 blush만 문제였다. 옮길 때 대학교 채팅도 level을 받게 하면 3단계부터 지금 대사를 살릴 수 있다."
+  }
+ ]
+}

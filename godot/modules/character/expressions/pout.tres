@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pout"
+label = "뾰로통"
+tags = PackedStringArray("tease")
+parts = {
+"MTH_Down": 0.35,
+"MTH_Angry": 0.5,
+"BRW_Angry": 0.4,
+"EYE_Angry": 0.2
+}
+instead = {
+"angry": 0.45,
+"sad": 0.2
+}
+tilt = -0.12
+away = 0.5
+micro = PackedStringArray("micro_lip")
+mark = "흥"
+motions = PackedStringArray("shake", "arms_fold")

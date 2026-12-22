@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "touched"
+label = "뭉클함"
+tags = PackedStringArray("joy")
+parts = {
+"MTH_Fun": 0.6,
+"BRW_Joy": 0.375,
+"EYE_Joy": 0.165,
+"ALL_Sorrow": 0.35
+}
+instead = {
+"happy": 0.35,
+"sad": 0.35
+}
+blush = 0.7
+tilt = 0.06
+blink_rate = 1.5
+micro = PackedStringArray("micro_lip", "micro_smile")
+motions = PackedStringArray("hand_on_heart")

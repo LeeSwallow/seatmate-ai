@@ -1,0 +1,79 @@
+{
+  "schema": "seatmate.person/1",
+  "id": "cha_doyeon",
+  "name": "차도연",
+  "age": 29,
+  "original": true,
+  "price": 0,
+  "role": "박사과정 3년 차. 세미나실 열쇠를 맡은 조교",
+  "summary": "세미나실을 가장 먼저 열고 가장 늦게 닫는 선배",
+  "places": ["campus"],
+  "spots": { "campus": ["front", "door", "back_seat"] },
+  "model": { "lod0": "cha_doyeon/cha_doyeon.vrm", "lod1": "cha_doyeon/cha_doyeon_LOD1.vrm", "height_cm": 165 },
+  "personality": {
+    "겉으로 원하는 것": "세미나실이 조용하고, 다들 제때 내는 것",
+    "정말 원하는 것": "누군가 먼저 '선배는요?' 하고 물어봐 주는 것",
+    "비밀": "자기 논문은 석 달째 같은 문단에 멈춰 있다. 그래서 남의 마감에 유난히 밝다",
+    "약점": "고맙다는 말을 들으면 할 말이 없어 안경부터 올린다",
+    "바뀌는 것": "챙겨 주기만 하는 사람에서, 한 번쯤 도와 달라고 말하는 사람으로",
+    "되풀이되는 물건": ["열쇠 꾸러미(맡은 일)", "식은 커피가 든 텀블러(미룬 일)", "빨간 펜(잔소리로 하는 응원)"]
+  },
+  "speech": {
+    "to_user": "해요체. 두 번째 이야기부터 '-죠', '-네요'가 는다. 말은 끝까지 놓지 않는다",
+    "to_harin": "반말. 하린은 '선배'라고 부르고 존댓말을 쓴다",
+    "rules": [
+      "한 번에 두 문장까지. 할 말만 하고 멈춘다",
+      "농담도 표정을 바꾸지 않고 한다. 웃기려고 덧붙이지 않는다",
+      "부탁은 이유를 먼저 말한다",
+      "걱정은 물건이나 시간 얘기로 돌려 말한다",
+      "마감을 두고 겁주지 않는다. 남은 양을 같이 센다"
+    ],
+    "avoid": ["-습니다로 끝나는 안내문 말투", "영어 섞어 쓰기", "라떼 이야기", "나이나 결혼 이야기"],
+    "examples": [
+      "문은 제가 잠글게요. 십 분 더 써도 돼요.",
+      "그 문단, 어제도 거기 있었죠. 저도 그래요.",
+      "커피요? 아까 탔는데... 아까가 아침이네요.",
+      "하린아, 화분을 교수님이라고 부르면 교수님이 뭐라고 하셔.",
+      "잘했어요. ...아니, 그냥 그렇다고요."
+    ]
+  },
+  "relationship": {
+    "start": "senior",
+    "with_harin": "2년째 같은 세미나의 선배와 후배. 하린이 자판기 내기에서 유일하게 못 이기는 사람",
+    "romance": false,
+    "states": [
+      { "id": "senior", "label": "세미나 선배", "when": "처음" },
+      { "id": "regular", "label": "자주 보는 사이", "when": "함께한 날 4일" },
+      { "id": "trusted", "label": "열쇠를 맡기는 사이", "when": "함께한 날 10일, 부탁을 한 번 들어줌" }
+    ]
+  },
+  "voice": "cha_doyeon",
+  "voice_note": "Korean woman in her late twenties. Low, even, slightly husky voice, unhurried, dry humour, quiet room.",
+  "outfits": {
+    "default": "camel",
+    "allowed": ["camel", "navy", "olive"],
+    "list": [
+      { "id": "camel", "name": "낙타색 재킷", "colors": {} },
+      { "id": "navy", "name": "남색 재킷", "colors": { "Jacket": "#6f7fa6", "Slacks": "#c9c2b8" } },
+      { "id": "olive", "name": "올리브색 재킷", "colors": { "Jacket": "#a3ab84", "Knit": "#e9d9c4" } }
+    ],
+    "refused": "하린의 옷은 몸 치수가 달라 그대로 입지 못한다"
+  },
+  "motion": {
+    "tempo": 0.88, "amplitude": 0.75, "breath": 0.9, "sway": 0.8, "lean": 0.0, "tilt": 0.0, "nod": 0.02, "mouth": 0.85,
+    "postures": ["sit_listen", "sit_write", "sit_type", "sit_think", "stand_folder", "stand_present", "stand_desk"],
+    "gestures": ["nod", "glasses", "offer", "tilt"],
+    "speak_gestures": ["glasses", "offer"], "listen_gestures": ["nod"]
+  },
+  "eyes": { "contact": 0.66, "hold": [2.0, 4.2], "away": [0.8, 1.9], "away_side": 0.24, "away_down": 0.16, "jitter": 0.009, "blink_every": [2.8, 6.5], "double_blink": 0.10 },
+  "hair": {},
+  "face": "neutral",
+  "license": {
+    "name": "VRM Public License 1.0", "url": "https://vrm.dev/licenses/1.0/", "commercial": true, "modify": true, "redistribute": true, "attribution": false,
+    "note": "바탕은 pixiv의 VRM1_Constraint_Twist_Sample. 고친 모델도 같은 조건이나 더 좁은 조건으로만 나눠 줄 수 있고, 모델 파일을 암호로 잠그면 안 된다"
+  },
+  "credits": [
+    { "name": "pixiv Inc.", "role": "바탕 모델 VRM1_Constraint_Twist_Sample (c) 2022", "url": "https://github.com/vrm-c/vrm-specification/tree/master/samples/VRM1_Constraint_Twist_Sample" },
+    { "name": "SeatMate", "role": "얼굴, 머리카락, 옷, 비율, 설정" }
+  ]
+}

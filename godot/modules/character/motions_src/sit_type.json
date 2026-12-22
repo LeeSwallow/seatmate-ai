@@ -1,0 +1,16 @@
+{
+ "id": "sit_type",
+ "label": "타자 치기",
+ "layer": "full",
+ "posture": "seated",
+ "base": "type",
+ "loop": true,
+ "length": 14,
+ "priority": 0,
+ "tags": ["base", "focus", "work", "keyboard"],
+ "emotions": ["neutral", "serious"],
+ "next": ["sit_browse"],
+ "typing": {"seed": 11},
+ "keys": [],
+ "when": "화면을 보며 글쇠를 칠 때 바탕 자세"
+}

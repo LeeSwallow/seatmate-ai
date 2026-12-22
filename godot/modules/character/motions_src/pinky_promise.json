@@ -1,0 +1,21 @@
+{
+ "id": "pinky_promise",
+ "label": "새끼손가락 약속",
+ "when": "약속할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 4.0,
+ "tail": 0.7,
+ "hold": 2.2,
+ "priority": 40,
+ "parts": ["core", "right"],
+ "cooldown": "hand",
+ "tags": ["promise"],
+ "emotions": ["happy", "serious", "shy", "smirk"],
+ "keys": [
+  {"t": 0, "right": "pinky_out", "grip_right": "pinky", "tilt": 0.08, "lean": 0.05, "twist": -0.1}
+ ],
+ "wiggles": [
+  {"ch": "right.wrist", "axis": [0, 1, 0], "amp": 0.012, "hz": 1.2, "from": 1.0, "to": 2.4}
+ ]
+}

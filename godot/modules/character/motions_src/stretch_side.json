@@ -1,0 +1,22 @@
+{
+ "id": "stretch_side",
+ "label": "옆구리 늘리기",
+ "when": "쉬는 시간 체조",
+ "layer": "upper",
+ "posture": "any",
+ "length": 5.6,
+ "tail": 0.8,
+ "priority": 35,
+ "cooldown": "hand",
+ "tags": ["break", "tired"],
+ "emotions": ["neutral", "happy", "sleepy"],
+ "gaze": 0.4,
+ "events": [
+  {"at": 0.7, "face": "shut_eyes", "hold": 3.2}
+ ],
+ "keys": [
+  {"t": 0, "right": "clasp_up", "left": "mirror:clasp_up", "grip": "flat", "lean": -0.03},
+  {"t": 1.0, "side": 0.24, "right": {"from": "clasp_up", "wrist": [-0.19, 1.42, 0.0]}, "left": {"from": "mirror:clasp_up", "wrist": [-0.12, 1.42, 0.0]}, "move": 0.9},
+  {"t": 2.8, "side": -0.24, "right": {"from": "clasp_up", "wrist": [0.12, 1.42, 0.0]}, "left": {"from": "mirror:clasp_up", "wrist": [0.19, 1.42, 0.0]}, "move": 1.3}
+ ]
+}

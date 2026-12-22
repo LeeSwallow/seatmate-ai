@@ -1,0 +1,17 @@
+{
+ "id": "bow",
+ "label": "꾸벅 인사",
+ "when": "정중하게 인사하거나 사과할 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 2.6,
+ "tail": 0.8,
+ "priority": 45,
+ "parts": ["core", "shoulders"],
+ "gaze": 0.35,
+ "tags": ["greeting", "sorry", "thanks"],
+ "emotions": ["neutral", "touched", "shy", "happy"],
+ "keys": [
+  {"t": 0, "lean": 0.16, "curl": 0.1, "nod": 0.3, "move": 0.45}
+ ]
+}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="../core/expression.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "yawn"
+label = "하품하는 얼굴"
+kind = "micro"
+tags = PackedStringArray("tired")
+parts = {
+"MTH_A": 0.95,
+"MTH_O": 0.15,
+"EYE_Close": 0.9,
+"BRW_Sorrow": 0.6
+}
+instead = {
+"aa": 0.9,
+"blink": 0.9
+}
+speed = 5.0
+hold = 2.0

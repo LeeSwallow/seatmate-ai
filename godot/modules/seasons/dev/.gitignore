@@ -1,0 +1,10 @@
+.godot/
+modules/
+assets/
+addons/
+avatar/
+campus/
+desk/
+shots/
+user/
+*.log

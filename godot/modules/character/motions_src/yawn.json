@@ -1,0 +1,23 @@
+{
+ "id": "yawn",
+ "label": "하품",
+ "when": "졸리거나 오래 앉아 있었을 때",
+ "layer": "upper",
+ "posture": "any",
+ "length": 4.3,
+ "tail": 0.8,
+ "priority": 30,
+ "parts": ["core", "right"],
+ "cooldown": "yawn",
+ "tags": ["tired"],
+ "emotions": ["sleepy", "neutral"],
+ "gaze": 0.4,
+ "events": [
+  {"at": 0.45, "face": "yawn", "hold": 2.2}
+ ],
+ "keys": [
+  {"t": 0, "right": "on_yawn", "grip_right": "cover", "lean": -0.04, "lift": 0.1, "shrug_r": 0.05, "move": 0.5},
+  {"t": 1.0, "lift": 0.2, "curl": -0.06, "shrug_r": 0.12, "shrug_l": 0.12, "move": 1.0},
+  {"t": 2.6, "lift": 0.0, "curl": 0.08, "nod": 0.1, "shrug_r": 0.0, "shrug_l": 0.0, "move": 0.7}
+ ]
+}
