@@ -10,7 +10,8 @@
     "check": "tsc",
     "test": "tsc && node --test tests/*.test.ts",
     "metrics": "node scripts/metrics.ts",
-    "eval": "node scripts/eval.ts"
+    "eval": "node scripts/eval.ts",
+    "requirements": "node scripts/requirements.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

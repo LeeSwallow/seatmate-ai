@@ -4,15 +4,15 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 브랜치는 `종류/아이디-이름`(예: `feat/r5-local-llm`)이고, 끝나면 `main`에 squash로 합친다.
 심사 기준은 [godot/docs/SHIP-GATE.md](../godot/docs/SHIP-GATE.md)다.
 
-상태: `대기` → `진행` → `심사` → `합침`. 사람이 골라야 하면 `사용자`.
+상태: `대기` → `진행` → `심사` → `합침`. 사람이 골라야 하면 `사용자`. 사용자의 요청 하나하나가 어디까지 됐는지는 [requirements.md](requirements.md)에서 본다.
 
 ## 흐름과 가져오기
 
 | 아이디 | 제목 | 종류 | 상태 |
 | --- | --- | --- | --- |
-| flow | chore: stickypane식 PR 흐름 | chore | 진행 |
-| web-room | feat(web): 세미나실 가구, 불러오기 화면, 화면 속도 조절, 옷장, 쓰다듬기 | feature | 대기 |
-| godot-import | feat(godot): Godot 재작성을 godot/에 들인다 | feature | 대기 |
+| flow | chore: stickypane식 PR 흐름 | chore | 합침 |
+| web-room | feat(web): 세미나실 가구, 불러오기 화면, 화면 속도 조절, 옷장, 쓰다듬기 | feature | 합침 |
+| godot-import | feat(godot): Godot 재작성을 godot/에 들인다 | feature | 합침 |
 | crisis | fix: 돌려 말한 위기 표현에도 도움받을 곳을 보여 준다 | bug | 대기 |
 
 ## 판매 수준(SHIP-GATE)
