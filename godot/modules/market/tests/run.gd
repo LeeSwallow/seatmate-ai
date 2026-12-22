@@ -471,3 +471,68 @@ func test_other_modules_plug_in() -> void:
 	same(m.providers["outfit"], made, "모듈이 건넨 미리보기를 쓴다")
 	ctx.bus.publish(&"market.provide", {"provider": "엉뚱한 값"})
 	same(m.providers["outfit"], made, "엉뚱한 값은 받지 않는다")
+
+
+# ── 급하게 만드는 글 (조사 문서 docs/research/market.md의 M12, C13과 같은 낱말 목록을 쓴다) ──
+const URGENCY := "res://modules/market/schema/urgency_words.txt"
+const URGENCY_SAMPLES := "res://modules/market/tests/fixtures/urgency_samples.txt"
+
+
+func _lines(path: String) -> PackedStringArray:
+	var text := FileAccess.get_file_as_string(path)
+	ok(text != "" and not text.contains("\r"), "%s를 LF 줄바꿈으로 읽는다 (CRLF면 grep -f가 아무것도 찾지 못한다)" % path.get_file())
+	var out := PackedStringArray()
+	for l in text.split("\n"):
+		if l.strip_edges() != "":
+			out.append(l)
+	return out
+
+
+func _urgency() -> RegEx:
+	var re := RegEx.new()
+	re.compile("(?i)(" + "|".join(_lines(URGENCY)) + ")")
+	return re
+
+
+# 글이 든 곳을 모두 돌며 낱말이 걸린 것을 모은다
+func _scan_text(where: String, v: Variant, re: RegEx, out: Array[String]) -> void:
+	if v is Dictionary:
+		for k: Variant in v:
+			_scan_text("%s.%s" % [where, k], v[k], re, out)
+	elif v is Array:
+		for i in v.size():
+			_scan_text("%s[%d]" % [where, i], v[i], re, out)
+	elif v is String and re.search(v) != null:
+		out.append("%s: %s" % [where, v])
+
+
+## 마켓이 보여 주는 글: 항목(다른 모듈이 넘긴 것과 직접 넣은 것까지), 모음, 갈래
+func _urgent_text(m: Market, re: RegEx) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in m.catalog.entries:
+		_scan_text(id, m.catalog.entries[id].item, re, out)
+	for id: String in m.catalog.collections:
+		_scan_text("모음 " + id, m.catalog.collections[id], re, out)
+	for k: String in m.catalog.kinds:
+		_scan_text("갈래 " + k, m.catalog.kinds[k], re, out)
+	return out
+
+
+func test_no_urgency_words() -> void:
+	var re := _urgency()
+	ok(re.is_valid(), "낱말 목록이 정규식으로 읽힌다")
+	var samples := _lines(URGENCY_SAMPLES)
+	for s in samples:
+		ok(re.search(s) != null, "보기 글을 잡는다: " + s)
+	var m := Market.new()
+	root.add_child(m)
+	_made.append(m)
+	m.setup(Fake.make("2026-12-22 10:00"))
+	ok(m.catalog.entries.size() >= 15, "함께 온 항목과 다른 모듈의 항목을 읽었다 (%d개)" % m.catalog.entries.size())
+	var hits := _urgent_text(m, re)
+	ok(hits.is_empty(), "마켓 글에 급하게 만드는 낱말이 없다 " + str(hits))
+	# 직접 넣은 항목도 본다. 심을 말은 보기 글에서 가져와 이 파일에 낱말이 남지 않게 한다
+	_write("mine/coat", _item("outfit.coat", {"name": samples[samples.size() - 1] + " 코트"}))
+	var mine := _market()
+	ok(mine.catalog.has("outfit.coat"), "심은 항목이 목록에 들어온다")
+	same(_urgent_text(mine, re).size(), 1, "직접 넣은 항목의 낱말도 잡는다")

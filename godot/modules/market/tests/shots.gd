@@ -65,6 +65,8 @@ func _list() -> Array:
 		["night", SMALL, _then.bind("outfit.campus", "light", "night")],
 		["sunset", SMALL, _then.bind("outfit.campus", "light", "sunset")],
 		["theme", BIG, detail.call("theme.fir")],
+		["room", BIG, detail.call("room_pack.plain")],
+		["empty", BIG, _empty.bind("voice")],
 		["voice", SMALL, detail.call("voice.computer")],
 		["opened", BIG, func(v: Control) -> void:
 			v.open_to({"id": "outfit.campus"})
@@ -83,6 +85,16 @@ func _then(v: Control, id: String, control: Variant, value: Variant) -> void:
 			demo.market.stage.current.put(control[i], value[i])
 	else:
 		demo.market.stage.current.put(control, value)
+
+
+# 항목이 하나도 없는 갈래. 그 갈래의 항목을 목록에서 빼고, 다른 모듈이 그 갈래를 열어 달라고 한 것처럼 간다
+func _empty(v: Control, kind: String) -> void:
+	var c: Object = demo.market.catalog
+	for id: String in c.entries.keys():
+		if c.entries[id].kind == kind:
+			c.entries.erase(id)
+	v._draw_nav()
+	v.open_to({"kind": kind})
 
 
 func _search(v: Control, words: String) -> void:

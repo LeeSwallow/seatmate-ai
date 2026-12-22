@@ -20,8 +20,10 @@ for (const line of text.split('\n')) {
   if (state !== '완료') open.push(`#${cells[1]} ${state}`)
 }
 
-const summary = ['| 상태 | 개수 |', '| --- | --- |', ...STATES.map((s) => `| ${s} | ${counts.get(s)} |`)].join('\n')
-const next = text.replace(/\| 상태 \| 개수 \|\n\| --- \| --- \|\n(?:\|.*\|\n)+/, summary + '\n')
+// 윈도우에서 꺼내면 줄 끝이 CRLF다. 그 줄바꿈을 그대로 따라야 요약 표를 찾고 다시 쓴다
+const eol = text.includes('\r\n') ? '\r\n' : '\n'
+const summary = ['| 상태 | 개수 |', '| --- | --- |', ...STATES.map((s) => `| ${s} | ${counts.get(s)} |`)].join(eol)
+const next = text.replace(/\| 상태 \| 개수 \|\r?\n\| --- \| --- \|\r?\n(?:\|.*\|\r?\n)+/, summary + eol)
 
 if (process.argv.includes('--check')) {
   const stale = next !== text
