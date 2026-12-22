@@ -8,6 +8,7 @@ const Validator := preload("../schema/validator.gd")
 const Korean := preload("../core/korean.gd")
 const Catalog := preload("../core/catalog.gd")
 const Shelf := preload("../core/shelf.gd")
+const Thumbs := preload("../core/thumbs.gd")
 const Preview := preload("../preview/preview.gd")
 const Provider := preload("../providers/provider.gd")
 
@@ -148,6 +149,8 @@ func test_real_items_are_valid() -> void:
 	same(c.problems.size(), 0, "들어 있는 항목에 고칠 것이 없다")
 	for id in c.entries:
 		same(int(c.entries[id].item.get("price", 0)), 0, "%s은 무료다" % id)
+		var art := Thumbs.path_of(c.entries[id])
+		ok(art == "" or Validator.exists(art), "%s의 카드 그림이 있다 %s" % [id, art])
 		for other: String in c.entries[id].item.get("goes_with", []):
 			if not c.has(other):
 				print("  알림: %s의 어울리는 것 %s이 아직 없습니다" % [id, other])
@@ -194,7 +197,11 @@ func test_feeds_from_other_modules() -> void:
 		var papers: Array = load("res://modules/notes/core/templates.gd").all()
 		same(m.catalog.query({"kind": "note_template"}).size(), papers.size(), "노트 모듈의 속지가 모두 나온다")
 	if ResourceLoader.exists("res://modules/minigames/core/registry.gd"):
-		ok(m.catalog.has("minigame.cans"), "미니게임 모듈의 게임이 나온다")
+		for id: String in ["minigame.cans", "minigame.doodle", "minigame.refs", "minigame.sill"]:
+			ok(m.catalog.has(id), "미니게임 모듈의 게임이 나온다: " + id)
+			var e: Dictionary = m.catalog.get_entry(id)
+			ok(Thumbs.path_of(e) != "", "%s 카드에 그림이 있다" % id)
+			ok(e.item.has("released") and "rest" in e.item.get("collections", []), "%s은 게임 폴더의 item.json으로 나오고 '쉬는 시간' 모음에 든다" % id)
 	same(m.catalog.problems.size(), 0, "함께 온 항목은 모두 읽힌다 " + str(m.catalog.problems.map(func(p: Dictionary) -> Array: return [p.folder, p.errors])))
 
 

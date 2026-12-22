@@ -12,7 +12,9 @@
     "쉬는 시간",
     "기억"
   ],
-  "thumbnail": "thumb.png",
+  "collections": [
+    "rest"
+  ],
   "credits": [
     {
       "name": "SeatMate",

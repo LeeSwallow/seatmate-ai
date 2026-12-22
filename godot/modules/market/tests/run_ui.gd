@@ -7,7 +7,10 @@ const Fake := preload("fake_ctx.gd")
 const Demo := preload("../demo.gd")
 const Doll := preload("../preview/doll.gd")
 const ThemePreview := preload("../preview/theme_preview.gd")
+const View := preload("../ui/market_view.gd")
+const Validator := preload("../schema/validator.gd")
 const VRM := "res://assets/character/character.vrm"
+const MINE := "user://market_ui_test" # 사용자의 진짜 폴더를 건드리지 않게 따로 둔다
 
 var passed := 0
 var broken: Array[String] = []
@@ -331,6 +334,156 @@ func _in_scroll(n: Node) -> bool:
 			return true
 		n = n.get_parent()
 	return false
+
+
+# ── 문제 있는 항목 ──
+func _put_mine(folder: String, item: Variant) -> void:
+	DirAccess.make_dir_recursive_absolute(MINE.path_join(folder))
+	var f := FileAccess.open(MINE.path_join(folder).path_join("item.json"), FileAccess.WRITE)
+	f.store_string(item if item is String else JSON.stringify(item))
+
+
+func _wipe(path: String) -> void:
+	if not DirAccess.dir_exists_absolute(path):
+		return
+	for d in DirAccess.get_directories_at(path):
+		_wipe(path.path_join(d))
+	for f in DirAccess.get_files_at(path):
+		DirAccess.remove_absolute(path.path_join(f))
+	DirAccess.remove_absolute(path)
+
+
+func _theme_item(more := {}) -> Dictionary:
+	var out := {
+		"schema": "seatmate.item/1", "id": "theme.judge", "kind": "theme", "version": "1.0.0", "name": "심사용 색", "summary": "시험", "released": "2026-12-22",
+		"credits": [{"name": "시험", "role": "만듦"}], "license": {"name": "직접 만듦", "commercial": true, "modify": true, "redistribute": true},
+		"payload": {"colors": {"accent": "#7a3b5d"}},
+	}
+	out.merge(more, true)
+	return out
+
+
+func _without(item: Dictionary, name: String) -> Dictionary:
+	item.erase(name)
+	return item
+
+
+func _nav(place: String) -> Button:
+	for b: Node in demo.view._nav_box.find_children("*", "Button", true, false):
+		if b.has_meta(&"place") and b.get_meta(&"place") == place:
+			return b
+	return null
+
+
+func _texts(under: Node) -> Array[String]:
+	var out: Array[String] = []
+	for n: Node in under.find_children("*", "Control", true, false):
+		if (n is Label or n is Button) and n.text != "":
+			out.append(n.text)
+	return out
+
+
+func _find_button(under: Node, text: String) -> Button:
+	for b: Node in under.find_children("*", "Button", true, false):
+		if b.text == text:
+			return b
+	return null
+
+
+# 파일 이름, 주소, 칸 이름처럼 만드는 사람만 아는 글
+func _dev_words(text: String) -> bool:
+	var re := RegEx.create_from_string("[a-z_]{3,}|[A-Za-z]:[/\\\\]|://|/")
+	return re.search(text) != null
+
+
+func test_clean_start_has_no_broken_menu() -> void:
+	_wipe(MINE)
+	var v := await _open()
+	demo.market._user_root = MINE
+	demo.market.rescan()
+	await process_frame
+	ok(demo.market.catalog.problems.is_empty(), "함께 온 항목에 문제가 없다")
+	ok(_nav("@broken") == null, "처음 켰을 때 메뉴에 '문제 있는 항목'이 없다")
+	# 함께 온 항목이 깨져도 사용자가 고칠 수 없으니 화면에는 나오지 않는다
+	demo.market.catalog.problems.append(Validator.check(_theme_item({"id": "theme.lost", "thumbnail": "none.png"}), "res://modules/market/items/theme/fir"))
+	v._draw_nav()
+	ok(demo.market.catalog.problems.size() == 1 and _nav("@broken") == null, "함께 온 항목의 문제는 메뉴에 세지 않는다")
+
+
+func test_my_broken_items_in_plain_words() -> void:
+	_wipe(MINE)
+	_put_mine("theme/judge", _without(_theme_item(), "kind"))
+	_put_mine("coat", _theme_item({"id": "outfit.coat", "kind": "outfit", "name": "겨울 코트", "thumbnail": "thumb.png", "payload": {"fits": ["*"], "scene": "coat.tscn"}}))
+	_put_mine("torn", '{\n "schema": "seatmate.item/1",\n "id": "outfit.x"\n "kind": "outfit" }')
+	_put_mine("twin", _theme_item({"id": "theme.fir", "name": "내 전나무"}))
+	_put_mine("odd", _theme_item({"id": "theme.odd", "name": "", "requires": 3, "license": {"name": "", "commercial": 1}}))
+	for scale: float in [1.0, 1.5]:
+		var v := await _open(Vector2i(1280, 720), {}, {"scale": scale})
+		demo.market._user_root = MINE
+		demo.market.rescan()
+		await process_frame
+		var menu := _nav("@broken")
+		ok(menu != null and menu.accessibility_description == "5개", "직접 넣은 것의 문제는 메뉴에 수와 함께 나온다")
+		menu.grab_focus() # 글자가 크면 메뉴를 내려야 보인다
+		await process_frame
+		await _click(menu)
+		ok(v.place == "@broken", "누르면 문제 있는 항목으로 간다")
+		var said := _texts(v._page)
+		var bad := said.filter(func(t: String) -> bool: return _dev_words(t.replace("‘judge’ 폴더", "").replace("‘coat’ 폴더", "").replace("‘torn’ 폴더", "").replace("‘twin’ 폴더", "").replace("‘odd’ 폴더", "")))
+		ok(bad.is_empty(), "%d%% 파일 이름, 주소, 칸 이름이 화면에 없다 %s" % [scale * 100, bad])
+		for words: String in ["심사용 색", "겨울 코트", "‘torn’ 폴더", "‘odd’ 폴더", View.TROUBLE.kind, View.TROUBLE.thumbnail, View.TROUBLE["payload.scene"], View.TROUBLE[""], View.TWIN, View.TROUBLE.name, View.TROUBLE.license, View.OTHER]:
+			ok(words in said, "%d%% 이렇게 말한다: %s" % [scale * 100, words])
+		ok(said.count("폴더 열기") == 5 and said.count("고칠 내용 복사") == 5, "폴더마다 할 수 있는 일이 있다")
+		if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD): # 창을 띄워 돌릴 때 사용자의 클립보드를 덮어쓰지 않는다
+			_find_button(v._page, "고칠 내용 복사").pressed.emit()
+			ok(_texts(v.toasts).any(func(t: String) -> bool: return t.begins_with("복사했습니다")), "복사하면 알린다")
+		var wide: Array = v._page.find_children("*", "Control", true, false).filter(func(c: Control) -> bool: return c.is_visible_in_tree() and c.get_global_rect().end.x > v.size.x + 1)
+		ok(wide.is_empty(), "%d%% 화면 옆으로 나간 것이 없다 %s" % [scale * 100, wide])
+		_shut()
+	_wipe(MINE)
+
+
+func test_fixing_a_broken_item_brings_it_back() -> void:
+	_wipe(MINE)
+	_put_mine("judge", _without(_theme_item(), "kind"))
+	_put_mine("other", _without(_theme_item({"id": "theme.other"}), "credits"))
+	var v := await _open()
+	demo.market._user_root = MINE
+	demo.market.rescan()
+	await process_frame
+	v.go("@broken")
+	await process_frame
+	_put_mine("judge", _theme_item())
+	await _click(_find_button(v._page, "다시 찾기"))
+	ok(v.place == "@broken" and demo.market.catalog.has("theme.judge"), "하나를 고치면 그것만 마켓에 나온다")
+	ok("아직 고칠 항목이 1개 있습니다" in _texts(v.toasts), "남은 수를 알려 준다")
+	ok(root.gui_get_focus_owner() == _find_button(v._page, "다시 찾기"), "초점은 '다시 찾기'에 남는다")
+	_put_mine("other", _theme_item({"id": "theme.other"}))
+	await _key(KEY_ENTER)
+	ok(v.place == "" and _nav("@broken") == null and _nav("").button_pressed, "모두 고치면 메뉴에서 없어지고 둘러보기로 간다")
+	ok("모두 읽었습니다. 이제 마켓에 나옵니다" in _texts(v.toasts), "모두 읽었다고 알린다")
+	ok(root.gui_get_focus_owner() == v._find, "초점은 찾기로 간다")
+	# 고칠 것을 보다가 찾는 말을 적으면 둘러보기에서 찾는다
+	_put_mine("other", "{")
+	demo.market.rescan()
+	v.go("@broken")
+	v._find.text = "심사용"
+	v._find.text_changed.emit(v._find.text)
+	await process_frame
+	ok(v.place == "" and _card("theme.judge") != null, "문제 있는 항목에서 찾아도 결과가 나온다")
+	_wipe(MINE)
+
+
+# 말을 적어 둔 칸이 정말 있는 칸인지, 말에 만드는 사람만 아는 글이 없는지 본다
+func test_trouble_words_match_the_schema() -> void:
+	var known: Array = Validator.schema().properties.keys()
+	for kind: String in Validator.schema()["$defs"]:
+		for name: String in Validator.schema()["$defs"][kind].properties:
+			known.append("payload." + name)
+	for at: String in View.TROUBLE:
+		ok(at == "" or at in known, "'%s'은 목록 파일에 있는 칸이다" % at)
+		ok(not _dev_words(View.TROUBLE[at].replace("#a8323e", "")), "'%s'의 말이 쉽다: %s" % [at, View.TROUBLE[at]])
+	await process_frame
 
 
 # ── 진짜 미리보기 ──

@@ -12,7 +12,9 @@
     "쉬는 시간",
     "한 손"
   ],
-  "thumbnail": "thumb.png",
+  "collections": [
+    "rest"
+  ],
   "credits": [
     {
       "name": "SeatMate",

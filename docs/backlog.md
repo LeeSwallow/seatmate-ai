@@ -64,6 +64,8 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r16 | 전부 무료인 마켓과 진짜 미리보기 | 진행 |
 | r16-esc-close | fix(market): 찾기 칸에 초점이 있어도 Esc로 마켓 닫기 | 합침 |
 | r16-150-thumbs | fix(market): 150%로 처음 열 때 카드 그림이 안 뜨는 것 고치기. 내린 채 창을 키우거나 키보드로 건너뛸 때도 | 합침 |
+| r16-broken-page | fix(market): 기본 미니게임 네 개의 없는 그림 이름을 고치고, '문제 있는 항목'은 사용자가 직접 넣은 폴더의 것만 쉬운 말로 보이기(조사의 M9, M15) | 합침 |
+| r16-broken-rest | fix(market): '문제 있는 항목'의 남은 것: 문제 폴더를 고치지 않고 지워도 '모두 읽었습니다. 이제 마켓에 나옵니다'라고 하는 것(`_look_again()`, '고칠 항목이 없습니다'처럼 둘 다 맞는 말로), `payload.game`이나 `payload.template`이 없을 때 '잘못 적힌 곳이 있습니다'로만 말하는 것, UTF-16으로 저장한 파일을 쉼표와 따옴표 탓으로 돌리는 것(`TROUBLE`에 UTF-8로 저장하라는 말), 빈 갈래의 글에 `item.json`이 그대로 나오는 것(조사의 M3) | 대기 |
 | r16-layout-loop | fix(market): **급함, 튕김.** 1280x720에 글자 125%로 '옷'이나 '캐릭터'를 누르거나 창 높이를 줄이면 막대가 생겼다 없어졌다 하며 배치가 끝없이 되풀이되어 앱이 죽는다(signal 11). 카드 높이가 너비를 따라가서다. `market_view.gd`의 `_scroll.vertical_scroll_mode`를 `SCROLL_MODE_RESERVE`로 두면 멈춘다(심사자가 해 봄). 갈래마다 100, 110, 125, 150%로 열고 창 높이를 800에서 560까지 1픽셀씩 줄이는 시험을 더하고, `UI.scroll`을 쓰는 다른 화면도 본다 | 대기 |
 | market-research | docs(market): 비슷한 상점과 장터 조사, 권고 M1~M16, 심사표 C1~C20 ([godot/docs/research/market.md](../godot/docs/research/market.md)) | 합침 |
 | r16-swatch-dots | fix(market): 자세히 보기의 색 점이 모두 검게 나와 흰색도 검은 점으로 보이는 것. 테마의 아이콘 색이 점을 물들인다. `ui/detail.gd`에서 `b.icon = _dot(...)`을 둔 뒤 색 단추의 아이콘 색(보통, 올림, 누름, 초점)을 흰색으로 덮는다. 새 옷 다섯 벌과 함께 바로 눈에 띄므로 먼저 한다 | 대기 |

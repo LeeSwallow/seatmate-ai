@@ -67,6 +67,9 @@ func _list() -> Array:
 		["theme", BIG, detail.call("theme.fir")],
 		["room", BIG, detail.call("room_pack.plain")],
 		["empty", BIG, _empty.bind("voice")],
+		["broken", BIG, _broken],
+		["broken_150", SMALL, _broken, {"scale": 1.5}],
+		["broken_dark", SMALL, _broken, {"dark": true}],
 		["voice", SMALL, detail.call("voice.computer")],
 		["opened", BIG, func(v: Control) -> void:
 			v.open_to({"id": "outfit.campus"})
@@ -95,6 +98,30 @@ func _empty(v: Control, kind: String) -> void:
 			c.entries.erase(id)
 	v._draw_nav()
 	v.open_to({"kind": kind})
+
+
+# 직접 넣었는데 읽지 못한 항목. 사용자의 진짜 폴더 대신 다른 폴더를 쓴다
+func _broken(v: Control) -> void:
+	var good := {
+		"schema": "seatmate.item/1", "id": "theme.judge", "kind": "theme", "version": "1.0.0", "name": "가을 도서관", "summary": "시험",
+		"credits": [{"name": "시험", "role": "만듦"}], "license": {"name": "직접 만듦", "commercial": true, "modify": true, "redistribute": true}, "payload": {"colors": {"accent": "#7a3b5d"}},
+	}
+	var no_kind := good.duplicate(true)
+	no_kind.erase("kind")
+	var coat := good.duplicate(true)
+	coat.merge({"id": "outfit.coat", "kind": "outfit", "name": "겨울 코트", "thumbnail": "thumb.png", "payload": {"fits": ["*"], "scene": "coat.glb"}}, true)
+	var made := {"autumn-library": JSON.stringify(no_kind), "winter-coat": JSON.stringify(coat), "my-room": '{ "id": "room_pack.mine" "kind": "room_pack" }'}
+	var home := "user://market_shots"
+	for name: String in made:
+		DirAccess.make_dir_recursive_absolute(home.path_join(name))
+		FileAccess.open(home.path_join(name).path_join("item.json"), FileAccess.WRITE).store_string(made[name])
+	demo.market._user_root = home
+	demo.market.rescan()
+	for name: String in made:
+		DirAccess.remove_absolute(home.path_join(name).path_join("item.json"))
+		DirAccess.remove_absolute(home.path_join(name))
+	DirAccess.remove_absolute(home)
+	v.go("@broken")
 
 
 func _search(v: Control, words: String) -> void:

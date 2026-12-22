@@ -15,6 +15,42 @@ const Catalog := preload("../core/catalog.gd")
 
 const ROOM := 24 # 화면 가장자리와의 거리
 const SPECIAL := {"": ["둘러보기", "shop"], "@owned": ["연 항목", "box"], "@liked": ["찜", "heart"], "@broken": ["문제 있는 항목", "warn"]}
+# '문제 있는 항목'에서 보이는 말. 검사기의 글에는 칸과 파일의 이름이 들어 있어, 화면에는 무엇이 문제이고
+# 어떻게 하면 되는지만 적고 자세한 것은 '고칠 내용 복사'로 건넨다. 이름은 틀린 칸이고, 여기에 없으면 OTHER로 말한다
+const CHECK_FILE := "파일이 항목 폴더 안에 있는지, 이름이 똑같은지, 너무 크지 않은지 보세요."
+const TROUBLE := {
+	"": "항목의 정보를 읽지 못했습니다. 쉼표나 따옴표가 빠진 곳이 없는지 보세요.",
+	"schema": "이 앱에 맞는 형식이 아닙니다. 만든 이에게 맞는 판이 있는지 물어보세요.",
+	"id": "항목의 고유 이름이 없거나 적는 방식이 다릅니다. 갈래와 이름을 영어 소문자로 적으세요.",
+	"kind": "무슨 항목인지 알 수 없습니다. 옷인지 테마인지 적으세요.",
+	"version": "몇 번째 판인지 알 수 없습니다. 1.0.0처럼 적으세요.",
+	"name": "이름이 없거나 너무 깁니다. 짧은 이름을 적으세요.",
+	"summary": "한 줄 소개가 없거나 너무 깁니다. 짧게 적으세요.",
+	"description": "소개 글이 너무 깁니다. 짧게 줄이세요.",
+	"price": "값을 읽을 수 없습니다. 0으로 적으세요.",
+	"released": "나온 날을 읽을 수 없습니다. 2026-12-22처럼 적으세요.",
+	"tags": "꼬리표를 읽을 수 없습니다. 짧은 낱말을 몇 개만 적으세요.",
+	"thumbnail": "카드 그림을 열 수 없습니다. " + CHECK_FILE,
+	"images": "소개 그림을 열 수 없습니다. " + CHECK_FILE,
+	"credits": "만든 이가 적혀 있지 않습니다. 이름과 맡은 일을 적으세요.",
+	"license": "저작권 조건이 빠져 있습니다. 상업 이용, 수정, 재배포를 해도 되는지 적으세요.",
+	"payload": "항목의 내용이 비어 있습니다. 옷이면 모델이나 그림을, 테마면 색을 적으세요.",
+	"payload.scene": "모델을 열 수 없습니다. GLB나 VRM " + CHECK_FILE,
+	"payload.textures": "옷 그림을 열 수 없습니다. " + CHECK_FILE,
+	"payload.manifest": "자료를 열 수 없습니다. JSON " + CHECK_FILE,
+	"payload.file": "자료를 열 수 없습니다. JSON " + CHECK_FILE,
+	"payload.sample": "들어 볼 소리를 열 수 없습니다. " + CHECK_FILE,
+	"payload.fits": "누가 입을 수 있는지 알 수 없습니다. 입을 수 있는 캐릭터를 적으세요.",
+	"payload.age": "나이가 없거나 너무 어립니다. 캐릭터는 22살부터 넣을 수 있습니다.",
+	"payload.original": "직접 만든 캐릭터인지 알 수 없습니다. 실제 사람이나 남의 캐릭터를 본뜬 것은 넣을 수 없습니다.",
+	"payload.motions": "동작을 읽을 수 없습니다. 동작마다 이름과 파일이 있는지 보세요.",
+	"payload.expressions": "표정을 읽을 수 없습니다. 표정마다 이름이 있는지 보세요.",
+	"payload.colors": "색을 읽을 수 없습니다. #a8323e처럼 적으세요.",
+	"payload.dark_colors": "어두운 화면의 색을 읽을 수 없습니다. #a8323e처럼 적으세요.",
+	"payload.origin": "어떻게 만든 목소리인지 알 수 없습니다. 합성한 목소리나 본인이 허락한 녹음만 넣을 수 있습니다.",
+}
+const TWIN := "이미 있는 항목과 고유 이름이 같습니다. 하나를 지우거나 고유 이름을 바꾸세요."
+const OTHER := "잘못 적힌 곳이 있습니다. 어디인지는 '고칠 내용 복사'로 볼 수 있습니다."
 
 var market: Node
 var place := "" # 고른 곳: ""(둘러보기), 갈래, @owned, @liked, @broken, #모음
@@ -101,7 +137,10 @@ func _build() -> void:
 		_find.add_theme_color_override("clear_button_color_pressed", UI.color(_find, &"text")))
 	_find.text_changed.connect(func(t: String) -> void:
 		text = t
-		_draw_page())
+		if place == "@broken": # 여기에는 찾을 것이 없다. 둘러보기에서 찾는다
+			go("")
+		else:
+			_draw_page())
 	_find.text_submitted.connect(func(_t: String) -> void:
 		if not cards.is_empty():
 			cards[0].cover.grab_focus())
@@ -184,8 +223,9 @@ func _draw_nav() -> void:
 		list.add_child(UI.pad(HSeparator.new(), 12, 10))
 	_nav_button(list, "@owned", market.catalog.query({"owned": market.shelf.owns}).size())
 	_nav_button(list, "@liked", market.shelf.data.liked.size())
-	if not market.catalog.problems.is_empty():
-		_nav_button(list, "@broken", market.catalog.problems.size())
+	var broken := _find_broken()
+	if not broken.is_empty():
+		_nav_button(list, "@broken", broken.size())
 	var shut: Button = UI.icon_button(&"close", "마켓 닫기 (Esc)", close)
 	if _narrow:
 		var s := ScrollContainer.new()
@@ -318,6 +358,8 @@ func clear_filters() -> void:
 
 
 func _draw_page() -> void:
+	if place == "@broken" and _find_broken().is_empty(): # 모두 고쳤으면 볼 것이 없다
+		place = ""
 	_draw_filters()
 	UI.clear(_page)
 	cards.clear()
@@ -507,26 +549,65 @@ func _draw_empty() -> void:
 	_page.add_child(UI.pad(box, 20, 80))
 
 
+# 직접 넣은 폴더 가운데 읽지 못한 것. 앱과 함께 온 항목은 사용자가 고칠 수 없으니 여기에 내지 않고 시험이 막는다
+func _find_broken() -> Array:
+	return market.catalog.problems.filter(func(p: Dictionary) -> bool: return p.folder.begins_with("user://"))
+
+
 func _draw_broken() -> void:
-	var again: Button = UI.button("다시 찾기", &"Tonal", func() -> void:
-		market.rescan()
-		if market.catalog.problems.is_empty():
-			go(""), &"repeat")
+	var list := _find_broken()
+	var again: Button = UI.button("다시 찾기", &"Tonal", _look_again, &"repeat")
+	again.name = "Again"
 	again.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_page.add_child(UI.column(10, [
-		UI.label("문제 있는 항목", &"Title"),
-		UI.label("목록 파일을 읽지 못해 마켓에 나오지 않는 폴더입니다. 고친 뒤 '다시 찾기'를 누르세요.", &"Body", true), again]))
-	for p: Dictionary in market.catalog.problems:
-		var title: String = p.item.name if p.item.get("name") is String else p.folder.get_file()
-		var box: VBoxContainer = UI.column(6, [UI.label(title, &"Strong", true), UI.label(ProjectSettings.globalize_path(p.folder), &"Caption", true)])
-		for e: Dictionary in p.errors:
-			box.add_child(UI.label(Validator.line(e), &"Body", true))
-		if p.folder.begins_with("user://"):
-			var b: Button = UI.button("폴더 열기", &"Quiet", func() -> void: OS.shell_open(ProjectSettings.globalize_path(p.folder)))
-			Icons.dress(b, "folder", 18)
-			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-			box.add_child(b)
-		_page.add_child(UI.card(box))
+		UI.row(10, [UI.label("문제 있는 항목", &"Title"), UI.label("%d개" % list.size(), &"Body")]),
+		UI.label("직접 넣은 항목 가운데 마켓에 나오지 못한 것입니다. 폴더를 열어 고친 뒤 '다시 찾기'를 누르세요.", &"Body", true), again]))
+	for p: Dictionary in list:
+		_page.add_child(_broken_card(p))
+
+
+func _broken_card(p: Dictionary) -> Control:
+	var title: String = p.item.name.strip_edges() if p.item.get("name") is String else ""
+	var folder := "‘%s’ 폴더" % p.folder.get_file()
+	var head: VBoxContainer = UI.column(0, [UI.line(title if title != "" else folder, &"Strong")])
+	if title != "":
+		head.add_child(UI.line(folder, &"Caption"))
+	var box: VBoxContainer = UI.column(8, [head])
+	for words in _say_trouble(p):
+		box.add_child(UI.label(words, &"Body", true))
+	var open: Button = UI.button("폴더 열기", &"Quiet", func() -> void: OS.shell_open(ProjectSettings.globalize_path(p.folder)))
+	Icons.dress(open, "folder", 18)
+	open.accessibility_name = "%s 폴더 열기" % (title if title != "" else p.folder.get_file())
+	var copy: Button = UI.button("고칠 내용 복사", &"Quiet", func() -> void:
+		DisplayServer.clipboard_set(Validator.describe(p))
+		toasts.say("복사했습니다. 메모장에 붙여 넣어 보거나 만든 이에게 보내세요"))
+	copy.accessibility_name = "%s 고칠 내용 복사" % (title if title != "" else folder)
+	box.add_child(UI.pad(UI.flow(8, [open, copy]), 0, 4, 0, 0))
+	return UI.card(box)
+
+
+## 한 폴더의 문제를 쉬운 말로 바꾼다. 같은 칸의 문제는 한 번만 말한다
+func _say_trouble(p: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	for e: Dictionary in p.errors:
+		var at: PackedStringArray = e.at.split(".")
+		var part := at[0].get_slice("[", 0)
+		if part == "payload" and at.size() > 1:
+			part += "." + at[1].get_slice("[", 0)
+		var words: String = TROUBLE.get(part, OTHER)
+		if part == "id" and market.catalog.has(str(p.item.get("id", ""))):
+			words = TWIN
+		if not words in out:
+			out.append(words)
+	return out
+
+
+func _look_again() -> void:
+	market.rescan() # 목록이 바뀌었다는 신호를 받아 이 쪽과 메뉴를 새로 그린다
+	var left := _find_broken().size()
+	toasts.say("아직 고칠 항목이 %d개 있습니다" % left if left > 0 else "모두 읽었습니다. 이제 마켓에 나옵니다")
+	var again := _page.find_child("Again", true, false) as Button
+	(again if again else _find).grab_focus()
 
 
 # ── 누르기 ──
