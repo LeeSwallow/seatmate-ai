@@ -1,0 +1,34 @@
+# 흐름에 쓰는 라벨. 이름|색|설명. scripts/sync-labels.sh가 GitHub에 만들거나 고친다.
+# release.yml이 이 라벨로 릴리스 노트를 나누고, PR 검사는 종류 라벨을 하나 요구한다.
+# 각 상태가 무엇이고 누가 넘기는지는 CONTRIBUTING.md에 있다.
+#
+# 종류: PR마다 하나. 릴리스 노트의 갈래를 정한다.
+feature|0e8a16|전에는 못 하던 것
+enhancement|a2eeef|이미 하던 것을 바꾸거나 낫게
+bug|d73a4a|제대로 돌지 않던 것
+breaking change|b60205|사용자가 무언가 해야 하는 변경
+docs|0075ca|README, 설계 문서, 안내
+chore|cfd3d7|빌드, CI, 리팩터링, 시험: 사용자에게 보이지 않는 것
+dependencies|0366d6|의존성을 올리는 PR
+# 영역
+web|1d76db|웹 버전(저장소 루트)
+godot|478cbf|Godot 버전(godot/)
+# 상태: 이슈가 어디 있는지. 새 이슈는 needs triage에서 시작한다.
+needs triage|ededed|새 이슈. 아직 아무도 보지 않았다
+needs info|d876e3|이슈를 연 사람의 답을 기다린다
+proposal|c5def5|만들기 전에 이야기할 큰 변경
+accepted|0e8a16|합의됐다. 누구든 맡아 PR을 열 수 있다
+in progress|fbca04|누군가 맡았다. 담당자를 본다
+needs user|e99695|사람이 직접 듣고 보고 골라야 한다(목소리, 말맛, 취향, 저작권)
+# 심사(docs/SHIP-GATE.md)
+ship-gate passed|0e8a16|만들지 않은 심사자가 모든 점수 4 이상을 줬다
+ship-gate failed|b60205|심사에서 4 미만이 있다. PR에 고칠 것이 적혀 있다
+# 흐름
+no-issue|fbca04|이슈가 필요 없을 만큼 작은 PR
+skip-changelog|ededed|릴리스 노트에서 뺀다
+# 이슈
+good first issue|7057ff|작고 잘 적혀 있어 처음 맡기 좋다
+help wanted|008672|손을 보태면 좋겠다
+question|d876e3|더 알아봐야 한다
+duplicate|cfd3d7|이미 있는 이슈나 PR이다
+wontfix|ffffff|하지 않는다

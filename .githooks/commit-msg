@@ -1,0 +1,28 @@
+#!/bin/sh
+# commit-msg: 커밋의 작성자에서 AI 도구를 빼고, 이슈 브랜치에서는 커밋을 이슈에 잇는다.
+#
+# 코딩 에이전트는 커밋 끝에 자기를 적은 Co-Authored-By나 "Generated with" 줄을
+# 붙이곤 한다. Git과 GitHub는 Co-Authored-By의 이름을 모두 작성자로 읽는데, AI 도구는
+# 작성자가 아니다. 커밋하는 사람이 변경을 책임진다. 이 훅은 그 줄을 지우고 사람
+# 공동 작성자는 그대로 둔다. 저장소마다 한 번 켠다:
+#
+#   git config core.hooksPath .githooks
+#
+# CI도 PR마다 scripts/check-commit-trailers.sh를 돌린다.
+set -eu
+msg="$1"
+tmp="$msg.tmp.$$"
+# 패턴은 CI 검사와 함께 쓰는 한 곳에 있다.
+patterns="$(dirname "$0")/../scripts/ai-trailers.txt"
+grep -viEf "$patterns" "$msg" > "$tmp" || true
+# 지운 줄이 끝에 남긴 빈 줄을 없앤다.
+awk '{ lines[NR] = $0 } END { n = NR; while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--; for (i = 1; i <= n; i++) print lines[i] }' "$tmp" > "$msg"
+rm -f "$tmp"
+
+# 이슈 브랜치(scripts/issue.sh가 만든 fix/12-show-readme 같은)에서는 커밋마다 이슈를
+# 가리킨다. 이미 적었으면 두지 않는다.
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+issue="$(printf '%s' "$branch" | sed -nE 's|^[a-z]+/([0-9]+)-.*|\1|p')"
+if [ -n "$issue" ] && ! grep -qE "#$issue([^0-9]|$)" "$msg"; then
+	printf '\nRefs: #%s\n' "$issue" >> "$msg"
+fi

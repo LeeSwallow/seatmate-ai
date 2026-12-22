@@ -1,0 +1,33 @@
+name: 기능
+description: 앱이 했으면 하는 것
+title: "[feature] "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 어느 버전
+      options:
+        - 웹
+        - Godot
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 지금 안 되는 것
+      description: 언제 아쉬운지.
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: 바라는 것
+      description: 화면, 동작, 단축키. 그림이나 글로 그린 화면도 좋다.
+    validations:
+      required: true
+  - type: input
+    id: gate
+    attributes:
+      label: SHIP-GATE 번호
+      description: godot/docs/SHIP-GATE.md의 R1~R20 가운데 해당하는 것

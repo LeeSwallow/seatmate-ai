@@ -1,0 +1,25 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: 새로 생긴 것
+      labels:
+        - feature
+    - title: 바뀐 것
+      labels:
+        - enhancement
+        - breaking change
+    - title: 고친 것
+      labels:
+        - bug
+    - title: 문서
+      labels:
+        - docs
+    - title: 안쪽
+      labels:
+        - chore
+        - dependencies
+    - title: 그 밖
+      labels:
+        - "*"
