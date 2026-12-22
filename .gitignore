@@ -1,7 +1,7 @@
 node_modules
 dist
 logs
-data
+/data
 .env*
-models
+/models
 .DS_Store

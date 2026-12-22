@@ -1,0 +1,20 @@
+{
+  "_": "모은 순간. 앞의 14개는 웹 버전 src/moments.ts에서 옮겼다. when은 이벤트와 같은 조건을 쓴다. 연속 출석, 순위, 기한은 넣지 않는다.",
+  "moments": [
+    {"id": "hello", "name": "첫 만남", "how": "하린과 첫 인사", "icon": "seat", "when": {"seen": "first-hello"}},
+    {"id": "first-focus", "name": "첫 집중", "how": "집중 1회 완료", "icon": "timer", "when": {"all_total": 1}},
+    {"id": "first-done", "name": "첫 할 일", "how": "할 일 1개 완료", "icon": "check", "when": {"tasks_done": 1}},
+    {"id": "morning", "name": "아침형 인간", "how": "오전 5시~11시에 집중 완료", "icon": "sunrise", "when": {"focus_at": "morning"}},
+    {"id": "sunset", "name": "해 질 무렵", "how": "오후 5시~8시에 집중 완료", "icon": "sunset", "when": {"focus_at": "sunset"}},
+    {"id": "night", "name": "늦은 밤", "how": "오후 8시 이후 집중 완료", "icon": "moon", "when": {"focus_at": "night"}},
+    {"id": "long", "name": "50분 집중", "how": "한 번에 50분 이상 집중", "icon": "timer", "when": {"longest": 50}},
+    {"id": "note", "name": "쪽지 내기", "how": "하린의 쪽지 열기", "icon": "note", "when": {"notes_opened": 1}},
+    {"id": "wrong", "name": "첫 승", "how": "쪽지 내기에서 승리", "icon": "note", "when": {"notes_won": 1}},
+    {"id": "promise", "name": "약속", "how": "내기에서 이긴 보상 받기", "icon": "cup", "when": {"kept_promise": true}},
+    {"id": "casual", "name": "말 놓기", "how": "호감도 3단계 달성", "icon": "talk", "when": {"seen": "talk-casual"}},
+    {"id": "days-7", "name": "7일", "how": "누적 7일 접속", "icon": "calendar", "when": {"all_days": 7}},
+    {"id": "hours-10", "name": "10시간", "how": "누적 집중 10시간", "icon": "records", "when": {"all_total": 600}},
+    {"id": "done-20", "name": "할 일 20개", "how": "누적 할 일 20개 완료", "icon": "check", "when": {"tasks_done": 20}},
+    {"id": "first-game", "name": "쉬는 시간 놀이", "how": "미니게임 1회 완료", "icon": "game", "when": {"played": {"times": 1}}}
+  ]
+}

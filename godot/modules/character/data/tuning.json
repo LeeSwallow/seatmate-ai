@@ -1,0 +1,32 @@
+{
+  "설명": "빠르기와 크기. 웹 앱의 src/config/motion.ts에서 옮겨 왔다. 시간은 초, speed는 클수록 빨리 따라간다",
+  "speed": { "turn": 6.5, "body": 4.5, "chair": 3.2, "tilt": 7, "nod": 7, "lean": 6 },
+  "follow": { "head": 0.12, "body": 0.25, "chair": 0.35, "eye": 28 },
+  "breath": { "speed": 1.5, "chest": 0.006, "shoulder": 0.012 },
+  "drift": { "nod": 0.008, "turn": 0.006 },
+  "gaze": { "meet": [3.5, 7.5], "drift": [0.6, 1.5], "until_glance": [180, 300], "glance": 1.3, "caught": 2.2, "saccade": [0.5, 1.8], "saccade_size": 0.012 },
+  "blink": { "rest": [1.5, 5.0], "talk": [0.9, 3.4], "read": [4.0, 9.5], "shut": 0.17, "twice": 0.12, "on_turn": 0.55 },
+  "pet": { "nod": 0.1, "tilt": 0.16, "blush": 0.4 },
+  "mouth": { "open": 0.2, "swing": 0.35, "speed": 20 },
+  "blush_speed": 2.5,
+  "eyes": { "inner": 8, "outer": 12, "down": 10, "up": 10, "range": 90 },
+  "cache": { "count": 24, "bytes": 400000 },
+  "cooldown": 60,
+  "desk": 0.745,
+  "seat": 0.605,
+  "activities": {
+    "idle": [{ "motion": "sit_rest", "time": [30, 60] }],
+    "focus": [{ "motion": "sit_type", "time": [18, 40], "look": "typing", "chance": 3 }, { "motion": "sit_browse", "time": [5, 12], "look": "work", "chance": 1 }],
+    "write": [{ "motion": "sit_write", "time": [20, 45], "look": "note", "chance": 3 }, { "motion": "read_along", "time": [12, 25], "look": "note", "chance": 1 }],
+    "read": [{ "motion": "read_along", "time": [20, 40], "look": "note", "chance": 3 }, { "motion": "sit_write", "time": [8, 16], "look": "note", "chance": 1 }],
+    "nap": [{ "motion": "desk_nap", "time": [120, 240], "look": "ahead" }],
+    "stand": [{ "motion": "stand_idle", "time": [30, 60] }]
+  },
+  "free": ["idle", "stand"],
+  "fidgets": {
+    "idle": { "every": [35, 80], "motions": ["hair_tuck", "look_window", "sip", "shoulder_roll", "peek", "drum_fingers", "chin_rest"] },
+    "focus": { "every": [50, 110], "motions": ["shoulder_roll", "neck_roll", "sip", "rub_eyes", "hair_tuck", "stretch", "sit_up"] },
+    "write": { "every": [25, 60], "motions": ["pen_tap", "flip_page", "shoulder_roll", "neck_roll", "hair_tuck", "think", "sit_up"] },
+    "read": { "every": [20, 45], "motions": ["flip_page", "think", "sip", "neck_roll"] }
+  }
+}

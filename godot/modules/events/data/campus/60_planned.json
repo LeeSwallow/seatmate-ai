@@ -1,0 +1,45 @@
+{
+  "_": "달력에서 날을 골라 넣는 것. planned 조건이 있어서 저절로는 나오지 않는다. 그날 앱을 켜거나 집중이 끝나면 가장 먼저 나온다.",
+  "place": "campus",
+  "events": [
+    {
+      "id": "plan-lunch", "type": "special", "trigger": ["arrive", "complete", "breakEnd"], "pinnable": true, "when": { "planned": true },
+      "calendar": { "title": "같이 점심", "stamp": "cup" },
+      "beats": [{ "emotion": "happy", "text": "오늘 같이 점심 먹기로 한 날이지? 나 아침부터 메뉴 생각했어.", "look": "user" }],
+      "choices": [
+        { "text": "뭐 먹을까?", "emotion": "smirk", "reply": "학식 돈가스. 세 번 생각했는데 세 번 다 그거였어.", "affection": 2 },
+        { "text": "오늘은 내가 살게", "emotion": "surprised", "reply": "진짜? 그럼 후식은 내가 살게. 자판기에서.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "plan-clean", "type": "special", "trigger": ["arrive", "complete", "breakEnd"], "pinnable": true, "when": { "planned": true },
+      "calendar": { "title": "책상 정리", "stamp": "leaf" },
+      "beats": [{ "emotion": "proud", "text": "오늘 책상 치우기로 한 날이다. 내 쪽에서 지우개 가루만 한 줌 나왔어.", "look": "note" }],
+      "choices": [
+        { "text": "내 자리도 도와줘", "emotion": "laugh", "reply": "좋아. 대신 서랍은 네가 열어. 난 좀 무서워.", "affection": 2 },
+        { "text": "교수님부터 닦아 드리자", "emotion": "happy", "reply": "맞다, 잎에 먼지 앉으셨더라. 물티슈 가져올게.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "plan-walk", "type": "special", "trigger": ["arrive", "complete", "breakEnd"], "pinnable": true, "when": { "planned": true },
+      "calendar": { "title": "학교 한 바퀴", "stamp": "sun" },
+      "beats": [{ "emotion": "happy", "text": "오늘 좀 걷기로 했지? 학교 한 바퀴만 돌고 오자.", "look": "window" }],
+      "choices": [
+        { "text": "좋아, 지금 가자", "emotion": "happy", "reply": "잠깐만, 펜 뚜껑만 닫고. 됐다, 가자.", "affection": 2 },
+        { "text": "이거 하나만 끝내고", "emotion": "neutral", "reply": "응, 그럼 나 창밖 보고 있을게. 천천히 해.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "plan-party", "type": "special", "trigger": ["arrive", "complete", "breakEnd"], "pinnable": true, "when": { "planned": true },
+      "calendar": { "title": "끝난 기념", "stamp": "star" },
+      "beats": [
+        { "emotion": "laugh", "text": "드디어 끝났지? 축하해!", "motion": "clap", "look": "user" },
+        { "emotion": "proud", "text": "자판기에서 제일 비싼 거 뽑아 왔어. 백육십 엔짜리.", "look": "user" }
+      ],
+      "choices": [
+        { "text": "반씩 마시자", "emotion": "shy", "reply": "한 캔을? ...컵 가져올게, 컵.", "affection": 3 },
+        { "text": "너도 고생했잖아", "emotion": "touched", "reply": "나? 난 옆에 앉아 있기만 했는데. ...그래도 그 말 좋다.", "affection": 3 }
+      ]
+    }
+  ]
+}

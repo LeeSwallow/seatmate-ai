@@ -1,0 +1,2880 @@
+{
+  "aliases": {
+    "bye": "bye_wave",
+    "doze": "nod_off",
+    "drink": "sip",
+    "nap": "desk_nap",
+    "phone": "phone_check",
+    "read": "read_along",
+    "sleep_desk": "desk_nap",
+    "stand": "stand_idle",
+    "type": "sit_type",
+    "window": "look_window",
+    "write": "sit_write"
+  },
+  "emotions": {
+    "curious": "curious",
+    "firm": "firm",
+    "flustered": "flustered",
+    "happy": "happy",
+    "huffy": "huffy",
+    "laugh": "laugh",
+    "neutral": "neutral",
+    "pout": "pout",
+    "proud": "proud",
+    "serious": "serious",
+    "shy": "shy",
+    "sleepy": "sleepy",
+    "smirk": "smirk",
+    "sulky": "sulky",
+    "surprised": "surprised",
+    "touched": "touched"
+  },
+  "expressions": {
+    "awe": {
+      "file": "expressions/awe.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "감탄",
+      "mark": "!",
+      "micro": [],
+      "motions": [
+        "small_clap"
+      ],
+      "shapes": [
+        "EYE_Surprised",
+        "BRW_Surprised",
+        "MTH_O"
+      ],
+      "size": 426,
+      "tags": [
+        "surprise",
+        "joy"
+      ]
+    },
+    "awkward_smile": {
+      "file": "expressions/awkward_smile.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "멋쩍은 웃음",
+      "mark": "^^;",
+      "micro": [],
+      "motions": [
+        "scratch"
+      ],
+      "shapes": [
+        "MTH_Fun_L",
+        "BRW_Sorrow",
+        "EYE_Joy"
+      ],
+      "size": 450,
+      "tags": [
+        "shy"
+      ]
+    },
+    "beaming": {
+      "file": "expressions/beaming.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "흐뭇하게 눈웃음",
+      "mark": "♥",
+      "micro": [],
+      "motions": [
+        "small_clap",
+        "clap"
+      ],
+      "shapes": [
+        "EYE_Joy",
+        "MTH_Fun",
+        "BRW_Joy"
+      ],
+      "size": 412,
+      "tags": [
+        "joy"
+      ]
+    },
+    "blow": {
+      "file": "expressions/blow.tres",
+      "hold": 1.2,
+      "kind": "micro",
+      "label": "후 부는 입",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "MTH_U",
+        "BRW_Joy"
+      ],
+      "size": 317,
+      "tags": [
+        "drink"
+      ]
+    },
+    "concentrate": {
+      "file": "expressions/concentrate.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "집중하는 얼굴",
+      "mark": "",
+      "micro": [
+        "micro_lip"
+      ],
+      "motions": [],
+      "shapes": [
+        "BRW_Angry",
+        "EYE_Angry",
+        "MTH_Angry"
+      ],
+      "size": 391,
+      "tags": [
+        "focus"
+      ]
+    },
+    "curious": {
+      "file": "expressions/curious.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "갸웃",
+      "mark": "?",
+      "micro": [
+        "micro_brow_one"
+      ],
+      "motions": [
+        "lean_in",
+        "think",
+        "head_tilt",
+        "peek"
+      ],
+      "shapes": [
+        "ALL_Surprised"
+      ],
+      "size": 417,
+      "tags": [
+        "ask"
+      ]
+    },
+    "determined": {
+      "file": "expressions/determined.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "의욕 가득",
+      "mark": "!",
+      "micro": [],
+      "motions": [
+        "cheer"
+      ],
+      "shapes": [
+        "BRW_Angry",
+        "EYE_Angry",
+        "MTH_Fun"
+      ],
+      "size": 410,
+      "tags": [
+        "joy",
+        "focus"
+      ]
+    },
+    "doubtful": {
+      "file": "expressions/doubtful.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "못 믿는 눈",
+      "mark": "?",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "BRW_Angry_R",
+        "BRW_Surprised_L",
+        "EYE_Angry_R",
+        "EYE_Fun",
+        "MTH_Down_L",
+        "MTH_Down"
+      ],
+      "size": 431,
+      "tags": [
+        "tease",
+        "ask"
+      ]
+    },
+    "doze": {
+      "file": "expressions/doze.tres",
+      "hold": 3.0,
+      "kind": "micro",
+      "label": "꾸벅 조는 얼굴",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "EYE_Close",
+        "BRW_Sorrow",
+        "MTH_A"
+      ],
+      "size": 350,
+      "tags": [
+        "tired"
+      ]
+    },
+    "firm": {
+      "file": "expressions/firm.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "단호함",
+      "mark": "",
+      "micro": [],
+      "motions": [
+        "shake",
+        "head_shake",
+        "arms_fold"
+      ],
+      "shapes": [
+        "ALL_Angry",
+        "ALL_Sorrow"
+      ],
+      "size": 403,
+      "tags": [
+        "care"
+      ]
+    },
+    "flustered": {
+      "file": "expressions/flustered.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "당황",
+      "mark": "?!",
+      "micro": [
+        "micro_frown",
+        "micro_smile"
+      ],
+      "motions": [
+        "hide_face",
+        "scratch",
+        "shake"
+      ],
+      "shapes": [
+        "ALL_Surprised",
+        "ALL_Sorrow"
+      ],
+      "size": 516,
+      "tags": [
+        "shy"
+      ]
+    },
+    "gentle_smile": {
+      "file": "expressions/gentle_smile.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "잔잔한 미소",
+      "mark": "",
+      "micro": [
+        "micro_squint"
+      ],
+      "motions": [],
+      "shapes": [
+        "MTH_Fun",
+        "EYE_Joy",
+        "BRW_Joy"
+      ],
+      "size": 386,
+      "tags": [
+        "joy",
+        "calm"
+      ]
+    },
+    "happy": {
+      "file": "expressions/happy.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "부드럽게 웃음",
+      "mark": "♥",
+      "micro": [
+        "micro_squint",
+        "micro_smile"
+      ],
+      "motions": [
+        "wave",
+        "clap",
+        "small_clap"
+      ],
+      "shapes": [
+        "MTH_Fun",
+        "BRW_Joy",
+        "EYE_Joy"
+      ],
+      "size": 459,
+      "tags": [
+        "joy"
+      ]
+    },
+    "huffy": {
+      "file": "expressions/huffy.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "발끈",
+      "mark": "///!",
+      "micro": [],
+      "motions": [
+        "shake",
+        "arms_fold"
+      ],
+      "shapes": [
+        "ALL_Angry",
+        "MTH_Down",
+        "MTH_Angry",
+        "BRW_Angry",
+        "EYE_Angry"
+      ],
+      "size": 465,
+      "tags": [
+        "tease"
+      ]
+    },
+    "laugh": {
+      "file": "expressions/laugh.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "활짝 웃음",
+      "mark": "ㅋㅋ",
+      "micro": [],
+      "motions": [
+        "giggle",
+        "clap"
+      ],
+      "shapes": [
+        "ALL_Joy"
+      ],
+      "size": 365,
+      "tags": [
+        "joy"
+      ]
+    },
+    "micro_brow": {
+      "file": "expressions/micro_brow.tres",
+      "hold": 0.3,
+      "kind": "micro",
+      "label": "눈썹 살짝",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "BRW_Surprised"
+      ],
+      "size": 258,
+      "tags": []
+    },
+    "micro_brow_one": {
+      "file": "expressions/micro_brow_one.tres",
+      "hold": 0.45,
+      "kind": "micro",
+      "label": "한쪽 눈썹만 살짝",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "BRW_Surprised_L"
+      ],
+      "size": 274,
+      "tags": []
+    },
+    "micro_frown": {
+      "file": "expressions/micro_frown.tres",
+      "hold": 0.25,
+      "kind": "micro",
+      "label": "스치는 찡그림",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "BRW_Sorrow",
+        "EYE_Angry"
+      ],
+      "size": 280,
+      "tags": []
+    },
+    "micro_lip": {
+      "file": "expressions/micro_lip.tres",
+      "hold": 0.5,
+      "kind": "micro",
+      "label": "입술 꾹",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "MTH_Down",
+        "MTH_Angry"
+      ],
+      "size": 266,
+      "tags": []
+    },
+    "micro_smile": {
+      "file": "expressions/micro_smile.tres",
+      "hold": 0.6,
+      "kind": "micro",
+      "label": "스치는 미소",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "MTH_Fun",
+        "EYE_Joy"
+      ],
+      "size": 271,
+      "tags": []
+    },
+    "micro_squint": {
+      "file": "expressions/micro_squint.tres",
+      "hold": 0.5,
+      "kind": "micro",
+      "label": "눈웃음 살짝",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "EYE_Joy"
+      ],
+      "size": 255,
+      "tags": []
+    },
+    "neutral": {
+      "file": "expressions/neutral.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "평소 얼굴",
+      "mark": "",
+      "micro": [
+        "micro_smile",
+        "micro_brow"
+      ],
+      "motions": [],
+      "shapes": [],
+      "size": 310,
+      "tags": [
+        "base"
+      ]
+    },
+    "pleading": {
+      "file": "expressions/pleading.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "부탁하는 눈",
+      "mark": "",
+      "micro": [],
+      "motions": [
+        "please"
+      ],
+      "shapes": [
+        "BRW_Sorrow",
+        "MTH_Fun",
+        "EYE_Surprised"
+      ],
+      "size": 400,
+      "tags": [
+        "ask"
+      ]
+    },
+    "pout": {
+      "file": "expressions/pout.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "뾰로통",
+      "mark": "흥",
+      "micro": [
+        "micro_lip"
+      ],
+      "motions": [
+        "shake",
+        "arms_fold"
+      ],
+      "shapes": [
+        "MTH_Down",
+        "MTH_Angry",
+        "BRW_Angry",
+        "EYE_Angry"
+      ],
+      "size": 458,
+      "tags": [
+        "tease"
+      ]
+    },
+    "proud": {
+      "file": "expressions/proud.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "의기양양",
+      "mark": "흥흥",
+      "micro": [
+        "micro_brow_one"
+      ],
+      "motions": [
+        "thumbs_up",
+        "cheer",
+        "v_sign"
+      ],
+      "shapes": [
+        "MTH_Fun",
+        "EYE_Fun",
+        "BRW_Joy"
+      ],
+      "size": 469,
+      "tags": [
+        "joy"
+      ]
+    },
+    "relieved": {
+      "file": "expressions/relieved.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "안도",
+      "mark": "",
+      "micro": [],
+      "motions": [
+        "sigh"
+      ],
+      "shapes": [
+        "BRW_Sorrow",
+        "EYE_Joy",
+        "MTH_Fun"
+      ],
+      "size": 369,
+      "tags": [
+        "joy",
+        "calm"
+      ]
+    },
+    "serious": {
+      "file": "expressions/serious.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "진지함",
+      "mark": "",
+      "micro": [
+        "micro_brow"
+      ],
+      "motions": [
+        "nod",
+        "lean_in"
+      ],
+      "shapes": [
+        "ALL_Angry"
+      ],
+      "size": 384,
+      "tags": [
+        "care"
+      ]
+    },
+    "shut_eyes": {
+      "file": "expressions/shut_eyes.tres",
+      "hold": 1.5,
+      "kind": "micro",
+      "label": "눈 감기",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "EYE_Close",
+        "MTH_Fun"
+      ],
+      "size": 325,
+      "tags": [
+        "calm"
+      ]
+    },
+    "shy": {
+      "file": "expressions/shy.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "쑥스러움",
+      "mark": "///",
+      "micro": [
+        "micro_smile"
+      ],
+      "motions": [
+        "hide_face",
+        "hair_tuck"
+      ],
+      "shapes": [
+        "MTH_Fun",
+        "BRW_Joy",
+        "EYE_Joy",
+        "ALL_Sorrow"
+      ],
+      "size": 529,
+      "tags": [
+        "shy"
+      ]
+    },
+    "sip": {
+      "file": "expressions/sip.tres",
+      "hold": 1.4,
+      "kind": "micro",
+      "label": "마시는 입",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "MTH_U",
+        "EYE_Close"
+      ],
+      "size": 333,
+      "tags": [
+        "drink"
+      ]
+    },
+    "sleepy": {
+      "file": "expressions/sleepy.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "졸림",
+      "mark": "zZ",
+      "micro": [],
+      "motions": [
+        "yawn",
+        "stretch",
+        "nod_off",
+        "rub_eyes"
+      ],
+      "shapes": [
+        "ALL_Fun",
+        "EYE_Close"
+      ],
+      "size": 431,
+      "tags": [
+        "tired"
+      ]
+    },
+    "sly": {
+      "file": "expressions/sly.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "속셈 있는 웃음",
+      "mark": "♪",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "MTH_Fun",
+        "EYE_Fun",
+        "BRW_Angry"
+      ],
+      "size": 360,
+      "tags": [
+        "tease"
+      ]
+    },
+    "smirk": {
+      "file": "expressions/smirk.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "짓궂은 웃음",
+      "mark": "♪",
+      "micro": [
+        "micro_brow_one",
+        "micro_smile"
+      ],
+      "motions": [
+        "chin_rest",
+        "lean_in",
+        "wave"
+      ],
+      "shapes": [
+        "MTH_Fun_R",
+        "EYE_Fun",
+        "BRW_Fun",
+        "EYE_Joy_L"
+      ],
+      "size": 483,
+      "tags": [
+        "tease"
+      ]
+    },
+    "startled": {
+      "file": "expressions/startled.tres",
+      "hold": 0.9,
+      "kind": "micro",
+      "label": "번쩍 놀란 얼굴",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "EYE_Surprised",
+        "BRW_Surprised",
+        "MTH_O"
+      ],
+      "size": 367,
+      "tags": [
+        "surprise"
+      ]
+    },
+    "sulky": {
+      "file": "expressions/sulky.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "시무룩",
+      "mark": "...",
+      "micro": [
+        "micro_lip"
+      ],
+      "motions": [
+        "slump"
+      ],
+      "shapes": [
+        "ALL_Sorrow",
+        "MTH_Down",
+        "MTH_Angry",
+        "BRW_Angry",
+        "EYE_Angry"
+      ],
+      "size": 492,
+      "tags": [
+        "sad"
+      ]
+    },
+    "surprised": {
+      "file": "expressions/surprised.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "놀람",
+      "mark": "!",
+      "micro": [],
+      "motions": [
+        "startle"
+      ],
+      "shapes": [
+        "ALL_Surprised"
+      ],
+      "size": 370,
+      "tags": [
+        "surprise"
+      ]
+    },
+    "tearful": {
+      "file": "expressions/tearful.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "울컥",
+      "mark": "",
+      "micro": [
+        "micro_lip"
+      ],
+      "motions": [],
+      "shapes": [
+        "BRW_Sorrow",
+        "EYE_Sorrow",
+        "MTH_Sorrow",
+        "EYE_Joy"
+      ],
+      "size": 440,
+      "tags": [
+        "sad"
+      ]
+    },
+    "teasing": {
+      "file": "expressions/teasing.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "떠보는 눈빛",
+      "mark": "♪",
+      "micro": [],
+      "motions": [
+        "chin_rest",
+        "peek"
+      ],
+      "shapes": [
+        "MTH_Fun_R",
+        "BRW_Surprised_L",
+        "EYE_Fun"
+      ],
+      "size": 421,
+      "tags": [
+        "tease"
+      ]
+    },
+    "thinking": {
+      "file": "expressions/thinking.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "골똘히 생각",
+      "mark": "",
+      "micro": [
+        "micro_lip"
+      ],
+      "motions": [
+        "think",
+        "pen_tap"
+      ],
+      "shapes": [
+        "BRW_Angry",
+        "BRW_Sorrow_L",
+        "MTH_Down_R",
+        "MTH_Up_L"
+      ],
+      "size": 467,
+      "tags": [
+        "think"
+      ]
+    },
+    "tired": {
+      "file": "expressions/tired.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "지친 얼굴",
+      "mark": "",
+      "micro": [],
+      "motions": [
+        "neck_roll",
+        "shoulder_roll",
+        "rub_eyes",
+        "yawn"
+      ],
+      "shapes": [
+        "BRW_Sorrow",
+        "MTH_Down",
+        "EYE_Close"
+      ],
+      "size": 452,
+      "tags": [
+        "tired"
+      ]
+    },
+    "touched": {
+      "file": "expressions/touched.tres",
+      "hold": 0.0,
+      "kind": "emotion",
+      "label": "뭉클함",
+      "mark": "",
+      "micro": [
+        "micro_lip",
+        "micro_smile"
+      ],
+      "motions": [
+        "hand_on_heart"
+      ],
+      "shapes": [
+        "MTH_Fun",
+        "BRW_Joy",
+        "EYE_Joy",
+        "ALL_Sorrow"
+      ],
+      "size": 474,
+      "tags": [
+        "joy"
+      ]
+    },
+    "wink": {
+      "file": "expressions/wink.tres",
+      "hold": 0.55,
+      "kind": "micro",
+      "label": "왼쪽 눈 찡긋",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "EYE_Joy_L",
+        "MTH_Fun_L",
+        "BRW_Fun_L",
+        "MTH_Fun"
+      ],
+      "size": 367,
+      "tags": [
+        "tease"
+      ]
+    },
+    "wink_right": {
+      "file": "expressions/wink_right.tres",
+      "hold": 0.55,
+      "kind": "micro",
+      "label": "오른쪽 눈 찡긋",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "EYE_Joy_R",
+        "MTH_Fun_R",
+        "BRW_Fun_R",
+        "MTH_Fun"
+      ],
+      "size": 376,
+      "tags": [
+        "tease"
+      ]
+    },
+    "worried": {
+      "file": "expressions/worried.tres",
+      "hold": 0.0,
+      "kind": "blend",
+      "label": "걱정",
+      "mark": "",
+      "micro": [
+        "micro_lip"
+      ],
+      "motions": [
+        "lean_in"
+      ],
+      "shapes": [
+        "BRW_Sorrow",
+        "EYE_Sorrow",
+        "MTH_Sorrow"
+      ],
+      "size": 419,
+      "tags": [
+        "care"
+      ]
+    },
+    "yawn": {
+      "file": "expressions/yawn.tres",
+      "hold": 2.0,
+      "kind": "micro",
+      "label": "하품하는 얼굴",
+      "mark": "",
+      "micro": [],
+      "motions": [],
+      "shapes": [
+        "MTH_A",
+        "MTH_O",
+        "EYE_Close",
+        "BRW_Sorrow"
+      ],
+      "size": 373,
+      "tags": [
+        "tired"
+      ]
+    }
+  },
+  "fallback": {
+    "expression": "neutral",
+    "motion": "sit_rest"
+  },
+  "gestures": {
+    "chin_rest": "chin_rest",
+    "clap": "clap",
+    "giggle": "giggle",
+    "hide_face": "hide_face",
+    "lean_in": "lean_in",
+    "nod": "nod",
+    "none": "sit_rest",
+    "scratch": "scratch",
+    "shake": "shake",
+    "slump": "slump",
+    "stretch": "stretch",
+    "thumbs_up": "thumbs_up",
+    "wave": "wave"
+  },
+  "motions": {
+    "add_chat": {
+      "emotions": [
+        "happy",
+        "laugh",
+        "smirk"
+      ],
+      "file": "motions/add_chat.res",
+      "label": "신나서 말할 때의 고갯짓",
+      "layer": "additive",
+      "length": 3.625,
+      "loop": true,
+      "memory": 1724,
+      "parts": [
+        "core"
+      ],
+      "posture": "any",
+      "priority": 0.0,
+      "size": 2068,
+      "source": "motions_src/add_chat.json",
+      "tags": [
+        "talk"
+      ],
+      "tracks": 5,
+      "when": "신나게 말할 때 더하는 움직임"
+    },
+    "add_laugh": {
+      "emotions": [],
+      "file": "motions/add_laugh.res",
+      "label": "웃음 들썩임",
+      "layer": "additive",
+      "length": 1.8,
+      "loop": false,
+      "memory": 972,
+      "parts": [
+        "core"
+      ],
+      "posture": "any",
+      "priority": 0.0,
+      "size": 1262,
+      "source": "motions_src/add_laugh.json",
+      "tags": [
+        "laugh"
+      ],
+      "tracks": 5,
+      "when": "웃는 동안 더하는 움직임"
+    },
+    "add_sleepy": {
+      "emotions": [],
+      "file": "motions/add_sleepy.res",
+      "label": "졸음 끄덕임",
+      "layer": "additive",
+      "length": 7.0,
+      "loop": true,
+      "memory": 2076,
+      "parts": [
+        "core"
+      ],
+      "posture": "any",
+      "priority": 0.0,
+      "size": 2055,
+      "source": "motions_src/add_sleepy.json",
+      "tags": [
+        "tired"
+      ],
+      "tracks": 5,
+      "when": "졸린 표정일 때 더하는 움직임"
+    },
+    "add_sway": {
+      "emotions": [],
+      "file": "motions/add_sway.res",
+      "label": "리듬 타기",
+      "layer": "additive",
+      "length": 4.0,
+      "loop": true,
+      "memory": 1952,
+      "parts": [
+        "core"
+      ],
+      "posture": "any",
+      "priority": 0.0,
+      "size": 2193,
+      "source": "motions_src/add_sway.json",
+      "tags": [
+        "music"
+      ],
+      "tracks": 5,
+      "when": "음악이 나올 때 더하는 움직임"
+    },
+    "add_talk": {
+      "file": "motions/add_talk.res",
+      "keep": true,
+      "label": "말할 때의 고갯짓",
+      "layer": "additive",
+      "length": 3.625,
+      "loop": true,
+      "memory": 1816,
+      "parts": [
+        "core"
+      ],
+      "posture": "any",
+      "priority": 0.0,
+      "size": 2091,
+      "source": "motions_src/add_talk.json",
+      "tags": [
+        "talk"
+      ],
+      "tracks": 5,
+      "when": "말할 때 더하는 고갯짓"
+    },
+    "arms_fold": {
+      "cooldown": "hand",
+      "emotions": [
+        "pout",
+        "huffy",
+        "firm",
+        "smirk"
+      ],
+      "file": "motions/arms_fold.res",
+      "hold": 2.8,
+      "label": "팔짱",
+      "layer": "upper",
+      "length": 5.2,
+      "loop": false,
+      "memory": 16640,
+      "posture": "any",
+      "priority": 35.0,
+      "size": 12530,
+      "source": "motions_src/arms_fold.json",
+      "tags": [
+        "tease",
+        "firm"
+      ],
+      "tracks": 49,
+      "when": "삐쳤거나 단호할 때"
+    },
+    "bow": {
+      "emotions": [
+        "neutral",
+        "touched",
+        "shy",
+        "happy"
+      ],
+      "file": "motions/bow.res",
+      "gaze": 0.35,
+      "label": "꾸벅 인사",
+      "layer": "upper",
+      "length": 2.6,
+      "loop": false,
+      "memory": 1384,
+      "parts": [
+        "core",
+        "shoulders"
+      ],
+      "posture": "any",
+      "priority": 45.0,
+      "size": 1653,
+      "source": "motions_src/bow.json",
+      "tags": [
+        "greeting",
+        "sorry",
+        "thanks"
+      ],
+      "tracks": 7,
+      "when": "정중하게 인사하거나 사과할 때"
+    },
+    "bye_wave": {
+      "emotions": [
+        "happy",
+        "neutral",
+        "touched",
+        "sleepy"
+      ],
+      "events": [
+        {
+          "at": 0.2,
+          "face": "beaming",
+          "hold": 2.0
+        }
+      ],
+      "file": "motions/bye_wave.res",
+      "label": "손 흔들어 배웅",
+      "layer": "upper",
+      "length": 3.6,
+      "loop": false,
+      "memory": 8280,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 45.0,
+      "size": 7932,
+      "source": "motions_src/bye_wave.json",
+      "tags": [
+        "bye",
+        "greeting"
+      ],
+      "tracks": 27,
+      "when": "하루를 마치고 헤어질 때"
+    },
+    "cheer": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "laugh",
+        "proud"
+      ],
+      "events": [
+        {
+          "at": 0.1,
+          "face": "determined",
+          "hold": 1.8
+        },
+        {
+          "at": 0.35,
+          "cue": "cheer"
+        }
+      ],
+      "file": "motions/cheer.res",
+      "label": "힘내자",
+      "layer": "upper",
+      "length": 2.8,
+      "loop": false,
+      "memory": 14172,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 11786,
+      "source": "motions_src/cheer.json",
+      "tags": [
+        "praise",
+        "celebrate"
+      ],
+      "tracks": 49,
+      "when": "응원하거나 끝냈을 때"
+    },
+    "chin_rest": {
+      "cooldown": "hand",
+      "emotions": [
+        "smirk",
+        "happy",
+        "curious",
+        "neutral",
+        "shy"
+      ],
+      "file": "motions/chin_rest.res",
+      "gesture": "chin_rest",
+      "hold": 2.5,
+      "label": "턱 괴기",
+      "layer": "upper",
+      "length": 9.8,
+      "loop": false,
+      "memory": 14776,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 30.0,
+      "size": 9099,
+      "source": "motions_src/chin_rest.json",
+      "tags": [
+        "listen",
+        "tease"
+      ],
+      "tracks": 30,
+      "when": "이야기를 재미있게 들을 때",
+      "zoom": 0.25
+    },
+    "clap": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "laugh",
+        "proud",
+        "touched"
+      ],
+      "file": "motions/clap.res",
+      "gesture": "clap",
+      "label": "박수",
+      "layer": "upper",
+      "length": 3.1,
+      "loop": false,
+      "memory": 15780,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 14117,
+      "source": "motions_src/clap.json",
+      "tags": [
+        "praise",
+        "celebrate"
+      ],
+      "tracks": 49,
+      "when": "크게 축하할 때"
+    },
+    "desk_nap": {
+      "emotions": [
+        "sleepy"
+      ],
+      "file": "motions/desk_nap.res",
+      "gaze": 0.0,
+      "label": "엎드려 쉬기",
+      "layer": "full",
+      "length": 6.0,
+      "loop": true,
+      "memory": 17016,
+      "next": [
+        "wake_up"
+      ],
+      "posture": "seated",
+      "priority": 0.0,
+      "size": 8476,
+      "source": "motions_src/desk_nap.json",
+      "tags": [
+        "base",
+        "nap"
+      ],
+      "tracks": 59,
+      "when": "쉬는 시간에 잠깐 잘 때 바탕 자세"
+    },
+    "desk_tap": {
+      "cooldown": "hand",
+      "emotions": [
+        "smirk",
+        "serious",
+        "firm",
+        "curious"
+      ],
+      "events": [
+        {
+          "at": 0.62,
+          "cue": "desk_tap"
+        },
+        {
+          "at": 0.98,
+          "cue": "desk_tap"
+        }
+      ],
+      "file": "motions/desk_tap.res",
+      "label": "책상 톡톡",
+      "layer": "upper",
+      "length": 2.2,
+      "loop": false,
+      "memory": 6020,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 35.0,
+      "size": 5928,
+      "source": "motions_src/desk_tap.json",
+      "tags": [
+        "tease",
+        "explain"
+      ],
+      "tracks": 27,
+      "when": "눈길을 끌 때"
+    },
+    "drum_fingers": {
+      "emotions": [
+        "neutral",
+        "pout",
+        "curious"
+      ],
+      "events": [
+        {
+          "at": 0.5,
+          "cue": "finger_drum"
+        },
+        {
+          "at": 1.5,
+          "cue": "finger_drum"
+        }
+      ],
+      "file": "motions/drum_fingers.res",
+      "label": "손가락 두드리기",
+      "layer": "upper",
+      "length": 3.4,
+      "loop": false,
+      "memory": 6380,
+      "parts": [
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 15.0,
+      "size": 6089,
+      "source": "motions_src/drum_fingers.json",
+      "tags": [
+        "wait",
+        "think"
+      ],
+      "tracks": 22,
+      "when": "기다릴 때"
+    },
+    "flip_page": {
+      "emotions": [
+        "neutral",
+        "curious"
+      ],
+      "events": [
+        {
+          "at": 0.55,
+          "cue": "page_flip"
+        }
+      ],
+      "file": "motions/flip_page.res",
+      "label": "종이 넘기기",
+      "layer": "upper",
+      "length": 2.7,
+      "loop": false,
+      "memory": 6772,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 20.0,
+      "size": 6800,
+      "source": "motions_src/flip_page.json",
+      "tags": [
+        "focus",
+        "notebook",
+        "read"
+      ],
+      "tracks": 27,
+      "when": "다음 쪽으로 넘어갈 때"
+    },
+    "giggle": {
+      "cooldown": "hand",
+      "emotions": [
+        "laugh",
+        "happy",
+        "shy"
+      ],
+      "file": "motions/giggle.res",
+      "gesture": "giggle",
+      "label": "입 가리고 웃기",
+      "layer": "upper",
+      "length": 3.7,
+      "loop": false,
+      "memory": 9920,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 8859,
+      "source": "motions_src/giggle.json",
+      "tags": [
+        "laugh"
+      ],
+      "tracks": 30,
+      "when": "입을 가리고 웃을 때"
+    },
+    "hair_tuck": {
+      "cooldown": "hand",
+      "emotions": [
+        "shy",
+        "neutral",
+        "flustered",
+        "touched"
+      ],
+      "file": "motions/hair_tuck.res",
+      "label": "머리 넘기기",
+      "layer": "upper",
+      "length": 3.0,
+      "loop": false,
+      "memory": 8320,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 30.0,
+      "size": 8252,
+      "source": "motions_src/hair_tuck.json",
+      "tags": [
+        "shy",
+        "calm"
+      ],
+      "tracks": 30,
+      "when": "쑥스럽거나 집중을 시작할 때"
+    },
+    "hand_on_heart": {
+      "cooldown": "hand",
+      "emotions": [
+        "touched",
+        "happy",
+        "shy"
+      ],
+      "file": "motions/hand_on_heart.res",
+      "hold": 1.8,
+      "label": "가슴에 손",
+      "layer": "upper",
+      "length": 3.6,
+      "loop": false,
+      "memory": 7268,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 35.0,
+      "size": 6893,
+      "source": "motions_src/hand_on_heart.json",
+      "tags": [
+        "thanks"
+      ],
+      "tracks": 27,
+      "when": "고맙거나 뭉클할 때"
+    },
+    "head_shake": {
+      "emotions": [
+        "pout",
+        "firm",
+        "neutral",
+        "serious"
+      ],
+      "file": "motions/head_shake.res",
+      "label": "고개 젓기",
+      "layer": "head",
+      "length": 1.8,
+      "loop": false,
+      "memory": 556,
+      "posture": "any",
+      "priority": 20.0,
+      "size": 956,
+      "source": "motions_src/head_shake.json",
+      "tags": [
+        "no"
+      ],
+      "tracks": 2,
+      "when": "가볍게 아니라고 할 때"
+    },
+    "head_tilt": {
+      "emotions": [
+        "curious",
+        "neutral",
+        "smirk"
+      ],
+      "file": "motions/head_tilt.res",
+      "label": "고개 갸웃",
+      "layer": "head",
+      "length": 2.0,
+      "loop": false,
+      "memory": 596,
+      "posture": "any",
+      "priority": 20.0,
+      "size": 1065,
+      "source": "motions_src/head_tilt.json",
+      "tags": [
+        "ask"
+      ],
+      "tracks": 2,
+      "when": "짧게 되물을 때"
+    },
+    "hide_face": {
+      "emotions": [
+        "shy",
+        "flustered"
+      ],
+      "file": "motions/hide_face.res",
+      "gesture": "hide_face",
+      "hold": 2.0,
+      "label": "얼굴 가리기",
+      "layer": "upper",
+      "length": 4.2,
+      "loop": false,
+      "memory": 19132,
+      "posture": "any",
+      "priority": 45.0,
+      "size": 14705,
+      "source": "motions_src/hide_face.json",
+      "tags": [
+        "shy"
+      ],
+      "tracks": 55,
+      "when": "부끄러워 얼굴을 가릴 때"
+    },
+    "high_five": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "laugh",
+        "proud"
+      ],
+      "file": "motions/high_five.res",
+      "hold": 1.8,
+      "label": "손바닥 내밀기",
+      "layer": "upper",
+      "length": 4.0,
+      "loop": false,
+      "memory": 7812,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 45.0,
+      "size": 6928,
+      "source": "motions_src/high_five.json",
+      "tags": [
+        "celebrate",
+        "touch"
+      ],
+      "tracks": 27,
+      "when": "하이파이브하자고 할 때"
+    },
+    "idea": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "surprised",
+        "proud",
+        "curious"
+      ],
+      "events": [
+        {
+          "at": 0.15,
+          "face": "awe",
+          "hold": 1.1
+        },
+        {
+          "at": 0.12,
+          "cue": "idea"
+        }
+      ],
+      "file": "motions/idea.res",
+      "label": "떠올랐다",
+      "layer": "upper",
+      "length": 2.6,
+      "loop": false,
+      "memory": 6120,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 5973,
+      "source": "motions_src/idea.json",
+      "tags": [
+        "think",
+        "surprise"
+      ],
+      "tracks": 27,
+      "when": "좋은 생각이 났을 때"
+    },
+    "jot": {
+      "emotions": [
+        "neutral",
+        "happy",
+        "serious"
+      ],
+      "events": [
+        {
+          "at": 0.1,
+          "prop": "pen"
+        },
+        {
+          "at": 0.6,
+          "look": "note",
+          "until": 2.7
+        },
+        {
+          "at": 0.7,
+          "cue": "pen_write"
+        }
+      ],
+      "file": "motions/jot.res",
+      "label": "한 줄 적기",
+      "layer": "upper",
+      "length": 3.6,
+      "loop": false,
+      "memory": 6944,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 35.0,
+      "size": 6309,
+      "source": "motions_src/jot.json",
+      "tags": [
+        "note",
+        "notebook",
+        "ack"
+      ],
+      "tracks": 27,
+      "when": "부탁이나 할 일을 받아 적을 때"
+    },
+    "lean_in": {
+      "emotions": [
+        "curious",
+        "smirk",
+        "serious",
+        "happy"
+      ],
+      "file": "motions/lean_in.res",
+      "gesture": "lean_in",
+      "hold": 2.5,
+      "label": "몸 기울이기",
+      "layer": "upper",
+      "length": 6.8,
+      "loop": false,
+      "memory": 1568,
+      "parts": [
+        "core"
+      ],
+      "posture": "seated",
+      "priority": 30.0,
+      "size": 1330,
+      "source": "motions_src/lean_in.json",
+      "tags": [
+        "listen",
+        "close"
+      ],
+      "tracks": 5,
+      "when": "관심이 생겨 가까이 올 때",
+      "zoom": 0.5
+    },
+    "look_window": {
+      "cooldown": "hand",
+      "emotions": [
+        "neutral",
+        "sleepy",
+        "touched"
+      ],
+      "events": [
+        {
+          "at": 0.1,
+          "look": "window"
+        },
+        {
+          "at": 2.2,
+          "face": "gentle_smile",
+          "hold": 3.5
+        }
+      ],
+      "file": "motions/look_window.res",
+      "hold": 4.5,
+      "label": "턱 괴고 창밖 보기",
+      "layer": "upper",
+      "length": 9.5,
+      "loop": false,
+      "memory": 15016,
+      "parts": [
+        "core",
+        "left"
+      ],
+      "posture": "seated",
+      "priority": 25.0,
+      "size": 10001,
+      "source": "motions_src/look_window.json",
+      "tags": [
+        "break",
+        "calm",
+        "weather"
+      ],
+      "tracks": 30,
+      "when": "쉬거나 비가 올 때"
+    },
+    "neck_roll": {
+      "cooldown": "roll",
+      "emotions": [
+        "neutral",
+        "sleepy"
+      ],
+      "events": [
+        {
+          "at": 0.4,
+          "face": "shut_eyes",
+          "hold": 3.6
+        }
+      ],
+      "file": "motions/neck_roll.res",
+      "gaze": 0.0,
+      "label": "목 돌리기",
+      "layer": "upper",
+      "length": 5.2,
+      "loop": false,
+      "memory": 2464,
+      "parts": [
+        "core",
+        "shoulders"
+      ],
+      "posture": "any",
+      "priority": 25.0,
+      "size": 2517,
+      "source": "motions_src/neck_roll.json",
+      "tags": [
+        "break",
+        "tired"
+      ],
+      "tracks": 7,
+      "when": "오래 앉아 뻐근할 때"
+    },
+    "nod": {
+      "emotions": [],
+      "file": "motions/nod.res",
+      "gesture": "nod",
+      "label": "끄덕이기",
+      "layer": "head",
+      "length": 1.3,
+      "loop": false,
+      "memory": 480,
+      "posture": "any",
+      "priority": 50.0,
+      "size": 854,
+      "source": "motions_src/nod.json",
+      "tags": [
+        "yes",
+        "listen"
+      ],
+      "tracks": 2,
+      "when": "맞장구칠 때"
+    },
+    "nod_off": {
+      "cooldown": "doze",
+      "emotions": [
+        "sleepy",
+        "neutral"
+      ],
+      "events": [
+        {
+          "at": 0.8,
+          "face": "doze",
+          "hold": 6.8
+        }
+      ],
+      "file": "motions/nod_off.res",
+      "gaze": 0.0,
+      "hold": 7.4,
+      "label": "꾸벅꾸벅 졸기",
+      "layer": "upper",
+      "length": 9.2,
+      "loop": false,
+      "memory": 3368,
+      "next": [
+        "wake_up"
+      ],
+      "parts": [
+        "core"
+      ],
+      "posture": "seated",
+      "priority": 25.0,
+      "size": 3653,
+      "source": "motions_src/nod_off.json",
+      "tags": [
+        "tired"
+      ],
+      "tracks": 5,
+      "when": "집중이 길어져 조는 장면"
+    },
+    "peek": {
+      "cooldown": "peek",
+      "emotions": [
+        "curious",
+        "smirk",
+        "happy"
+      ],
+      "events": [
+        {
+          "at": 0.3,
+          "look": "tasks",
+          "until": 2.0
+        }
+      ],
+      "file": "motions/peek.res",
+      "hold": 1.6,
+      "label": "내 쪽 엿보기",
+      "layer": "upper",
+      "length": 3.4,
+      "loop": false,
+      "memory": 1684,
+      "parts": [
+        "core",
+        "shoulders"
+      ],
+      "posture": "seated",
+      "priority": 30.0,
+      "size": 1935,
+      "source": "motions_src/peek.json",
+      "tags": [
+        "tease",
+        "listen"
+      ],
+      "tracks": 7,
+      "when": "내 화면이 궁금할 때"
+    },
+    "pen_tap": {
+      "emotions": [
+        "neutral",
+        "curious",
+        "serious"
+      ],
+      "events": [
+        {
+          "at": 0.1,
+          "prop": "pen"
+        },
+        {
+          "at": 0.95,
+          "cue": "pen_tap"
+        },
+        {
+          "at": 1.35,
+          "cue": "pen_tap"
+        },
+        {
+          "at": 1.75,
+          "cue": "pen_tap"
+        }
+      ],
+      "file": "motions/pen_tap.res",
+      "label": "펜으로 톡톡",
+      "layer": "upper",
+      "length": 3.6,
+      "loop": false,
+      "memory": 6520,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 20.0,
+      "size": 5759,
+      "source": "motions_src/pen_tap.json",
+      "tags": [
+        "think",
+        "focus",
+        "notebook"
+      ],
+      "tracks": 27,
+      "when": "막혀서 생각할 때"
+    },
+    "phone_check": {
+      "cooldown": "phone",
+      "emotions": [
+        "neutral",
+        "happy",
+        "curious"
+      ],
+      "events": [
+        {
+          "at": 0.3,
+          "prop": "phone",
+          "until": 5.75
+        },
+        {
+          "at": 0.3,
+          "look": "phone",
+          "until": 5.4
+        },
+        {
+          "at": 3.2,
+          "face": "micro_smile",
+          "hold": 1.2
+        }
+      ],
+      "file": "motions/phone_check.res",
+      "label": "폰 확인하기",
+      "layer": "upper",
+      "length": 6.6,
+      "loop": false,
+      "memory": 11208,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 25.0,
+      "size": 8569,
+      "source": "motions_src/phone_check.json",
+      "tags": [
+        "break",
+        "phone"
+      ],
+      "tracks": 27,
+      "when": "쉬는 시간에 연락을 볼 때"
+    },
+    "pinky_promise": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "serious",
+        "shy",
+        "smirk"
+      ],
+      "file": "motions/pinky_promise.res",
+      "hold": 2.2,
+      "label": "새끼손가락 약속",
+      "layer": "upper",
+      "length": 4.0,
+      "loop": false,
+      "memory": 8176,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 7407,
+      "source": "motions_src/pinky_promise.json",
+      "tags": [
+        "promise"
+      ],
+      "tracks": 27,
+      "when": "약속할 때"
+    },
+    "please": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "shy",
+        "flustered",
+        "smirk"
+      ],
+      "events": [
+        {
+          "at": 0.1,
+          "face": "pleading",
+          "hold": 2.2
+        }
+      ],
+      "file": "motions/please.res",
+      "label": "두 손 모아 부탁",
+      "layer": "upper",
+      "length": 3.2,
+      "loop": false,
+      "memory": 13772,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 11870,
+      "source": "motions_src/please.json",
+      "tags": [
+        "ask",
+        "tease"
+      ],
+      "tracks": 49,
+      "when": "부탁할 때"
+    },
+    "point_tablet": {
+      "cooldown": "hand",
+      "emotions": [
+        "neutral",
+        "curious",
+        "happy",
+        "serious"
+      ],
+      "events": [
+        {
+          "at": 0.05,
+          "look": "work",
+          "until": 1.7
+        }
+      ],
+      "file": "motions/point_tablet.res",
+      "hold": 1.6,
+      "label": "화면 가리키기",
+      "layer": "upper",
+      "length": 3.8,
+      "loop": false,
+      "memory": 7684,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 35.0,
+      "size": 7015,
+      "source": "motions_src/point_tablet.json",
+      "tags": [
+        "explain",
+        "screen"
+      ],
+      "tracks": 27,
+      "when": "하린의 화면을 같이 볼 때"
+    },
+    "read_along": {
+      "emotions": [
+        "neutral",
+        "curious"
+      ],
+      "file": "motions/read_along.res",
+      "label": "손으로 짚으며 읽기",
+      "layer": "full",
+      "length": 8.0,
+      "loop": true,
+      "memory": 22960,
+      "next": [
+        "flip_page"
+      ],
+      "posture": "seated",
+      "priority": 0.0,
+      "size": 10323,
+      "source": "motions_src/read_along.json",
+      "tags": [
+        "base",
+        "focus",
+        "notebook",
+        "read"
+      ],
+      "tracks": 59,
+      "when": "공책이나 책을 읽을 때 바탕 자세"
+    },
+    "rub_eyes": {
+      "cooldown": "hand",
+      "emotions": [
+        "sleepy",
+        "touched"
+      ],
+      "events": [
+        {
+          "at": 0.25,
+          "face": "shut_eyes",
+          "hold": 1.9
+        }
+      ],
+      "file": "motions/rub_eyes.res",
+      "gaze": 0.3,
+      "label": "눈 비비기",
+      "layer": "upper",
+      "length": 3.2,
+      "loop": false,
+      "memory": 8560,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 30.0,
+      "size": 8377,
+      "source": "motions_src/rub_eyes.json",
+      "tags": [
+        "tired"
+      ],
+      "tracks": 30,
+      "when": "졸리거나 눈이 피로할 때"
+    },
+    "scratch": {
+      "cooldown": "hand",
+      "emotions": [
+        "flustered",
+        "curious",
+        "shy"
+      ],
+      "file": "motions/scratch.res",
+      "gesture": "scratch",
+      "label": "머리 긁적이기",
+      "layer": "upper",
+      "length": 3.0,
+      "loop": false,
+      "memory": 10536,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 10499,
+      "source": "motions_src/scratch.json",
+      "tags": [
+        "awkward",
+        "think"
+      ],
+      "tracks": 27,
+      "when": "머쓱할 때"
+    },
+    "shake": {
+      "emotions": [
+        "flustered",
+        "pout",
+        "surprised",
+        "huffy",
+        "serious"
+      ],
+      "file": "motions/shake.res",
+      "gesture": "shake",
+      "label": "손사래",
+      "layer": "upper",
+      "length": 3.2,
+      "loop": false,
+      "memory": 15416,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 13201,
+      "source": "motions_src/shake.json",
+      "tags": [
+        "no"
+      ],
+      "tracks": 49,
+      "when": "두 손을 저으며 아니라고 할 때"
+    },
+    "shoulder_roll": {
+      "cooldown": "roll",
+      "emotions": [
+        "neutral",
+        "sleepy"
+      ],
+      "file": "motions/shoulder_roll.res",
+      "label": "어깨 돌리기",
+      "layer": "upper",
+      "length": 3.8,
+      "loop": false,
+      "memory": 2032,
+      "parts": [
+        "core",
+        "shoulders"
+      ],
+      "posture": "any",
+      "priority": 25.0,
+      "size": 2220,
+      "source": "motions_src/shoulder_roll.json",
+      "tags": [
+        "break",
+        "tired"
+      ],
+      "tracks": 7,
+      "when": "오래 앉아 뻐근할 때"
+    },
+    "show_note": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "smirk",
+        "proud",
+        "neutral"
+      ],
+      "events": [
+        {
+          "at": 0.12,
+          "prop": "note",
+          "until": 4.1
+        }
+      ],
+      "file": "motions/show_note.res",
+      "hold": 2.2,
+      "label": "쪽지 들어 보이기",
+      "layer": "upper",
+      "length": 4.6,
+      "loop": false,
+      "memory": 8648,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 35.0,
+      "size": 7619,
+      "source": "motions_src/show_note.json",
+      "tags": [
+        "note",
+        "explain"
+      ],
+      "tracks": 27,
+      "when": "적은 것을 보여 줄 때"
+    },
+    "shrug": {
+      "cooldown": "hand",
+      "emotions": [
+        "curious",
+        "smirk",
+        "neutral",
+        "flustered"
+      ],
+      "events": [
+        {
+          "at": 0.1,
+          "face": "micro_brow_one",
+          "hold": 1.3
+        }
+      ],
+      "file": "motions/shrug.res",
+      "label": "어깨 으쓱",
+      "layer": "upper",
+      "length": 2.4,
+      "loop": false,
+      "memory": 12676,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 11065,
+      "source": "motions_src/shrug.json",
+      "tags": [
+        "ask",
+        "tease"
+      ],
+      "tracks": 49,
+      "when": "모르겠다고 할 때"
+    },
+    "shush": {
+      "cooldown": "hand",
+      "emotions": [
+        "smirk",
+        "serious",
+        "happy"
+      ],
+      "events": [
+        {
+          "at": 0.3,
+          "face": "micro_smile",
+          "hold": 1.4
+        }
+      ],
+      "file": "motions/shush.res",
+      "label": "쉿",
+      "layer": "upper",
+      "length": 2.7,
+      "loop": false,
+      "memory": 7464,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 7305,
+      "source": "motions_src/shush.json",
+      "tags": [
+        "tease",
+        "focus"
+      ],
+      "tracks": 30,
+      "when": "조용히 하자고 할 때"
+    },
+    "sigh": {
+      "cooldown": "sigh",
+      "emotions": [
+        "neutral",
+        "sulky",
+        "sleepy",
+        "touched"
+      ],
+      "events": [
+        {
+          "at": 1.1,
+          "face": "blow",
+          "hold": 1.0
+        }
+      ],
+      "file": "motions/sigh.res",
+      "label": "한숨 돌리기",
+      "layer": "upper",
+      "length": 3.6,
+      "loop": false,
+      "memory": 2084,
+      "parts": [
+        "core",
+        "shoulders"
+      ],
+      "posture": "any",
+      "priority": 25.0,
+      "size": 2500,
+      "source": "motions_src/sigh.json",
+      "tags": [
+        "tired",
+        "calm"
+      ],
+      "tracks": 7,
+      "when": "안심하거나 지쳤을 때"
+    },
+    "sip": {
+      "cooldown": "sip",
+      "emotions": [
+        "neutral",
+        "happy",
+        "sleepy"
+      ],
+      "events": [
+        {
+          "at": 0.62,
+          "prop": "mug",
+          "until": 5.45
+        },
+        {
+          "at": 0.62,
+          "cue": "mug_lift"
+        },
+        {
+          "at": 1.75,
+          "face": "sip",
+          "hold": 1.6
+        },
+        {
+          "at": 5.4,
+          "cue": "mug_down"
+        }
+      ],
+      "file": "motions/sip.res",
+      "label": "한 모금 마시기",
+      "layer": "upper",
+      "length": 6.4,
+      "loop": false,
+      "memory": 13708,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "seated",
+      "priority": 30.0,
+      "size": 11267,
+      "source": "motions_src/sip.json",
+      "tags": [
+        "break",
+        "drink"
+      ],
+      "tracks": 30,
+      "when": "쉬는 시간이나 말하기 전"
+    },
+    "sit_browse": {
+      "emotions": [
+        "neutral",
+        "serious",
+        "curious"
+      ],
+      "file": "motions/sit_browse.res",
+      "label": "마우스 잡고 읽기",
+      "layer": "full",
+      "length": 6.0,
+      "loop": true,
+      "memory": 18704,
+      "next": [
+        "sit_type"
+      ],
+      "posture": "seated",
+      "priority": 0.0,
+      "size": 9111,
+      "source": "motions_src/sit_browse.json",
+      "tags": [
+        "base",
+        "focus",
+        "work",
+        "keyboard"
+      ],
+      "tracks": 59,
+      "when": "화면을 넘겨 보며 읽을 때 바탕 자세"
+    },
+    "sit_rest": {
+      "file": "motions/sit_rest.res",
+      "gesture": "none",
+      "keep": true,
+      "label": "쉬는 자세",
+      "layer": "full",
+      "length": 2.0,
+      "loop": true,
+      "memory": 6740,
+      "posture": "seated",
+      "priority": 0.0,
+      "size": 3455,
+      "source": "motions_src/sit_rest.json",
+      "tags": [
+        "base",
+        "idle"
+      ],
+      "tracks": 59,
+      "when": "쉬는 바탕 자세"
+    },
+    "sit_type": {
+      "emotions": [
+        "neutral",
+        "serious"
+      ],
+      "file": "motions/sit_type.res",
+      "label": "타자 치기",
+      "layer": "full",
+      "length": 14.0,
+      "loop": true,
+      "memory": 44456,
+      "next": [
+        "sit_browse"
+      ],
+      "posture": "seated",
+      "priority": 0.0,
+      "size": 24616,
+      "source": "motions_src/sit_type.json",
+      "tags": [
+        "base",
+        "focus",
+        "work",
+        "keyboard"
+      ],
+      "tracks": 59,
+      "when": "화면을 보며 글쇠를 칠 때 바탕 자세"
+    },
+    "sit_up": {
+      "cooldown": "roll",
+      "emotions": [
+        "neutral",
+        "serious",
+        "sleepy"
+      ],
+      "file": "motions/sit_up.res",
+      "label": "자세 고쳐 앉기",
+      "layer": "upper",
+      "length": 3.0,
+      "loop": false,
+      "memory": 2448,
+      "parts": [
+        "core",
+        "shoulders"
+      ],
+      "posture": "any",
+      "priority": 25.0,
+      "size": 2852,
+      "source": "tools/blender/example_sit_up.py",
+      "tags": [
+        "focus",
+        "calm"
+      ],
+      "tracks": 7,
+      "when": "오래 앉아 있다가 다시 시작할 때"
+    },
+    "sit_write": {
+      "emotions": [
+        "neutral",
+        "serious",
+        "curious"
+      ],
+      "events": [
+        {
+          "at": 0.12,
+          "prop": "pen"
+        }
+      ],
+      "file": "motions/sit_write.res",
+      "label": "공책에 쓰기",
+      "layer": "full",
+      "length": 9.0,
+      "loop": true,
+      "memory": 26616,
+      "next": [
+        "pen_tap",
+        "flip_page"
+      ],
+      "posture": "seated",
+      "priority": 0.0,
+      "size": 11663,
+      "source": "motions_src/sit_write.json",
+      "tags": [
+        "base",
+        "focus",
+        "work",
+        "notebook"
+      ],
+      "tracks": 59,
+      "when": "함께 공부할 때 바탕 자세"
+    },
+    "slump": {
+      "emotions": [
+        "sulky",
+        "sleepy"
+      ],
+      "file": "motions/slump.res",
+      "gesture": "slump",
+      "hold": 2.5,
+      "label": "축 늘어지기",
+      "layer": "upper",
+      "length": 5.3,
+      "loop": false,
+      "memory": 1260,
+      "parts": [
+        "core"
+      ],
+      "posture": "seated",
+      "priority": 30.0,
+      "size": 1117,
+      "source": "motions_src/slump.json",
+      "tags": [
+        "sad",
+        "tired"
+      ],
+      "tracks": 5,
+      "when": "기운이 빠졌을 때"
+    },
+    "small_clap": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "proud",
+        "touched",
+        "laugh"
+      ],
+      "events": [
+        {
+          "at": 0.05,
+          "face": "beaming",
+          "hold": 1.4
+        },
+        {
+          "at": 0.42,
+          "cue": "small_clap"
+        }
+      ],
+      "file": "motions/small_clap.res",
+      "label": "짝짝",
+      "layer": "upper",
+      "length": 2.2,
+      "loop": false,
+      "memory": 12812,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 11447,
+      "source": "motions_src/small_clap.json",
+      "tags": [
+        "praise"
+      ],
+      "tracks": 49,
+      "when": "작은 일을 끝냈을 때"
+    },
+    "stand_idle": {
+      "emotions": [
+        "neutral"
+      ],
+      "file": "motions/stand_idle.res",
+      "label": "서 있기",
+      "layer": "full",
+      "length": 6.0,
+      "loop": true,
+      "memory": 15840,
+      "posture": "standing",
+      "priority": 0.0,
+      "size": 7917,
+      "source": "motions_src/stand_idle.json",
+      "tags": [
+        "base",
+        "stand"
+      ],
+      "tracks": 53,
+      "when": "일어서 있을 때 바탕 자세"
+    },
+    "startle": {
+      "emotions": [
+        "surprised",
+        "flustered"
+      ],
+      "events": [
+        {
+          "at": 0.0,
+          "face": "startled",
+          "hold": 0.9
+        }
+      ],
+      "file": "motions/startle.res",
+      "label": "움찔",
+      "layer": "upper",
+      "length": 2.0,
+      "loop": false,
+      "memory": 11964,
+      "posture": "any",
+      "priority": 45.0,
+      "size": 10341,
+      "source": "motions_src/startle.json",
+      "tags": [
+        "surprise"
+      ],
+      "tracks": 49,
+      "when": "깜짝 놀랐을 때"
+    },
+    "stretch": {
+      "cooldown": "hand",
+      "emotions": [
+        "sleepy",
+        "neutral",
+        "happy"
+      ],
+      "file": "motions/stretch.res",
+      "gesture": "stretch",
+      "label": "기지개",
+      "layer": "upper",
+      "length": 3.8,
+      "loop": false,
+      "memory": 15676,
+      "posture": "any",
+      "priority": 40.0,
+      "size": 13180,
+      "source": "motions_src/stretch.json",
+      "tags": [
+        "break",
+        "tired"
+      ],
+      "tracks": 49,
+      "when": "오래 앉아 있다가 쉴 때"
+    },
+    "stretch_side": {
+      "cooldown": "hand",
+      "emotions": [
+        "neutral",
+        "happy",
+        "sleepy"
+      ],
+      "events": [
+        {
+          "at": 0.7,
+          "face": "shut_eyes",
+          "hold": 3.2
+        }
+      ],
+      "file": "motions/stretch_side.res",
+      "gaze": 0.4,
+      "label": "옆구리 늘리기",
+      "layer": "upper",
+      "length": 5.6,
+      "loop": false,
+      "memory": 21444,
+      "posture": "any",
+      "priority": 35.0,
+      "size": 16258,
+      "source": "motions_src/stretch_side.json",
+      "tags": [
+        "break",
+        "tired"
+      ],
+      "tracks": 49,
+      "when": "쉬는 시간 체조"
+    },
+    "think": {
+      "cooldown": "hand",
+      "emotions": [
+        "curious",
+        "serious",
+        "neutral"
+      ],
+      "events": [
+        {
+          "at": 0.5,
+          "look": "up",
+          "until": 3.0
+        }
+      ],
+      "file": "motions/think.res",
+      "hold": 2.6,
+      "label": "턱에 손 대고 생각",
+      "layer": "upper",
+      "length": 5.2,
+      "loop": false,
+      "memory": 10856,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 30.0,
+      "size": 8976,
+      "source": "motions_src/think.json",
+      "tags": [
+        "think",
+        "ask"
+      ],
+      "tracks": 30,
+      "when": "질문을 받고 생각할 때"
+    },
+    "thumbs_up": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "proud",
+        "smirk"
+      ],
+      "file": "motions/thumbs_up.res",
+      "gesture": "thumbs_up",
+      "hold": 1.0,
+      "label": "엄지 척",
+      "layer": "upper",
+      "length": 2.7,
+      "loop": false,
+      "memory": 8180,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 8325,
+      "source": "motions_src/thumbs_up.json",
+      "tags": [
+        "praise",
+        "yes"
+      ],
+      "tracks": 27,
+      "when": "잘했다고 할 때"
+    },
+    "v_sign": {
+      "cooldown": "hand",
+      "emotions": [
+        "happy",
+        "laugh",
+        "proud",
+        "smirk"
+      ],
+      "events": [
+        {
+          "at": 0.25,
+          "face": "beaming",
+          "hold": 1.5
+        }
+      ],
+      "file": "motions/v_sign.res",
+      "label": "브이",
+      "layer": "upper",
+      "length": 2.8,
+      "loop": false,
+      "memory": 6488,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 6255,
+      "source": "motions_src/v_sign.json",
+      "tags": [
+        "celebrate",
+        "photo"
+      ],
+      "tracks": 27,
+      "when": "기분 좋거나 사진 찍을 때"
+    },
+    "wake_up": {
+      "emotions": [
+        "sleepy",
+        "surprised",
+        "flustered"
+      ],
+      "events": [
+        {
+          "at": 0.0,
+          "face": "startled",
+          "hold": 1.0
+        },
+        {
+          "at": 1.5,
+          "face": "awkward_smile",
+          "hold": 1.2
+        }
+      ],
+      "file": "motions/wake_up.res",
+      "gaze": 0.3,
+      "label": "화들짝 깨기",
+      "layer": "upper",
+      "length": 2.8,
+      "loop": false,
+      "memory": 14248,
+      "posture": "seated",
+      "priority": 45.0,
+      "size": 12456,
+      "source": "motions_src/wake_up.json",
+      "tags": [
+        "tired",
+        "surprise"
+      ],
+      "tracks": 49,
+      "when": "졸다가 불렸을 때"
+    },
+    "wave": {
+      "emotions": [
+        "happy",
+        "smirk",
+        "neutral",
+        "laugh"
+      ],
+      "file": "motions/wave.res",
+      "gesture": "wave",
+      "label": "손 흔들기",
+      "layer": "upper",
+      "length": 4.0,
+      "loop": false,
+      "memory": 9732,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 40.0,
+      "size": 8452,
+      "source": "motions_src/wave.json",
+      "tags": [
+        "greeting",
+        "hello"
+      ],
+      "tracks": 27,
+      "when": "만났을 때 인사"
+    },
+    "yawn": {
+      "cooldown": "yawn",
+      "emotions": [
+        "sleepy",
+        "neutral"
+      ],
+      "events": [
+        {
+          "at": 0.45,
+          "face": "yawn",
+          "hold": 2.2
+        }
+      ],
+      "file": "motions/yawn.res",
+      "gaze": 0.4,
+      "label": "하품",
+      "layer": "upper",
+      "length": 4.3,
+      "loop": false,
+      "memory": 10988,
+      "parts": [
+        "core",
+        "right"
+      ],
+      "posture": "any",
+      "priority": 30.0,
+      "size": 9899,
+      "source": "motions_src/yawn.json",
+      "tags": [
+        "tired"
+      ],
+      "tracks": 30,
+      "when": "졸리거나 오래 앉아 있었을 때"
+    }
+  },
+  "version": 1
+}

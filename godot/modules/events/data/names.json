@@ -1,0 +1,9 @@
+{
+  "_": "대본에 쓸 수 있는 이름들. 표정과 몸짓은 웹 버전의 shared/rules.ts에서 가져왔다. 캐릭터 모듈에 새 동작이 생기면 motions에 이름을 더한다.",
+  "emotions": ["neutral", "smirk", "happy", "laugh", "pout", "surprised", "flustered", "shy", "serious", "sleepy", "sulky", "proud", "huffy", "firm", "curious", "touched"],
+  "motions": ["wave", "chin_rest", "giggle", "lean_in", "stretch", "slump", "hide_face", "nod", "shake", "scratch", "clap", "thumbs_up"],
+  "expressions": ["awe", "awkward_smile", "beaming", "blow", "concentrate", "curious", "determined", "doubtful", "doze", "firm", "flustered", "gentle_smile", "happy", "huffy", "laugh", "neutral", "pleading", "pout", "proud", "relieved", "serious", "shut_eyes", "shy", "sip", "sleepy", "sly", "smirk", "startled", "sulky", "surprised", "tearful", "teasing", "thinking", "tired", "touched", "wink", "wink_right", "worried", "yawn"],
+  "looks": ["user", "work", "keys", "tasks", "away", "window", "note", "up", "phone", "ahead"],
+  "shots": ["seat", "close", "eyes", "profile", "wide", "desk", "window", "low"],
+  "stamps": ["focus", "check", "pen", "game", "heart", "flower", "rain", "sun", "star", "tree", "candy", "leaf", "snow", "exam", "cup"]
+}

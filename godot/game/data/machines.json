@@ -1,0 +1,228 @@
+{
+ "controls": {
+  "label": "집중 중 버튼",
+  "initial": "asleep",
+  "table": {
+   "awake": {
+    "label": "보임",
+    "after": {
+     "time": 2.8,
+     "to": "asleep"
+    }
+   },
+   "asleep": {
+    "label": "숨음",
+    "on": {
+     "WAKE": "awake"
+    }
+   }
+  }
+ },
+ "flow": {
+  "label": "진행",
+  "initial": "free",
+  "table": {
+   "free": {
+    "label": "말 걸 수 있음",
+    "on": {
+     "SCENE": "scene",
+     "REPLY": "reply"
+    }
+   },
+   "scene": {
+    "label": "이야기 중",
+    "on": {
+     "FREE": "free",
+     "REPLY": "reply",
+     "SCENE": "scene"
+    }
+   },
+   "reply": {
+    "label": "대답 준비 중",
+    "on": {
+     "FREE": "free",
+     "SCENE": "scene",
+     "REPLY": "reply"
+    }
+   }
+  }
+ },
+ "mic": {
+  "label": "음성 대화",
+  "initial": "off",
+  "table": {
+   "off": {
+    "label": "꺼짐",
+    "on": {
+     "OPEN": "ready"
+    }
+   },
+   "ready": {
+    "label": "하린의 말이 끝나길 기다림",
+    "on": {
+     "HEAR": "listening",
+     "CLOSE": "off"
+    }
+   },
+   "listening": {
+    "label": "듣는 중",
+    "on": {
+     "HEARD": "ready",
+     "CLOSE": "off"
+    }
+   }
+  }
+ },
+ "session": {
+  "label": "집중과 휴식",
+  "initial": "idle",
+  "table": {
+   "idle": {
+    "label": "시작 전",
+    "on": {
+     "START": "focus"
+    }
+   },
+   "focus": {
+    "label": "집중",
+    "on": {
+     "ARM": "quitting",
+     "DONE": "wrapup"
+    }
+   },
+   "quitting": {
+    "label": "종료 확인",
+    "on": {
+     "QUIT": "idle",
+     "DONE": "wrapup"
+    },
+    "after": {
+     "time": 4,
+     "to": "focus"
+    }
+   },
+   "wrapup": {
+    "label": "끝난 뒤 이야기",
+    "on": {
+     "START": "focus",
+     "SETTLED": "rest",
+     "END": "idle"
+    }
+   },
+   "rest": {
+    "label": "휴식",
+    "on": {
+     "START": "focus",
+     "END": "idle"
+    }
+   }
+  }
+ },
+ "talk": {
+  "label": "대화창",
+  "initial": "quiet",
+  "table": {
+   "quiet": {
+    "label": "조용함",
+    "on": {
+     "THINK": "thinking",
+     "SPEAK": "speaking",
+     "ASK": "choosing"
+    }
+   },
+   "thinking": {
+    "label": "생각 중",
+    "on": {
+     "SPEAK": "speaking",
+     "CLOSE": "quiet"
+    }
+   },
+   "speaking": {
+    "label": "말하는 중",
+    "on": {
+     "SAID": "waiting",
+     "SPEAK": "speaking",
+     "THINK": "thinking",
+     "CLOSE": "quiet"
+    }
+   },
+   "waiting": {
+    "label": "넘기기 기다림",
+    "on": {
+     "SPEAK": "speaking",
+     "THINK": "thinking",
+     "ASK": "choosing",
+     "CLOSE": "quiet"
+    }
+   },
+   "choosing": {
+    "label": "대답 고르는 중",
+    "on": {
+     "PICK": "waiting",
+     "SPEAK": "speaking",
+     "THINK": "thinking",
+     "CLOSE": "quiet"
+    }
+   }
+  }
+ },
+ "view": {
+  "label": "보는 곳",
+  "initial": "seat",
+  "table": {
+   "seat": {
+    "label": "옆자리",
+    "on": {
+     "LOOK": "monitor",
+     "HIDE": "bare"
+    }
+   },
+   "monitor": {
+    "label": "내 모니터",
+    "on": {
+     "BACK": "seat"
+    }
+   },
+   "bare": {
+    "label": "전체 화면",
+    "on": {
+     "SHOW": "seat"
+    }
+   }
+  }
+ },
+ "voice": {
+  "label": "하린 목소리",
+  "initial": "off",
+  "table": {
+   "off": {
+    "label": "꺼짐",
+    "on": {
+     "OPEN": "loading"
+    }
+   },
+   "loading": {
+    "label": "불러오는 중",
+    "on": {
+     "READY": "ready",
+     "CLOSE": "off"
+    }
+   },
+   "ready": {
+    "label": "말할 수 있음",
+    "on": {
+     "SPEAK": "speaking",
+     "CLOSE": "off"
+    }
+   },
+   "speaking": {
+    "label": "말하는 중",
+    "on": {
+     "SAID": "ready",
+     "SPEAK": "speaking",
+     "CLOSE": "off"
+    }
+   }
+  }
+ }
+}

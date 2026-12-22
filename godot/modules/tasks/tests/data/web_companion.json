@@ -1,0 +1,23 @@
+{
+  "rev": 7,
+  "data": {
+    "version": 1,
+    "place": "office",
+    "affection": 40,
+    "sessions": [
+      { "id": "s1", "day": "2026-12-14", "ended": 1797210000000, "minutes": 25, "taskId": "t1" },
+      { "id": "s2", "day": "2026-12-15", "ended": 1797296400000, "minutes": 50, "taskId": "t1" },
+      { "id": "s3", "day": "2026-12-15", "ended": 1797300000000, "minutes": 10, "taskId": null }
+    ],
+    "tasks": [
+      { "id": "t1", "text": "분기 보고서", "by": "user", "created": 1797120000000, "done": null },
+      { "id": "t2", "text": "회의 자료 정리", "by": "harin", "created": 1797120001000, "done": null, "due": "2026-12-24", "at": "15:00" },
+      { "id": "t3", "text": "택배 보내기", "by": "user", "created": 1797120002000, "done": 1797206400000 },
+      { "id": "t4", "text": "날짜가 깨진 일", "by": "user", "created": 1797120003000, "done": null, "due": "2026-02-31", "at": "25:00" },
+      { "id": "t5", "text": "저녁 운동", "by": "user", "created": 1797120004000, "done": null, "at": "19:00", "mood": "나중 판에서 생긴 값" },
+      { "id": "", "text": "이름표 없음" },
+      { "id": "t7", "text": "   " },
+      null
+    ]
+  }
+}

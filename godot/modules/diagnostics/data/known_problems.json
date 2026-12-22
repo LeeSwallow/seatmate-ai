@@ -1,0 +1,131 @@
+{
+	"note": [
+		"다른 작업이 문서에 적어 둔 문제. source가 적혀 있던 문서다. 적는 방법은 docs/modules/diagnostics.md에 있다.",
+		"match의 칸이 모두 맞으면 그 문제다. *는 아무 글이나 뜻한다. match가 비어 있으면 앱이 스스로 알아챌 수 없는 문제다.",
+		"hint가 true면 '그럴 수도 있다'는 도움말이다. who가 user면 사용자에게도 보여 주고, maker면 만드는 사람만 본다."
+	],
+	"problems": [
+		{
+			"id": "llm-raon-tensors", "who": "user",
+			"match": { "code": "LLM.NO_MODEL", "kind": "tensors" },
+			"title": "Raon-1 mini 모델 파일을 손질해야 해요",
+			"cause": "이 모델에는 공식 llama.cpp가 모르는 텐서 5개(ffn_effort_steer)가 들어 있어서 열리지 않아요.",
+			"fix": "ai/llm/strip_raon_steering.py로 그 5개를 뺀 파일을 만들어 쓰세요. llama.cpp는 b12758 이후 판이어야 해요. 진짜 16GB 파일로는 아직 시험하지 않은 방법이에요.",
+			"source": "docs/research/llm.md"
+		},
+		{
+			"id": "llm-old-program", "who": "user",
+			"match": { "code": "LLM.NO_MODEL", "kind": "architecture" },
+			"title": "llama.cpp가 이 모델보다 오래된 판이에요",
+			"cause": "대화 프로그램이 이 모델의 구조를 몰라요. b11873은 Gemma 4는 열지만 Raon-1 mini는 열지 못해요.",
+			"fix": "llama.cpp를 b13598로 바꾸세요. 세 후보 모델을 모두 열 수 있는 판으로 권한 것이에요.",
+			"source": "docs/research/llm.md"
+		},
+		{
+			"id": "llm-memory", "who": "user", "hint": true,
+			"match": { "code": "LLM.MEMORY" },
+			"title": "",
+			"cause": "Gemma 4 12B는 그래픽 메모리를 8GB쯤 쓰고, 26B는 모두 올리면 들어가지 않아요. --swa-full을 켜면 캐시가 2GB쯤 더 늘어요.",
+			"fix": "12B를 쓰거나, 26B라면 --n-cpu-moe를 14~20 사이로 맞추고(시작은 17), --swa-full은 빼세요. 숫자는 파일로 계산한 값이에요.",
+			"source": "docs/research/llm.md"
+		},
+		{
+			"id": "llm-slow-reply", "who": "user", "hint": true,
+			"match": { "code": "LLM.BAD_REPLY", "reason": "*slow*" },
+			"title": "",
+			"cause": "앞 대화를 읽어 둔 캐시가 쓰이지 않으면 매번 처음부터 다시 읽어서 늦어요. llama.cpp의 저장점 간격이 8,192토큰이라 우리 대화에서는 저장점이 안 생길 수 있어요.",
+			"fix": "--checkpoint-min-step을 작게 주고 응답의 timings에서 캐시가 쓰였는지 보세요. 여러 낱말을 미리 짐작하는 기능(MTP)을 켰다면 캐시는 q8_0이 아니라 F16으로 두세요.",
+			"source": "docs/research/llm.md"
+		},
+		{
+			"id": "llm-timeout", "who": "user", "hint": true,
+			"match": { "code": "LLM.BAD_REPLY", "reason": "*timeout*" },
+			"title": "",
+			"cause": "모델 일부를 램에 두면 글을 읽는 속도가 크게 떨어져요. 캐시가 없으면 첫 대답까지 7초쯤 걸릴 수 있어요.",
+			"fix": "그래픽 메모리에 모두 올라가는 12B로 바꾸거나 --n-cpu-moe를 줄여 보세요.",
+			"source": "docs/research/llm.md"
+		},
+		{
+			"id": "voice-memory", "who": "user", "hint": true,
+			"match": { "code": "VOICE.MEMORY" },
+			"title": "",
+			"cause": "VoxCPM2 원본은 8GB를 넘게 써요. 대화 모델과 화면까지 켜면 16GB가 거의 차요.",
+			"fix": "Q8 파일을 쓰고 voxcpm2.audiovae_tile_frames를 128로 두세요. 그래도 넘으면 더 작은 Ming-3.0-tts 0.5B로 바꾸세요.",
+			"source": "docs/research/voice.md"
+		},
+		{
+			"id": "voice-korean-analyzer", "who": "user",
+			"match": { "code": "VOICE.NO_PROGRAM", "kind": "analyzer" },
+			"title": "목소리의 한국어 분석기가 빠져 있어요",
+			"cause": "GPT-SoVITS는 윈도우에서 eunjeon을 찾는데, 이것은 Python 3.6까지만 깔려요.",
+			"fix": "python-mecab-ko를 깔고 eunjeon/__init__.py가 든 폴더로 이어 주세요. 설치 폴더는 한글과 빈칸이 없는 짧은 곳이어야 해요. 아직 돌려 보지 않은 방법이에요.",
+			"source": "docs/research/voice.md"
+		},
+		{
+			"id": "voice-noise", "who": "user", "hint": true,
+			"match": { "code": "VOICE.BAD_REPLY" },
+			"title": "",
+			"cause": "VoxCPM2는 쇳소리나 방 울림이 섞이거나, 아주 짧은 말이 ‘하.’처럼 무너질 때가 있어요. 소리를 이어 보내는 동안에는 망친 것을 스스로 다시 만들지 못해요.",
+			"fix": "참고 음성을 하나로 고정하고, 짧은 말은 이어 보내지 말고 통째로 만드세요. 자주 쓰는 대사는 미리 만들어 두는 것이 가장 안전해요.",
+			"source": "docs/research/voice.md"
+		},
+		{
+			"id": "screen-4k-blur", "who": "user", "hint": true,
+			"match": { "code": "PERF.SLOW" },
+			"title": "",
+			"cause": "4K 화면에서 배경 흐림을 ‘보통’으로 두면 그것만으로 한 장에 10ms쯤 써요. ‘낮음’은 3ms쯤이에요.",
+			"fix": "배경 흐림을 ‘낮음’으로 두거나 그리는 크기를 줄여 보세요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "gpu-reflection-probe", "who": "maker", "hint": true,
+			"match": { "code": "GPU.LOW" },
+			"title": "",
+			"cause": "방에 ReflectionProbe를 기본값 그대로 넣으면 그래픽 메모리를 517MB 더 써요.",
+			"fix": "반사 칸을 4개로 줄이면 28MB만 써요. 책상 반사는 거울 카메라로 하는 편이 나아요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "ime-window-place", "who": "user", "match": {},
+			"title": "태블릿 화면에서 한글 입력기 창이 엉뚱한 곳에 떠요",
+			"cause": "3D 화면 위의 글칸은 엔진이 입력기 창의 자리를 잘못 알려요(Godot 이슈 103555).",
+			"fix": "앱이 자리를 직접 알려 주게 해 두었어요. 그래도 어긋나면 태블릿에 다가간 화면에서 쓰세요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "ime-enter-lost", "who": "user", "match": {},
+			"title": "한글을 조합하는 중에 엔터나 방향키가 안 먹을 수 있어요",
+			"cause": "맥에서 알려진 문제예요(Godot 이슈 123780). 윈도우에서도 그런지는 아직 확인하지 못했어요.",
+			"fix": "tools/godot/ime-check.cmd를 한 번 실행해 확인해 주세요. 급할 때는 한 글자를 더 쳐서 조합을 끝낸 뒤 엔터를 누르세요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "tablet-far-text", "who": "user", "match": {},
+			"title": "태블릿이 멀거나 비스듬하면 글자가 부서져 보여요",
+			"cause": "3D 화면에 붙인 그림에는 작게 볼 때 쓰는 중간 크기 그림(밉맵)이 없어요.",
+			"fix": "긴 글은 태블릿에 다가간 화면에서 읽고 쓰세요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "ime-overwrites", "who": "maker", "match": {}, "state": "solved", "solved_version": "",
+			"title": "한글을 치면 새 글자가 앞 글자를 덮어써요",
+			"cause": "Godot 4.7.2의 윈도우 입력기 문제예요(이슈 123269).",
+			"fix": "4.7.3과 4.8에서 고쳤어요. 4.7.2로 돌아가지 마세요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "vrm-at-runtime", "who": "maker", "match": {},
+			"title": "앱을 켠 채로 새 VRM 캐릭터를 읽으면 모양이 틀어질 수 있어요",
+			"cause": "godot-vrm에 그런 보고가 있어요(이슈 157). 1.0 모델은 만화풍 그늘 값도 틀리게 들어와요(이슈 156).",
+			"fix": "캐릭터는 미리 가져와 .scn이나 .pck으로 나눠 주세요. 그늘 값은 Wardrobe._shading처럼 바꿔 넣으세요.",
+			"source": "docs/port-map.md"
+		},
+		{
+			"id": "vrm-addon-update", "who": "maker", "match": {},
+			"title": "godot-vrm을 새로 받으면 책상에 다리가 비쳐요",
+			"cause": "mtoon_common.gdshaderinc에 더해 둔 SEATMATE_DESK 부분이 지워져요.",
+			"fix": "새로 받은 뒤 그 부분을 다시 넣으세요.",
+			"source": "docs/port-map.md"
+		}
+	]
+}

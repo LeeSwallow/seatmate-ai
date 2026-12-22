@@ -1,0 +1,22 @@
+{
+  "_": "집중이 끝난 뒤 방금 한 일이 끝났는지 묻는다. 웹 버전 src/app/storyteller.ts의 askAbout을 옮긴 것이다.",
+  "place": "office",
+  "events": [
+    {
+      "id": "task-check-3", "type": "ambient", "trigger": "taskCheck", "when": { "task": true, "level": 3 },
+      "beats": [{ "emotion": "neutral", "text": "\"{task}\", 이건 다 끝났어?", "look": "tasks" }],
+      "choices": [
+        { "text": "응, 다 끝냈어", "emotion": "happy", "reply": "오, 잘했다. 목록에도 체크해 둘게.", "affection": 2, "effects": [{ "type": "command", "command": "todo_done" }] },
+        { "text": "아직 남았어", "emotion": "neutral", "reply": "그래, 좀 쉬고 이어서 하자.", "affection": 0 }
+      ]
+    },
+    {
+      "id": "task-check", "type": "ambient", "trigger": "taskCheck", "when": { "task": true },
+      "beats": [{ "emotion": "neutral", "text": "\"{task}\", 이건 다 끝났어요?", "look": "tasks" }],
+      "choices": [
+        { "text": "네, 다 끝냈어요", "emotion": "happy", "reply": "오, 잘됐네요. 목록에도 체크해 둘게요.", "affection": 2, "effects": [{ "type": "command", "command": "todo_done" }] },
+        { "text": "아직 남았어요", "emotion": "neutral", "reply": "네, 좀 쉬고 이어서 해요.", "affection": 0 }
+      ]
+    }
+  ]
+}

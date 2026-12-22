@@ -1,0 +1,142 @@
+{
+ "neutral": {
+  "face": {},
+  "mark": ""
+ },
+ "smirk": {
+  "face": {
+   "smirk": 1
+  },
+  "tilt": 0.16,
+  "lean": 0.1,
+  "mark": "♪"
+ },
+ "happy": {
+  "face": {
+   "soft": 1
+  },
+  "blush": 0.25,
+  "tilt": 0.08,
+  "mark": "♥"
+ },
+ "laugh": {
+  "face": {
+   "happy": 0.85
+  },
+  "blush": 0.2,
+  "nod": 0.12,
+  "lean": 0.05,
+  "mark": "ㅋㅋ"
+ },
+ "pout": {
+  "face": {
+   "pout": 1
+  },
+  "tilt": -0.12,
+  "away": 0.5,
+  "mark": "흥"
+ },
+ "surprised": {
+  "face": {
+   "surprised": 0.8
+  },
+  "lean": -0.1,
+  "mark": "!"
+ },
+ "flustered": {
+  "face": {
+   "surprised": 0.35,
+   "sad": 0.3
+  },
+  "blush": 0.9,
+  "lean": -0.08,
+  "away": 0.7,
+  "mark": "?!"
+ },
+ "shy": {
+  "face": {
+   "soft": 0.7,
+   "sad": 0.2
+  },
+  "blush": 1,
+  "nod": 0.16,
+  "tilt": -0.1,
+  "away": 0.8,
+  "mark": "///"
+ },
+ "serious": {
+  "face": {
+   "angry": 0.12
+  },
+  "lean": 0.08,
+  "mark": ""
+ },
+ "sleepy": {
+  "face": {
+   "relaxed": 0.5,
+   "blink": 0.45
+  },
+  "nod": 0.18,
+  "tilt": 0.2,
+  "mark": "zZ"
+ },
+ "sulky": {
+  "face": {
+   "sad": 0.6,
+   "pout": 0.35
+  },
+  "blush": 0.15,
+  "nod": 0.26,
+  "tilt": -0.14,
+  "away": 0.6,
+  "mark": "..."
+ },
+ "proud": {
+  "face": {
+   "grin": 1
+  },
+  "blush": 0.15,
+  "nod": -0.16,
+  "tilt": 0.06,
+  "lean": -0.05,
+  "mark": "흥흥"
+ },
+ "huffy": {
+  "face": {
+   "angry": 0.4,
+   "pout": 0.65
+  },
+  "blush": 1,
+  "nod": -0.04,
+  "tilt": -0.08,
+  "lean": -0.06,
+  "away": 0.3,
+  "mark": "///!"
+ },
+ "firm": {
+  "face": {
+   "angry": 0.5,
+   "sad": 0.15
+  },
+  "lean": -0.16,
+  "nod": -0.03,
+  "mark": ""
+ },
+ "curious": {
+  "face": {
+   "surprised": 0.2
+  },
+  "tilt": 0.3,
+  "lean": 0.1,
+  "mark": "?"
+ },
+ "touched": {
+  "face": {
+   "soft": 0.75,
+   "sad": 0.35
+  },
+  "blush": 0.7,
+  "tilt": 0.06,
+  "mark": ""
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "APART": 0.075,
+ "BLINK": {
+  "open": [
+   1.5,
+   5
+  ],
+  "shut": 0.16
+ },
+ "BREATH": {
+  "speed": 1.5,
+  "chest": 0.006,
+  "shoulder": 0.012
+ },
+ "DESK_REST": {
+  "wrist": 0.016,
+  "tip": 0.008,
+  "edge": [
+   0.03,
+   0.11
+  ]
+ },
+ "DRIFT": {
+  "nod": 0.008,
+  "turn": 0.006
+ },
+ "FADE": {
+  "face": 8,
+  "startle": 18,
+  "sleepy": 6,
+  "blush": 2.5,
+  "mouth": 20
+ },
+ "FOLLOW": {
+  "head": 0.12,
+  "body": 0.25,
+  "chair": 0.35,
+  "eye": 28
+ },
+ "FRAME": 0.03225806451612903,
+ "GAZE": {
+  "meet": [
+   3.5,
+   7.5
+  ],
+  "drift": [
+   0.6,
+   1.5
+  ],
+  "untilGlance": [
+   180,
+   300
+  ],
+  "glance": 1.3,
+  "caught": 2.2
+ },
+ "PET": {
+  "nod": 0.1,
+  "tilt": 0.16,
+  "blush": 0.4,
+  "stroke": 0.03,
+  "strokes": 3,
+  "reach": 0.07
+ },
+ "SPEED": {
+  "turn": 6.5,
+  "body": 4.5,
+  "chair": 3.2,
+  "tilt": 7,
+  "nod": 7,
+  "lean": 6,
+  "arm": 8,
+  "clip": 13,
+  "reach": 14
+ },
+ "TALK": {
+  "open": 0.2,
+  "swing": 0.35
+ },
+ "TOUCH": {
+  "range": [
+   -0.6,
+   0.9
+  ],
+  "follow": 0.45,
+  "tip": 0.8,
+  "skin": 0.006,
+  "speed": 30,
+  "lift": 0.013
+ },
+ "TYPE": {
+  "burst": [
+   0.6,
+   1.9
+  ],
+  "gap": [
+   0.25,
+   0.85
+  ],
+  "read": [
+   2,
+   4.5
+  ],
+  "readChance": 0.2,
+  "key": [
+   0.085,
+   0.185
+  ],
+  "press": 0.16,
+  "reach": 0.03,
+  "scan": 0.16,
+  "fingers": [
+   0.4,
+   0.3,
+   0.2,
+   0.1
+  ]
+ }
+}

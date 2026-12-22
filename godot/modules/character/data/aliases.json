@@ -1,0 +1,13 @@
+{
+  "sleep_desk": "desk_nap",
+  "nap": "desk_nap",
+  "doze": "nod_off",
+  "write": "sit_write",
+  "read": "read_along",
+  "type": "sit_type",
+  "phone": "phone_check",
+  "window": "look_window",
+  "bye": "bye_wave",
+  "drink": "sip",
+  "stand": "stand_idle"
+}

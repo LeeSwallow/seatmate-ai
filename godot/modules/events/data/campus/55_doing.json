@@ -1,0 +1,117 @@
+{
+  "_": "한 일에 대한 반응과, 졸기, 기지개 같은 생활 모습. 새로 쓴 것이다. 쉬는 중이나 조용할 때만 나온다.",
+  "place": "campus",
+  "events": [
+    {
+      "id": "all-cleared", "type": "special", "trigger": "taskDone", "priority": 5, "when": { "tasks_today": 2, "not": { "tasks_open": 1 } },
+      "beats": [{ "emotion": "surprised", "text": "오늘 거 다 지웠네? 그럼 이제 뭐 해?", "look": "tasks" }],
+      "choices": [
+        { "text": "좀 쉬려고", "emotion": "happy", "reply": "그래, 쉬어. 음료수 마실래?", "affection": 2 },
+        { "text": "네 논문 구경할래", "emotion": "flustered", "reply": "아니, 그건 안 돼. 아직 세 줄이야.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "three-done", "type": "special", "trigger": "taskDone", "when": { "tasks_today": 3 },
+      "variants": [
+        { "emotion": "surprised", "text": "오늘 벌써 세 개나 끝냈어? 나 아직 제목도 못 정했는데." },
+        { "emotion": "proud", "text": "세 개 넘게 지웠네. 옆에서 보는 내가 다 시원하다." }
+      ]
+    },
+    {
+      "id": "task-done", "type": "ambient", "trigger": "taskDone",
+      "variants": [
+        { "emotion": "happy", "text": "오, 하나 끝났다." },
+        { "emotion": "happy", "text": "체크했네. 잘했어.", "motion": "thumbs_up" },
+        { "emotion": "smirk", "text": "하나 지웠다. 기분 좋지?" }
+      ]
+    },
+    {
+      "id": "three-in-row", "type": "special", "trigger": "complete", "cooldown_days": 14, "when": { "streak": 3, "days": 3 },
+      "beats": [
+        { "emotion": "happy", "text": "우리 어제도 그제도 여기 있었네.", "look": "user" },
+        { "emotion": "shy", "text": "덕분에 나도 조금씩 쓰고 있어. 진짜 조금씩.", "look": "away" }
+      ]
+    },
+    {
+      "id": "game-doodle", "type": "special", "trigger": "minigame", "priority": 3, "cooldown_days": 7, "when": { "game": { "id": "doodle" }, "level": 2 },
+      "beats": [{ "emotion": "shy", "text": "아까 그 그림, 내 공책 귀퉁이에 따라 그려도 돼?", "look": "user" }],
+      "choices": [
+        { "text": "잘 그린 걸로 해 줘", "emotion": "laugh", "reply": "제일 이상한 걸로 할 건데? 그게 제일 웃겼어.", "affection": 1 },
+        { "text": "그럼 너도 하나 그려 줘", "emotion": "flustered", "reply": "나? 나는 화분밖에 못 그려. ...안경 쓴 화분.", "affection": 1 }
+      ]
+    },
+    {
+      "id": "game-great", "type": "ambient", "trigger": "minigame", "priority": 2, "when": { "game": { "outcome": "great" } },
+      "variants": [
+        { "emotion": "surprised", "text": "와, 뭐야. 너 이거 왜 이렇게 잘해?" },
+        { "emotion": "laugh", "text": "나 옆에서 보다가 박수 칠 뻔했어.", "motion": "clap" },
+        { "emotion": "pout", "text": "나도 해 볼래. 아니다, 너 다음에 하면 비교되잖아." }
+      ]
+    },
+    {
+      "id": "game-cans", "type": "ambient", "trigger": "minigame", "priority": 1, "when": { "game": { "id": "cans" } },
+      "variants": [
+        { "emotion": "surprised", "text": "아까 흔들릴 때 나 소리 지를 뻔했어." },
+        { "emotion": "smirk", "text": "저거 다 마시면 우리 오늘 잠 못 자." }
+      ]
+    },
+    {
+      "id": "game-refs", "type": "ambient", "trigger": "minigame", "priority": 1, "when": { "game": { "id": "refs" } },
+      "variants": [
+        { "emotion": "smirk", "text": "내 참고문헌도 정리해 줄래? 농담이야. 반은." },
+        { "emotion": "sleepy", "text": "제목만 읽었는데 벌써 졸리다. 너 대단해." }
+      ]
+    },
+    {
+      "id": "game-sill", "type": "ambient", "trigger": "minigame", "priority": 1, "when": { "game": { "id": "sill" } },
+      "variants": [
+        { "emotion": "proud", "text": "교수님은 안 옮겼어. 허락을 못 받았거든." },
+        { "emotion": "curious", "text": "나 물건 옮겨 놓는 거 재밌는데? 다음엔 더 어렵게 할래." }
+      ]
+    },
+    {
+      "id": "game-any", "type": "ambient", "trigger": "minigame",
+      "variants": [
+        { "emotion": "happy", "text": "머리 좀 식었다. 조금 더 쉬다가 하자." },
+        { "emotion": "happy", "text": "재밌었다. 다음엔 내가 고를래." }
+      ]
+    },
+    {
+      "id": "doze-off", "type": "special", "trigger": ["silence", "idle"], "cooldown_days": 2, "when": { "time": ["day", "night"], "days": 2, "chance": 0.5 },
+      "beats": [
+        { "emotion": "sleepy", "expression": "doze", "motion": "doze", "seconds": 6 },
+        { "emotion": "surprised", "text": "...나 안 잤어. 눈만 감고 있었어.", "look": "user" }
+      ],
+      "choices": [
+        { "text": "고개 떨어지던데?", "emotion": "flustered", "reply": "봤어? 봤으면 좀 깨우지.", "affection": 1 },
+        { "text": "조금 더 자", "emotion": "sleepy", "reply": "그럼 딱 오 분만. 오 분 뒤에 깨워 줘.", "affection": 1 }
+      ]
+    },
+    {
+      "id": "desk-nap", "type": "story", "trigger": ["silence", "idle"], "when": { "level": 3, "days": 5, "time": "night" },
+      "beats": [
+        { "emotion": "sleepy", "expression": "shut_eyes", "motion": "sleep_desk", "seconds": 6 },
+        { "emotion": "sleepy", "text": "하린이 팔을 베고 엎드려 있다. 공책은 펼쳐진 그대로다.", "who": "me", "shot": "desk" },
+        { "emotion": "sleepy", "text": "...몇 시야? 나 얼마나 잤어?", "before": 0.8, "look": "user", "shot": "low" }
+      ],
+      "choices": [
+        { "text": "오 분밖에 안 지났어", "emotion": "happy", "reply": "다행이다. 꿈에서 논문 다 썼는데. 아깝다.", "affection": 3 },
+        { "text": "담요라도 줄까?", "emotion": "shy", "reply": "...그런 말 하면 나 진짜 계속 잔다.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "big-stretch", "type": "special", "trigger": ["silence", "breakEnd"], "cooldown_days": 1, "when": { "today": 2 },
+      "variants": [
+        { "emotion": "happy", "text": "아, 어깨 굳었다. 너도 한번 쭉 펴 봐.", "motion": "stretch" },
+        { "emotion": "neutral", "text": "일어나서 물 한 잔만 마시고 오자. 나 다리 저려.", "motion": "stretch" }
+      ]
+    },
+    {
+      "id": "caught-yawn", "type": "special", "trigger": ["silence", "arrive"], "cooldown_days": 3, "when": { "time": "morning", "days": 3, "chance": 0.6 },
+      "beats": [
+        { "emotion": "sleepy", "expression": "yawn", "seconds": 2.5 },
+        { "emotion": "flustered", "text": "...봤어? 못 본 걸로 해.", "look": "away" }
+      ]
+    }
+  ]
+}

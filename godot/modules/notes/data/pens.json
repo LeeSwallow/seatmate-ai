@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "pens": [
+    { "id": "ballpoint", "tool": 0, "name": "볼펜", "widths": [3, 4.5, 7], "thin": 0.82, "gain": 0.3, "curve": 1.0, "speed": 0.0, "taper": 0, "alpha": 1.0, "alpha_gain": 0.0, "tilt": 0.0 },
+    { "id": "fountain", "tool": 1, "name": "만년필", "widths": [4, 6.5, 10], "thin": 0.28, "gain": 1.0, "curve": 0.8, "speed": 0.55, "taper": 14, "alpha": 1.0, "alpha_gain": 0.0, "tilt": 0.0 },
+    { "id": "pencil", "tool": 2, "name": "연필", "widths": [4, 6, 12], "thin": 0.7, "gain": 0.45, "curve": 1.0, "speed": 0.2, "taper": 0, "alpha": 0.42, "alpha_gain": 0.5, "tilt": 2.4 },
+    { "id": "marker", "tool": 3, "name": "형광펜", "widths": [32, 48, 70], "thin": 1.0, "gain": 0.0, "curve": 1.0, "speed": 0.0, "taper": 0, "alpha": 0.62, "alpha_gain": 0.0, "tilt": 0.0 }
+  ],
+  "ink_colors": ["#1d2430", "#1f4fb0", "#b3261e", "#1f7a4d", "#7a3fa0", "#9a5b00"],
+  "marker_colors": ["#ffe45c", "#a6ec8f", "#8fd8ff", "#ffb3cf", "#ffc27a", "#d3c2ff"]
+}

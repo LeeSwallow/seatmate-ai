@@ -1,0 +1,398 @@
+{
+ "aircon": {
+  "set": "fixtures",
+  "triangles": [
+   84,
+   42
+  ],
+  "collision": []
+ },
+ "backpack": {
+  "set": "library",
+  "triangles": [
+   1154,
+   458
+  ],
+  "collision": []
+ },
+ "bin": {
+  "set": "fixtures",
+  "triangles": [
+   84,
+   50
+  ],
+  "collision": []
+ },
+ "blind_rail": {
+  "set": "fixtures",
+  "triangles": [
+   40
+  ],
+  "collision": []
+ },
+ "blind_slat": {
+  "set": "fixtures",
+  "triangles": [
+   72
+  ],
+  "collision": []
+ },
+ "board": {
+  "set": "fixtures",
+  "triangles": [
+   1376,
+   474
+  ],
+  "collision": []
+ },
+ "chair": {
+  "set": "seating",
+  "triangles": [
+   1988,
+   724
+  ],
+  "collision": [
+   {
+    "size": [
+     0.44,
+     0.04,
+     0.43
+    ],
+    "at": [
+     0,
+     0.43,
+     -0.015
+    ]
+   },
+   {
+    "size": [
+     0.42,
+     0.34,
+     0.05
+    ],
+    "at": [
+     0,
+     0.79,
+     -0.26
+    ]
+   }
+  ]
+ },
+ "clock": {
+  "set": "fixtures",
+  "triangles": [
+   280
+  ],
+  "collision": []
+ },
+ "clock_hour": {
+  "set": "fixtures",
+  "triangles": [
+   42
+  ],
+  "collision": []
+ },
+ "clock_minute": {
+  "set": "fixtures",
+  "triangles": [
+   118
+  ],
+  "collision": []
+ },
+ "coat": {
+  "set": "library",
+  "triangles": [
+   1400,
+   538
+  ],
+  "collision": []
+ },
+ "coat_chair": {
+  "set": "library",
+  "triangles": [
+   1176,
+   528
+  ],
+  "collision": []
+ },
+ "door": {
+  "set": "fixtures",
+  "triangles": [
+   416,
+   174
+  ],
+  "collision": [
+   {
+    "size": [
+     0.97,
+     2.1,
+     0.1
+    ],
+    "at": [
+     0,
+     1.05,
+     0
+    ]
+   }
+  ]
+ },
+ "draft": {
+  "set": "library",
+  "triangles": [
+   130
+  ],
+  "collision": []
+ },
+ "fan_coil": {
+  "set": "fixtures",
+  "triangles": [
+   78,
+   46
+  ],
+  "collision": [
+   {
+    "size": [
+     1.52,
+     0.6599999999999999,
+     0.205
+    ],
+    "at": [
+     0,
+     0.32999999999999996,
+     0
+    ]
+   }
+  ]
+ },
+ "files": {
+  "set": "library",
+  "triangles": [
+   40
+  ],
+  "collision": []
+ },
+ "hooks": {
+  "set": "fixtures",
+  "triangles": [
+   858,
+   514
+  ],
+  "collision": []
+ },
+ "journals": {
+  "set": "library",
+  "triangles": [
+   192
+  ],
+  "collision": []
+ },
+ "laptop": {
+  "set": "library",
+  "triangles": [
+   86
+  ],
+  "collision": []
+ },
+ "lectern": {
+  "set": "fixtures",
+  "triangles": [
+   650,
+   324
+  ],
+  "collision": [
+   {
+    "size": [
+     0.8,
+     0.96,
+     0.56
+    ],
+    "at": [
+     0,
+     0.48,
+     0
+    ]
+   }
+  ]
+ },
+ "library_books": {
+  "set": "library",
+  "triangles": [
+   126
+  ],
+  "collision": []
+ },
+ "low_shelf": {
+  "set": "library",
+  "triangles": [
+   378
+  ],
+  "collision": [
+   {
+    "size": [
+     1.27,
+     0.8,
+     0.3
+    ],
+    "at": [
+     0,
+     0.4,
+     0
+    ]
+   }
+  ]
+ },
+ "noticeboard": {
+  "set": "fixtures",
+  "triangles": [
+   170
+  ],
+  "collision": []
+ },
+ "novels": {
+  "set": "library",
+  "triangles": [
+   112
+  ],
+  "collision": []
+ },
+ "paper_cup": {
+  "set": "library",
+  "triangles": [
+   280
+  ],
+  "collision": []
+ },
+ "professor": {
+  "set": "library",
+  "triangles": [
+   1636,
+   818
+  ],
+  "collision": []
+ },
+ "projector": {
+  "set": "fixtures",
+  "triangles": [
+   492,
+   198
+  ],
+  "collision": []
+ },
+ "screen_bar": {
+  "set": "fixtures",
+  "triangles": [
+   180
+  ],
+  "collision": []
+ },
+ "screen_case": {
+  "set": "fixtures",
+  "triangles": [
+   220
+  ],
+  "collision": []
+ },
+ "sensor": {
+  "set": "fixtures",
+  "triangles": [
+   110
+  ],
+  "collision": []
+ },
+ "sill": {
+  "set": "fixtures",
+  "triangles": [
+   38
+  ],
+  "collision": []
+ },
+ "speaker": {
+  "set": "fixtures",
+  "triangles": [
+   88
+  ],
+  "collision": []
+ },
+ "table": {
+  "set": "seating",
+  "triangles": [
+   1800,
+   286
+  ],
+  "collision": [
+   {
+    "size": [
+     1.84,
+     0.03,
+     0.8
+    ],
+    "at": [
+     0,
+     0.73,
+     0
+    ]
+   },
+   {
+    "size": [
+     1.6400000000000001,
+     0.32,
+     0.03
+    ],
+    "at": [
+     0,
+     0.535,
+     0.345
+    ]
+   }
+  ]
+ },
+ "tall_shelf": {
+  "set": "library",
+  "triangles": [
+   434
+  ],
+  "collision": [
+   {
+    "size": [
+     0.88,
+     1.92,
+     0.31
+    ],
+    "at": [
+     0,
+     0.96,
+     0
+    ]
+   }
+  ]
+ },
+ "theses": {
+  "set": "library",
+  "triangles": [
+   128
+  ],
+  "collision": []
+ },
+ "tote": {
+  "set": "library",
+  "triangles": [
+   564,
+   282
+  ],
+  "collision": []
+ },
+ "wall_panel": {
+  "set": "fixtures",
+  "triangles": [
+   84
+  ],
+  "collision": []
+ },
+ "window_frame": {
+  "set": "fixtures",
+  "triangles": [
+   1640
+  ],
+  "collision": []
+ }
+}

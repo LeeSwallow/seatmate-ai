@@ -1,0 +1,52 @@
+{
+ "desk": 0.745,
+ "keyboard": {
+  "x": 0,
+  "z": 0.44,
+  "width": 0.36,
+  "depth": 0.125,
+  "height": 0.0195
+ },
+ "mouse": {
+  "x": -0.265,
+  "z": 0.42,
+  "width": 0.06,
+  "depth": 0.104,
+  "height": 0.032
+ },
+ "her_monitor": {
+  "x": 0,
+  "y": 1.02,
+  "z": 0.7,
+  "width": 0.5,
+  "height": 0.3125
+ },
+ "monitor": {
+  "x": -1.42,
+  "y": 1,
+  "z": 0.74,
+  "width": 0.56,
+  "height": 0.35,
+  "fill": 0.86
+ },
+ "surfaces": [
+  {
+   "x": 0,
+   "z": 0.44,
+   "width": 0.36,
+   "depth": 0.125,
+   "height": 0.0195,
+   "edge": 0.012,
+   "round": false
+  },
+  {
+   "x": -0.265,
+   "z": 0.42,
+   "width": 0.06,
+   "depth": 0.104,
+   "height": 0.032,
+   "edge": 0,
+   "round": true
+  }
+ ]
+}

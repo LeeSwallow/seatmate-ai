@@ -1,0 +1,13 @@
+{
+  "설명": "보는 곳. at은 자리 기준 위치(null이면 카메라), turn/nod/chair는 고개와 의자를 돌리는 정도(라디안). 새 줄을 넣으면 character.look의 target으로 쓸 수 있다",
+  "user": { "label": "나", "at": null, "turn": -0.68, "nod": 0, "chair": -0.55 },
+  "work": { "label": "하린의 화면", "at": [0, 0.99, 0.69], "turn": 0, "nod": 0.1, "chair": 0 },
+  "keys": { "label": "키보드", "at": [0, 0.76, 0.43], "turn": 0, "nod": 0.36, "chair": 0 },
+  "tasks": { "label": "내 할 일", "at": [-0.5, 1.1, 1.8], "turn": -0.15, "nod": 0, "chair": -0.3 },
+  "away": { "label": "피하기", "at": [-0.2, 0.8, 1.3], "turn": -0.2, "nod": 0.1, "chair": -0.45 },
+  "window": { "label": "창밖", "at": [2.2, 1.6, 0.7], "turn": 0.62, "nod": -0.05, "chair": 0.12 },
+  "note": { "label": "공책", "at": [-0.02, 0.76, 0.3], "turn": 0, "nod": 0.42, "chair": 0 },
+  "up": { "label": "생각하며 위로", "at": [-0.7, 1.95, 1.3], "turn": -0.3, "nod": -0.12, "chair": -0.4 },
+  "phone": { "label": "손에 든 폰", "at": [-0.06, 0.9, 0.3], "turn": -0.05, "nod": 0.3, "chair": 0 },
+  "ahead": { "label": "정면", "at": [0, 1.1, 2.0], "turn": 0, "nod": 0, "chair": 0 }
+}

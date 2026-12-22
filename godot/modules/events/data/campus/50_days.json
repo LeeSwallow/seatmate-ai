@@ -1,0 +1,170 @@
+{
+  "_": "달력에 적은 날, 날씨, 계절에 따라 나오는 것. 새로 쓴 것이다.",
+  "place": "campus",
+  "events": [
+    {
+      "id": "exam-eve", "type": "special", "trigger": ["arrive", "complete", "dayOpened"], "priority": 20,
+      "when": { "countdown": { "kind": "exam", "at_least": 1, "within": 1 } },
+      "beats": [
+        { "emotion": "curious", "text": "내일이 \"{countdown}\" 맞지? 달력에 적혀 있더라.", "look": "user" },
+        { "emotion": "happy", "text": "자, 딸기 사탕. 내일 들어가기 전에 먹어.", "look": "user" }
+      ],
+      "choices": [
+        { "text": "지금 먹으면 안 돼?", "emotion": "laugh", "reply": "안 돼. ...알았어, 하나 더 줄게. 이건 지금 먹어.", "affection": 2 },
+        { "text": "왜 네가 더 긴장했어?", "emotion": "flustered", "reply": "티 나? 네가 보는 시험인데 왜 내가 떨리지.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "exam-day", "type": "special", "trigger": ["arrive", "dayOpened"], "priority": 20,
+      "when": { "countdown": { "kind": "exam", "within": 0 } },
+      "beats": [{ "emotion": "serious", "text": "오늘이지? 펜이랑 학생증 챙겼어?", "look": "user" }],
+      "choices": [
+        { "text": "응, 다 챙겼어", "emotion": "happy", "reply": "그럼 됐어. 끝나면 와. 나 여기 있을게.", "affection": 2 },
+        { "text": "아, 펜", "emotion": "surprised", "reply": "내 거 가져가. 이거 진짜 잘 나와. 빌려주는 거야.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "exam-after", "type": "special", "trigger": ["arrive", "complete"], "priority": 18, "cooldown_days": 3,
+      "when": { "countdown": { "kind": "exam", "passed": 2 } },
+      "beats": [
+        { "emotion": "curious", "text": "시험 어땠어? 말하기 싫으면 안 해도 돼.", "look": "user" }
+      ],
+      "choices": [
+        { "text": "잘 본 것 같아", "emotion": "happy", "reply": "오, 다행이다. 나 어제부터 물어보고 싶었어.", "affection": 2 },
+        { "text": "망한 것 같아", "emotion": "neutral", "reply": "그럼 그 얘기는 그만하자. 저녁에 뭐 먹을지나 정해.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "deadline-near", "type": "special", "trigger": ["arrive", "dayOpened"], "priority": 15, "cooldown_days": 2,
+      "when": { "countdown": { "kind": "deadline", "at_least": 1, "within": 3 } },
+      "beats": [
+        { "emotion": "neutral", "text": "\"{countdown}\" 마감, 이제 며칠 안 남았지?", "look": "tasks" },
+        { "emotion": "sleepy", "text": "남 얘기할 때가 아니긴 해. 나도 논문 마감 있거든.", "look": "window" }
+      ],
+      "choices": [
+        { "text": "같이 조금씩 하자", "emotion": "happy", "reply": "좋아. 나 한 줄, 너 한 줄. ...너무 적나?", "affection": 2 },
+        { "text": "제목은 정했어?", "emotion": "pout", "reply": "그 얘긴 하지 말자. 우리 사이 좋았잖아.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "deadline-done", "type": "special", "trigger": ["arrive", "complete"], "priority": 14, "cooldown_days": 3,
+      "when": { "countdown": { "kind": "deadline", "passed": 1 } },
+      "variants": [
+        { "emotion": "happy", "text": "마감 지났네. 고생했어. 오늘은 좀 천천히 해.", "motion": "clap" },
+        { "emotion": "laugh", "text": "마감 끝난 사람 얼굴이 제일 부러워. 나도 빨리 그 얼굴 하고 싶다." }
+      ]
+    },
+    {
+      "id": "umbrella", "type": "story", "trigger": ["complete", "arrive"], "when": { "weather": "rain", "days": 2 },
+      "beats": [
+        { "emotion": "neutral", "text": "창문에 빗물이 흐른다. 하린이 가방을 두 번째 뒤진다.", "who": "me", "shot": "wide" },
+        { "emotion": "flustered", "text": "...나 우산 두고 왔나 봐.", "before": 0.6, "look": "away", "shot": "seat" },
+        { "emotion": "pout", "text": "나올 때는 안 왔단 말이야.", "look": "window" }
+      ],
+      "choices": [
+        { "text": "내 거 같이 쓰자", "emotion": "shy", "reply": "진짜? 그럼 역까지만. ...역까지 꽤 먼데 괜찮아?", "affection": 3 },
+        { "text": "그칠 때까지 공부하면 되겠네", "emotion": "laugh", "reply": "와, 비가 와도 그 생각을 하네. 알았어, 한 번 더 하자.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "rain-sound", "type": "special", "trigger": ["silence", "idle"], "when": { "weather": "rain" }, "cooldown_days": 1,
+      "variants": [
+        { "emotion": "sleepy", "text": "빗소리 좋다. 졸리긴 한데.", "look": "window" },
+        { "emotion": "surprised", "text": "비 오니까 복도 바닥 미끄럽더라. 나 아까 넘어질 뻔했어." }
+      ]
+    },
+    {
+      "id": "first-snow", "type": "special", "trigger": ["arrive", "complete", "silence"], "priority": 10, "cooldown_days": 200, "when": { "weather": "snow" },
+      "beats": [
+        { "emotion": "surprised", "text": "어, 눈 온다. 봤어?", "look": "window", "shot": "window" },
+        { "emotion": "happy", "text": "우리 딱 일 분만 보고 하자.", "look": "user", "shot": "seat" }
+      ],
+      "choices": [
+        { "text": "좋아, 일 분만", "emotion": "touched", "reply": "...일 분 지났는데, 조금만 더 봐도 되지?", "look": "window", "affection": 3 },
+        { "text": "눈사람 만들러 갈까?", "emotion": "laugh", "reply": "지금? 장갑도 없는데? ...진짜 갔다 올까?", "affection": 3 }
+      ]
+    },
+    {
+      "id": "cold-room", "type": "special", "trigger": ["arrive", "silence"], "cooldown_days": 4, "when": { "season": "winter", "time": ["morning", "night"] },
+      "variants": [
+        { "emotion": "sulky", "text": "난방 켜진 거 맞아? 나 발 시려." },
+        { "emotion": "sleepy", "text": "따뜻한 캔 하나 뽑아서 손에 쥐고 있었어. 아까워서 아직 안 땄어." }
+      ]
+    },
+    {
+      "id": "hot-day", "type": "special", "trigger": ["arrive", "silence"], "cooldown_days": 4, "when": { "season": "summer", "time": "day" },
+      "variants": [
+        { "emotion": "sleepy", "text": "밖에 진짜 덥다. 여기 에어컨 없었으면 나 오늘 안 왔어.", "motion": "slump" },
+        { "emotion": "happy", "text": "자판기에 차가운 거 다시 들어왔더라. 이따 하나 뽑자." }
+      ]
+    },
+    {
+      "id": "new-leaf", "type": "story", "trigger": "complete", "when": { "season": "spring", "days": 10, "seen": "plant-professor" },
+      "beats": [
+        { "emotion": "surprised", "text": "이리 와 봐. 교수님한테 새잎 났어.", "look": "window" },
+        { "emotion": "happy", "text": "화분 가운데에 손톱만 한 연두색 잎이 올라와 있다.", "who": "me", "shot": "window" },
+        { "emotion": "proud", "text": "내가 물 깜빡한 날도 버티신 거야. 대단하시지?", "look": "user", "shot": "seat" }
+      ],
+      "choices": [
+        { "text": "이제 나도 물 줄게", "emotion": "touched", "reply": "진짜? 그럼 화요일은 네가 해. 나 화요일에 맨날 까먹거든.", "affection": 3 },
+        { "text": "물은 제때 드려야지", "emotion": "pout", "reply": "알아, 안다고. 새잎 앞에서 혼내지 마.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "red-bean-again", "type": "story", "trigger": ["complete", "arrive"],
+      "when": { "season": ["autumn", "winter"], "choice": { "vending-machine": 0 }, "since": { "event": "vending-machine", "days": 3 } },
+      "beats": [
+        { "emotion": "proud", "text": "자, 단팥죽. 이번엔 버튼 제대로 누른 거야.", "look": "user" },
+        { "emotion": "shy", "text": "좋아한다고 했잖아. 자판기 지나갈 때마다 생각나. ...단팥죽이.", "look": "away", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "기억하고 있었네", "emotion": "shy", "reply": "그 정도는 기억하지. 옆자리인데.", "affection": 3 },
+        { "text": "너는 뭐 마셔?", "emotion": "laugh", "reply": "나? 레몬. 난 단팥죽은 진짜 못 먹겠어.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "dongji", "type": "special", "priority": 5, "trigger": ["arrive", "complete"], "repeat": "daily", "cooldown_days": 300, "when": { "date": "12-22" },
+      "calendar": { "title": "동지", "stamp": "cup" },
+      "beats": [
+        { "emotion": "curious", "text": "동지에는 팥죽 먹잖아. 자판기 단팥죽도 쳐 주나?", "look": "user" }
+      ],
+      "choices": [
+        { "text": "그건 반칙이지", "emotion": "laugh", "reply": "그치? 근데 여기서 진짜 팥죽을 어디서 구해. 오늘만 봐주자.", "affection": 2 },
+        { "text": "하나 뽑아 줄까?", "emotion": "pout", "reply": "나 단팥죽은 못 먹어. 말만 꺼낸 거야. ...레몬으로 뽑아 줘.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "exam-season", "type": "special", "priority": 5, "trigger": ["arrive", "complete"], "repeat": "daily", "cooldown_days": 100, "when": { "date": "01-20~02-05" },
+      "calendar": { "title": "시험 기간", "stamp": "exam" },
+      "variants": [{ "emotion": "surprised", "text": "시험 기간이라 도서관에 자리가 없대. 여기 우리 자리 있어서 다행이다." }]
+    },
+    {
+      "id": "valentine", "type": "special", "priority": 5, "trigger": ["arrive", "complete"], "when": { "date": "02-14", "level": 2 },
+      "calendar": { "title": "밸런타인데이", "stamp": "candy" },
+      "beats": [
+        { "emotion": "neutral", "text": "자, 초콜릿. 오늘 그런 날이잖아.", "look": "user" },
+        { "emotion": "flustered", "text": "빨리 받아. 들고 있는 거 민망하단 말이야.", "look": "away" }
+      ],
+      "choices": [
+        { "text": "이거 무슨 의미야?", "emotion": "flustered", "reply": "의리지, 의리. ...일단은.", "affection": 3 },
+        { "text": "고마워, 잘 먹을게", "emotion": "shy", "reply": "고르는 데 삼십 분 걸렸어. 맛없다고 하면 안 돼.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "tanabata", "type": "special", "priority": 5, "trigger": ["arrive", "complete"], "when": { "date": "07-07" },
+      "calendar": { "title": "칠석", "stamp": "star" },
+      "beats": [{ "emotion": "happy", "text": "정문에 대나무 세워 놨더라. 소원 적는 종이도 있어. 나 벌써 하나 걸었어.", "look": "window" }],
+      "choices": [
+        { "text": "뭐라고 적었어?", "emotion": "shy", "reply": "말하면 안 이루어진대. ...논문은 아니야.", "affection": 3 },
+        { "text": "난 졸업이라고 쓸래", "emotion": "laugh", "reply": "아, 그걸 까먹었네. 종이 한 장 더 받아 와야겠다.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "monday-morning", "type": "special", "trigger": "arrive", "cooldown_days": 6, "when": { "weekday": 1, "time": "morning" },
+      "variants": [
+        { "emotion": "sleepy", "text": "월요일은 왜 이렇게 빨리 와? 어제 일요일이었는데." },
+        { "emotion": "pout", "text": "월요일 1교시 만든 사람 누구야. 나 진짜 궁금해." }
+      ]
+    }
+  ]
+}

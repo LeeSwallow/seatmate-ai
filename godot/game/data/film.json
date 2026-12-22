@@ -1,0 +1,73 @@
+{
+ "film": {
+  "taps": 44,
+  "radius": 0.017,
+  "focus": {
+   "start": 1.35,
+   "range": 4.5
+  },
+  "bloom": {
+   "levels": 5,
+   "floor": 0.95,
+   "day": 0.05,
+   "night": 0.15
+  },
+  "grade": {
+   "saturation": 1.08,
+   "contrast": 0.3,
+   "vignette": {
+    "day": 0.3,
+    "night": 0.5
+   },
+   "grain": 0.012
+  }
+ },
+ "pace": {
+  "levels": [
+   {
+    "pixels": 1.5,
+    "gloss": 2
+   },
+   {
+    "pixels": 1.2,
+    "gloss": 3
+   },
+   {
+    "pixels": 1,
+    "gloss": 6
+   },
+   {
+    "pixels": 0.8,
+    "gloss": 0
+   }
+  ],
+  "slow": 0.041666666666666664,
+  "easy": 0.022222222222222223,
+  "down": 4,
+  "up": 45,
+  "away": 1
+ },
+ "ambience": {
+  "strength": 0.42,
+  "walls": 0.5,
+  "window": 2.2,
+  "lamp": 5,
+  "rest": 0.4
+ },
+ "gloss": {
+  "width": 900,
+  "strength": 0.85,
+  "flat": 0.05,
+  "graze": 0.75,
+  "blur": 2.2
+ },
+ "bulbs": {
+  "top": 1.74,
+  "sag": 0.12,
+  "perPane": 6,
+  "size": 0.0105,
+  "glow": 7,
+  "warm": "#ffb877",
+  "power": 0.55
+ }
+}

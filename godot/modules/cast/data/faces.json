@@ -1,0 +1,18 @@
+{
+  "설명": "표정. shapes는 얼굴 모양 이름(Fcl_ 뒤의 글자)과 세기, instead는 그 모양이 없는 모델에서 대신 쓸 VRM 표준 표정. 이름은 캐릭터 모듈의 표정 이름과 맞춘다. 새 표정은 한 줄을 더 적으면 된다",
+  "neutral": { "label": "평소", "shapes": {} },
+  "gentle_smile": { "label": "잔잔한 미소", "shapes": { "MTH_Fun": 0.42, "EYE_Joy": 0.10, "BRW_Joy": 0.2 }, "instead": { "happy": 0.2 } },
+  "happy": { "label": "기쁨", "shapes": { "MTH_Fun": 0.8, "BRW_Joy": 0.5, "EYE_Joy": 0.22 }, "instead": { "happy": 0.45 } },
+  "laugh": { "label": "웃음", "shapes": { "ALL_Joy": 0.85 }, "instead": { "happy": 0.85 } },
+  "teasing": { "label": "장난", "shapes": { "MTH_Fun": 0.65, "BRW_Surprised": 0.35, "EYE_Fun": 0.35 }, "instead": { "relaxed": 0.5 } },
+  "surprised": { "label": "놀람", "shapes": { "ALL_Surprised": 0.75 }, "instead": { "surprised": 0.75 }, "blink": 0.5 },
+  "curious": { "label": "궁금함", "shapes": { "BRW_Surprised": 0.35, "EYE_Surprised": 0.15, "MTH_Small": 0.2 }, "instead": { "surprised": 0.2 } },
+  "thinking": { "label": "생각", "shapes": { "BRW_Angry": 0.24, "MTH_Down": 0.28, "EYE_Fun": 0.12 }, "instead": { "angry": 0.12 } },
+  "concentrate": { "label": "집중", "shapes": { "BRW_Angry": 0.30, "EYE_Angry": 0.14, "MTH_Angry": 0.12 }, "instead": { "angry": 0.18 }, "blink": 0.7 },
+  "serious": { "label": "진지함", "shapes": { "ALL_Angry": 0.12 }, "instead": { "angry": 0.12 }, "blink": 0.8 },
+  "worried": { "label": "걱정", "shapes": { "BRW_Sorrow": 0.75, "EYE_Sorrow": 0.3, "MTH_Sorrow": 0.25 }, "instead": { "sad": 0.4 } },
+  "tired": { "label": "피곤함", "shapes": { "EYE_Close": 0.28, "BRW_Sorrow": 0.3, "MTH_Down": 0.15 }, "instead": { "blink": 0.3 } },
+  "sleepy": { "label": "졸림", "shapes": { "EYE_Close": 0.48, "ALL_Fun": 0.35 }, "instead": { "blink": 0.45 } },
+  "relieved": { "label": "안심", "shapes": { "EYE_Joy": 0.45, "MTH_Fun": 0.45, "BRW_Joy": 0.35 }, "instead": { "happy": 0.35 } },
+  "shy": { "label": "쑥스러움", "shapes": { "MTH_Fun": 0.3, "BRW_Sorrow": 0.35, "EYE_Fun": 0.2 }, "instead": { "relaxed": 0.35 } }
+}

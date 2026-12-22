@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "sizes": { "a4": [2100, 2970], "b5": [1820, 2570], "a4_wide": [2970, 2100] },
+  "templates": [
+    { "id": "ruled", "name": "줄", "rule": { "first": 240, "step": 80, "left": 280, "right": -100 },
+      "items": [
+        { "kind": "rows", "from": 240, "to": -120, "step": 80, "left": 0, "right": 0, "width": 1.6, "color": "#b9cbe4" },
+        { "kind": "line", "a": [240, 0], "b": [240, 0], "stretch": "y", "width": 2.0, "color": "#efb1ac" }
+      ] },
+    { "id": "grid", "name": "모눈", "rule": { "first": 200, "step": 100, "left": 100, "right": -100 },
+      "items": [
+        { "kind": "rows", "from": 50, "to": -20, "step": 50, "left": 0, "right": 0, "width": 1.2, "color": "#cfdceb" },
+        { "kind": "columns", "from": 50, "to": -20, "step": 50, "top": 0, "bottom": 0, "width": 1.2, "color": "#cfdceb" }
+      ] },
+    { "id": "dot", "name": "점", "rule": { "first": 200, "step": 100, "left": 100, "right": -100 },
+      "items": [ { "kind": "dots", "from": [50, 50], "to": [-20, -20], "step": 50, "radius": 2.6, "color": "#a9b6c9" } ] },
+    { "id": "cornell", "name": "코넬", "rule": { "first": 380, "step": 80, "left": 660, "right": -100, "bottom": -620 },
+      "items": [
+        { "kind": "rows", "from": 380, "to": -640, "step": 80, "left": 620, "right": 0, "width": 1.4, "color": "#c3d2e7" },
+        { "kind": "line", "a": [0, 300], "b": [0, 300], "stretch": "x", "width": 4, "color": "#7f97b8" },
+        { "kind": "line", "a": [620, 300], "b": [620, -560], "width": 4, "color": "#7f97b8" },
+        { "kind": "line", "a": [0, -560], "b": [0, -560], "stretch": "x", "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "주제", "at": [100, 90], "size": 34 },
+        { "kind": "label", "text": "핵심어, 질문", "at": [100, 330], "size": 34 },
+        { "kind": "label", "text": "요약", "at": [100, -530], "size": 34 }
+      ] },
+    { "id": "meeting", "name": "회의", "rule": { "first": 680, "step": 80, "left": 100, "right": -100, "bottom": -980 },
+      "items": [
+        { "kind": "label", "text": "회의", "at": [100, 90], "size": 40 },
+        { "kind": "line", "a": [100, 240], "b": [-100, 240], "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "일시", "at": [100, 270], "size": 34 },
+        { "kind": "label", "text": "장소", "at": [1080, 270], "size": 34 },
+        { "kind": "line", "a": [100, 350], "b": [-100, 350], "width": 1.6, "color": "#c3d2e7" },
+        { "kind": "label", "text": "참석자", "at": [100, 380], "size": 34 },
+        { "kind": "line", "a": [100, 460], "b": [-100, 460], "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "안건과 논의", "at": [100, 500], "size": 34 },
+        { "kind": "rows", "from": 680, "to": -980, "step": 80, "left": 100, "right": -100, "width": 1.4, "color": "#c3d2e7" },
+        { "kind": "line", "a": [100, -940], "b": [-100, -940], "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "결정한 것", "at": [100, -910], "size": 34 },
+        { "kind": "label", "text": "할 일, 담당, 기한", "at": [1080, -910], "size": 34 },
+        { "kind": "line", "a": [1040, -940], "b": [1040, -120], "width": 1.6, "color": "#c3d2e7" },
+        { "kind": "rows", "from": -760, "to": -110, "step": 80, "left": 100, "right": -100, "width": 1.4, "color": "#c3d2e7" }
+      ] },
+    { "id": "seminar", "name": "세미나", "rule": { "first": 600, "step": 80, "left": 100, "right": -100, "bottom": -780 },
+      "items": [
+        { "kind": "label", "text": "세미나", "at": [100, 90], "size": 40 },
+        { "kind": "line", "a": [100, 240], "b": [-100, 240], "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "발표자", "at": [100, 270], "size": 34 },
+        { "kind": "label", "text": "주제", "at": [740, 270], "size": 34 },
+        { "kind": "line", "a": [100, 380], "b": [-100, 380], "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "내용", "at": [100, 420], "size": 34 },
+        { "kind": "rows", "from": 600, "to": -780, "step": 80, "left": 100, "right": -100, "width": 1.4, "color": "#c3d2e7" },
+        { "kind": "line", "a": [100, -740], "b": [-100, -740], "width": 4, "color": "#7f97b8" },
+        { "kind": "label", "text": "질문", "at": [100, -710], "size": 34 },
+        { "kind": "rows", "from": -560, "to": -110, "step": 80, "left": 100, "right": -100, "width": 1.4, "color": "#c3d2e7" }
+      ] },
+    { "id": "blank", "name": "무지", "rule": { "first": 200, "step": 80, "left": 120, "right": -120 }, "items": [] }
+  ]
+}

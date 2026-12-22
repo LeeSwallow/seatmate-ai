@@ -1,0 +1,328 @@
+{
+  "_": "웹 버전 src/story.ts에서 tools/import_web.mjs로 옮긴 것이다. 고치려면 새 파일에 같은 id로 적어 덮어쓴다.",
+  "place": "office",
+  "order": 0,
+  "events": [
+    {
+      "id": "first-hello",
+      "type": "story",
+      "trigger": [ "arrive" ],
+      "beats": [
+        { "emotion": "neutral", "text": "비어 있던 옆자리에 누가 왔다.", "shot": "wide", "cut": "light", "who": "me" },
+        { "emotion": "happy", "text": "안녕하세요. 오늘 옆자리로 옮겨 온 서하린이에요. 잘 부탁드려요, 대리님.", "motion": "wave", "look": "user", "shot": "seat" },
+        { "emotion": "neutral", "text": "저 원래 조용한 편이라, 일하실 땐 말 안 걸게요." },
+        { "emotion": "smirk", "text": "대신 쉬는 시간에는 말 걸어도 되죠?", "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "조용한 편 맞아요?", "emotion": "laugh", "reply": "맞아요, 진짜예요. 한번 보실래요? 아래에서 시간 고르고 시작하면, 끝날 때까지 조용히 있을게요.", "affection": 1 },
+        { "text": "그럼요, 편하게 말 거세요", "emotion": "surprised", "reply": "어, 진짜죠? 그럼 이따 쉴 때 말 걸게요. 아래에서 시간 고르고 시작하면 돼요.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "first-finish",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "beats": [
+        { "emotion": "happy", "text": "시간이 끝나자마자, 하린 씨가 이쪽을 본다.", "before": 0.8, "look": "user", "who": "me" },
+        { "emotion": "happy", "text": "끝났다! 고생하셨어요, 대리님.", "look": "user" },
+        { "emotion": "proud", "text": "저 진짜 조용히 있었죠? 사실 말 걸고 싶은 거 몇 번 참았어요.", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "무슨 말 하려고 했는데요?", "emotion": "flustered", "reply": "어... 막상 물어보니까 별거 없네요. 그냥 옆자리에 누가 있으니까 좋아서요.", "affection": 2 },
+        { "text": "네, 진짜 조용하던데요", "emotion": "happy", "reply": "그쵸? 저 한다면 하는 사람이에요. 이제 쉬는 시간이니까 말 많이 할게요.", "affection": 1 }
+      ]
+    },
+    {
+      "id": "note-intro",
+      "type": "story",
+      "trigger": [ "breakEnd" ],
+      "when": { "offer": "next", "only_level": 1 },
+      "beats": [
+        { "emotion": "smirk", "text": "대리님, 다음엔 몇 분 집중할지 제가 맞혀 볼까요?", "motion": "lean_in", "look": "user" },
+        { "emotion": "neutral", "text": "제가 쪽지에 미리 적어 둘게요. 집중 끝나면 같이 펴 봐요. 제가 틀리면 뭐라도 하나 살게요.", "shot": "desk" }
+      ],
+      "choices": [
+        {
+          "text": "좋아요, 적어 봐요",
+          "emotion": "happy",
+          "reply": "잠깐만요, 보지 마요. ...됐다. 이제 몇 분 할지 골라 봐요.",
+          "affection": 1,
+          "effects": [ { "type": "note", "topic": "next", "pick": "miss" } ]
+        },
+        { "text": "다음에 할래요", "emotion": "neutral", "reply": "네, 그럼 다음에 해요. 생각나면 또 물어볼게요.", "affection": 1 }
+      ]
+    },
+    {
+      "id": "level-2",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "days": 2, "only_level": 2 },
+      "beats": [
+        { "emotion": "smirk", "text": "저 포스트잇에 대리님 얘기 하나 적어 놨어요. 읽어 줄까요?", "motion": "lean_in", "look": "user" },
+        { "emotion": "neutral", "text": "\"옆자리 대리님, 생각보다 꾸준함.\"", "after": 0.6, "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "생각보다요?", "emotion": "laugh", "reply": "칭찬이에요, 칭찬. 저는 이런 거 시작하면 하루 만에 그만두거든요.", "affection": 2 },
+        { "text": "저를 그렇게 보고 있었어요?", "emotion": "flustered", "reply": "아니, 옆자리니까 그냥 보이는 거죠. 일부러 본 건 아니고... 이거 뗄게요.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "plant-boss",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "days": 2, "only_level": [ 1, 2 ] },
+      "beats": [
+        { "emotion": "serious", "text": "큰일 났다. 저 부장님 물 드리는 거 깜빡했어요.", "look": "window" },
+        { "emotion": "neutral", "text": "하린 씨가 창가 화분에 꾸벅 인사하고 물을 준다.", "shot": "window", "who": "me" },
+        { "emotion": "smirk", "text": "왜요, 우리 부장님이에요. 화분 이름이요.", "look": "user", "shot": "seat" }
+      ],
+      "choices": [
+        { "text": "왜 하필 부장님이에요?", "emotion": "laugh", "reply": "물 주는 거 깜빡하면 바로 티가 나거든요. 그래서 맨날 눈치 봐요.", "affection": 2 },
+        { "text": "부장님께 제 인사도 전해 줘요", "emotion": "surprised", "reply": "전했어요. 반가우시대요. ...와, 대리님 이런 장난도 받아 주네요?", "affection": 3 }
+      ]
+    },
+    {
+      "id": "half-awake",
+      "type": "story",
+      "trigger": [ "arrive" ],
+      "when": { "days": 2, "time": "morning", "only_level": [ 1, 2 ] },
+      "beats": [
+        { "emotion": "sleepy", "text": "하린 씨가 말없이 손만 흔든다.", "motion": "wave", "look": "user", "who": "me" },
+        { "emotion": "sleepy", "text": "미안해요. 저 커피 마시기 전에는 말이 잘 안 나와요." },
+        { "emotion": "shy", "text": "...그래도 인사는 하고 싶어서요. 좋은 아침이에요.", "before": 0.8, "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "커피부터 마셔요", "emotion": "happy", "reply": "한 모금만요. ...됐다. 이제 말 걸어도 돼요. 아니다, 제가 걸게요.", "affection": 2 },
+        { "text": "조용한 하린 씨도 괜찮은데요", "emotion": "pout", "reply": "그거 평소엔 시끄럽다는 말이죠? ...아, 저 잠 다 깼어요.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "hidden-postit",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "days": 3, "only_level": 2 },
+      "beats": [
+        { "emotion": "surprised", "text": "어, 잠깐만요. 거기 포스트잇 보지 마요.", "look": "user" },
+        { "emotion": "flustered", "text": "얼른 손으로 가렸지만 다 보였다. \"주말에 뭐 했는지 물어보기.\"", "shot": "desk", "cut": "cut", "who": "me" },
+        { "emotion": "flustered", "text": "...봤어요? 그냥 할 일 적어 둔 거예요.", "before": 0.8, "look": "away", "shot": "close", "cut": "cut" }
+      ],
+      "choices": [
+        { "text": "저한테 물어보려고요?", "emotion": "shy", "reply": "...주말에 뭐 했어요? 됐죠? 물어봤으니까 이제 이거 뗄게요.", "affection": 3 },
+        { "text": "아무것도 못 봤어요", "emotion": "curious", "reply": "진짜요? ...아닌데, 본 얼굴인데. 그래도 모른 척해 줘서 고마워요.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "borrowed-pen",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "days": 4, "only_level": 2 },
+      "beats": [
+        { "emotion": "neutral", "text": "대리님, 이 펜 한번 써 볼래요? 진짜 잘 써져요.", "look": "user" },
+        { "emotion": "neutral", "text": "노란 클립이 달린 펜. 하린 씨가 제일 아끼는 거다.", "shot": "desk", "who": "me" },
+        { "emotion": "proud", "text": "이거 아무한테나 안 빌려주는 거예요.", "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "그럼 저는 아무나가 아니네요?", "emotion": "flustered", "reply": "어... 말이 그렇게 되나요? 아니, 대리님은 안 잃어버릴 것 같아서요.", "affection": 3 },
+        { "text": "잃어버리면 어떡해요?", "emotion": "pout", "reply": "그럼 저 진짜 울어요. ...농담이고요, 천천히 줘도 돼요. 대신 직접 줘요.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "talk-casual",
+      "type": "story",
+      "trigger": [ "complete", "arrive" ],
+      "when": { "casual": true },
+      "beats": [
+        { "emotion": "neutral", "text": "대리님, 저 하나 물어봐도 돼요?", "before": 0.8, "look": "user" },
+        { "emotion": "neutral", "text": "장난칠 때랑 목소리가 조금 다르다.", "look": "user", "who": "me" },
+        { "emotion": "shy", "text": "우리 이제 말 놓을까요? 둘이 있을 때만요.", "before": 0.8, "look": "away", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "그래, 편하게 하자", "emotion": "flustered", "reply": "어, 응. ...와, 내가 하자고 해 놓고 엄청 어색하네.", "affection": 3 },
+        { "text": "하린 씨 먼저 해 봐요", "emotion": "shy", "reply": "저요? 음... 밥 먹었어? ...아, 이상해. 웃지 마.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "level-3",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 3, "days": 4 },
+      "beats": [
+        { "emotion": "neutral", "text": "나 자리 옮길까 봐. 저쪽에 넓은 자리 하나 비었대.", "look": "window" },
+        { "emotion": "neutral", "text": "별일 아닌 것처럼 말하는데, 이쪽을 안 본다.", "look": "window", "shot": "profile", "who": "me" },
+        { "emotion": "smirk", "text": "어떻게 생각해?", "motion": "chin_rest", "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "안 갔으면 좋겠는데", "emotion": "shy", "reply": "...장난이었는데. 빈자리 같은 거 없어. 안 가.", "affection": 4 },
+        { "text": "또 장난이지?", "emotion": "surprised", "reply": "어, 어떻게 알았어? 이제 너한테는 안 통하네.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "postit-secret-3",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 3, "days": 5 },
+      "beats": [
+        { "emotion": "neutral", "text": "나 너한테 숨긴 거 하나 있어. 보여 줄까?", "before": 0.8, "look": "user" },
+        { "emotion": "shy", "text": "포스트잇 한 묶음. 맨 위에 \"먼저 인사하기\"라고 적혀 있다.", "shot": "desk", "who": "me" },
+        { "emotion": "shy", "text": "너한테 할 말, 맨날 여기다 먼저 적어 봤어. 그냥은 말이 잘 안 나와서.", "look": "away", "shot": "close" },
+        { "emotion": "flustered", "text": "웃지 마. 나 지금 엄청 창피해.", "look": "user" }
+      ],
+      "choices": [
+        { "text": "그럼 장난친 것도 다 적은 거야?", "emotion": "shy", "reply": "...반은. 나머지 반은 너 보면 그냥 나와.", "affection": 4 },
+        { "text": "그거 나 하나만 주면 안 돼?", "emotion": "flustered", "reply": "이걸? 왜... 알았어. 제일 덜 창피한 걸로 고를게. 잠깐 뒤돌아 있어.", "affection": 4 }
+      ]
+    },
+    {
+      "id": "call-name-3",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 3, "days": 6 },
+      "beats": [
+        { "emotion": "smirk", "text": "우리 말도 놓았는데, 하린 씨라고 부르는 건 좀 이상하지 않아?", "motion": "chin_rest", "look": "user" },
+        { "emotion": "neutral", "text": "이름으로 불러 봐. 한 번만.", "before": 0.8, "after": 0.6, "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "하린아", "emotion": "flustered", "reply": "...잠깐만. 이거 생각보다 떨린다. 한 번만 더... 아니야, 하지 마.", "motion": "hide_face", "affection": 4 },
+        { "text": "서하린", "emotion": "surprised", "reply": "깜짝이야. 혼나는 줄 알았잖아. ...근데 나쁘진 않네.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "lie-down-3",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 3, "days": 7 },
+      "beats": [
+        { "emotion": "sleepy", "text": "아, 눈 아파. 너도 잠깐 엎드려 봐. 딱 3분만.", "motion": "slump", "look": "user" },
+        { "emotion": "neutral", "text": "엎드려서 올려다보니까, 늘 보던 얼굴이 조금 낯설다.", "look": "user", "shot": "low", "cut": "fade", "who": "me" },
+        { "emotion": "shy", "text": "...이러고 있으니까 되게 가깝다.", "before": 0.8, "look": "user" }
+      ],
+      "choices": [
+        { "text": "눈 아프다며, 눈 감아야지", "emotion": "pout", "reply": "너 먼저 감아. ...내가 먼저 감으면 네가 볼 거잖아.", "affection": 3 },
+        { "text": "3분 다 된 것 같은데", "emotion": "smirk", "reply": "아니야, 아직 1분밖에 안 됐어. ...진짜야. 조금만 더 있자.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "level-4",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 4, "days": 8 },
+      "beats": [
+        { "emotion": "neutral", "text": "나 첫날에 원래 조용한 편이라고 했잖아. 기억나?", "before": 0.8, "look": "window", "shot": "wide", "cut": "fade" },
+        { "emotion": "smirk", "text": "그거 진짜야. 다른 사람들이랑은 말 별로 안 해.", "look": "user", "shot": "close" },
+        { "emotion": "shy", "text": "...너한테만 이러는 거야.", "before": 0.8, "after": 0.6, "look": "away", "shot": "eyes" }
+      ],
+      "choices": [
+        {
+          "text": "나도 너랑 있을 때가 제일 편해",
+          "emotion": "flustered",
+          "reply": "아, 그걸 그렇게 바로 말하면 어떡해. 나 지금 얼굴 빨갛지? 보지 마.",
+          "motion": "hide_face",
+          "affection": 5
+        },
+        { "text": "왜 나한테만?", "emotion": "shy", "reply": "그걸 꼭 말로 해야 돼? ...옆에 있으면 좋으니까 그렇지.", "affection": 5 }
+      ]
+    },
+    {
+      "id": "quiet-seat-4",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 4, "days": 9 },
+      "beats": [
+        { "emotion": "neutral", "text": "나 이 자리 왜 왔는지 알아? 제일 조용한 자리로 달라고 했거든.", "look": "window", "shot": "wide" },
+        { "emotion": "laugh", "text": "근데 와서 보니까 내가 제일 시끄러워.", "motion": "giggle", "look": "user", "shot": "seat" },
+        { "emotion": "neutral", "text": "한참 웃다가, 할 말을 고르는 것처럼 조용해진다.", "look": "window", "shot": "profile", "who": "me" },
+        { "emotion": "shy", "text": "...네가 옆에 있는 줄 알았으면 더 빨리 올걸.", "before": 0.8, "look": "away", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "지금이라도 와서 다행이야", "emotion": "touched", "reply": "...응. 나도 그렇게 생각해. 이 자리 아무한테도 안 줄 거야.", "affection": 5 },
+        { "text": "이제 조용한 자리 아니어도 돼?", "emotion": "smirk", "reply": "응. 요즘은 조용하면 오히려 이상하더라. 누구 때문에.", "affection": 4 }
+      ]
+    },
+    {
+      "id": "blank-postit-4",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 4, "days": 11 },
+      "beats": [
+        { "emotion": "proud", "text": "이거 봐. 내가 오늘 너한테 하려고 적은 말이야.", "motion": "lean_in", "look": "user" },
+        { "emotion": "proud", "text": "포스트잇에 아무것도 안 적혀 있다.", "after": 0.6, "look": "user", "who": "me" },
+        { "emotion": "happy", "text": "이제 안 적어도 돼. 너한테는 그냥 말이 나와.", "look": "user", "shot": "close" },
+        { "emotion": "shy", "text": "...그래서 좀 큰일이야. 아무 말이나 다 나올 것 같아서.", "before": 0.8, "look": "away", "shot": "eyes" }
+      ],
+      "choices": [
+        { "text": "무슨 말이 나올 것 같은데?", "emotion": "flustered", "reply": "지금은 안 돼. ...나중에, 안 적고 그냥 말해 줄게.", "motion": "hide_face", "affection": 5 },
+        { "text": "아무 말이나 해도 돼", "emotion": "touched", "reply": "...그렇게 말하면 진짜 할 것 같잖아. 오늘은 여기까지만 할래.", "affection": 5 }
+      ]
+    },
+    {
+      "id": "tease-me-4",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 4, "days": 13 },
+      "beats": [
+        { "emotion": "smirk", "text": "맨날 나만 장난치는 것 같아. 오늘은 네가 나 놀려 봐.", "motion": "chin_rest", "look": "user" },
+        { "emotion": "proud", "text": "나 절대 안 넘어가. 진짜로.", "after": 0.6, "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "너 나 좋아하지", "emotion": "flustered", "reply": "...야, 그건 놀리는 게 아니라 맞힌 거잖아.", "motion": "hide_face", "affection": 5 },
+        { "text": "오늘은 안 놀릴래", "emotion": "pout", "reply": "왜? 나 준비 다 했는데. ...안 놀리니까 더 신경 쓰이잖아.", "affection": 4 }
+      ]
+    },
+    {
+      "id": "overtime",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "time": "night", "only_level": 2 },
+      "beats": [
+        { "emotion": "sleepy", "text": "다들 갔나 봐요. 이제 우리 둘만 남았네요.", "motion": "stretch", "shot": "wide", "cut": "fade" },
+        { "emotion": "smirk", "text": "대리님 혼자 있으면 무서울까 봐 저도 남아 있는 거예요. 복도 불 다 꺼졌거든요.", "look": "user", "shot": "seat" }
+      ],
+      "choices": [
+        { "text": "하린 씨가 무서운 거 아니에요?", "emotion": "pout", "reply": "아니거든요. ...근데 나갈 때는 같이 나가요.", "motion": "shake", "affection": 3 },
+        { "text": "같이 있어 줘서 고마워요", "emotion": "shy", "reply": "아, 그렇게 말하면 민망한데. ...저도 혼자 있는 것보단 좋아요.", "affection": 2 }
+      ]
+    },
+    {
+      "id": "night-3",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "level": 3, "time": "night" },
+      "beats": [
+        { "emotion": "neutral", "text": "다들 갔나 봐. 조용하다.", "before": 0.8, "look": "window", "shot": "wide", "cut": "fade" },
+        { "emotion": "shy", "text": "나 이 시간 좋아해. 너랑 둘만 있어서... 아니, 조용해서.", "look": "away", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "방금 뭐라고 했어?", "emotion": "flustered", "reply": "조용해서 좋다고. 그 말만 했어. 진짜로.", "motion": "shake", "affection": 3 },
+        { "text": "나도 좋아", "emotion": "shy", "reply": "...응. 그럼 조금만 더 있다 가자.", "motion": "nod", "affection": 3 }
+      ]
+    },
+    {
+      "id": "total-60",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "total": 60, "only_level": 2 },
+      "beats": [
+        { "emotion": "surprised", "text": "우리 같이 집중한 거 다 합치면 한 시간은 되겠는데요?", "look": "user" },
+        { "emotion": "proud", "text": "이 정도면 제가 옆에 있는 게 도움 되는 거 아니에요?", "motion": "chin_rest", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "네, 도움 돼요", "emotion": "shy", "reply": "어... 아니라고 할 줄 알았는데. 사탕 드실래요? 딸기맛 하나 남았어요.", "affection": 2 },
+        { "text": "제가 잘한 건데요", "emotion": "laugh", "reply": "와, 너무하네. 사탕 하나 주려고 했는데 그냥 제가 먹을게요.", "affection": 1 }
+      ]
+    },
+    {
+      "id": "days-7",
+      "type": "story",
+      "trigger": [ "complete" ],
+      "when": { "days": 7, "only_level": 2 },
+      "beats": [
+        { "emotion": "neutral", "text": "같이 집중한 날이 벌써 일주일은 되네요.", "before": 0.8, "look": "user" },
+        { "emotion": "happy", "text": "저 요즘 출근하면 대리님 자리부터 봐요. 왔나 안 왔나.", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "저도 하린 씨 자리부터 봐요", "emotion": "flustered", "reply": "네? 아... 그럼 아침마다 서로 찾고 있었던 거예요? 웃기다.", "affection": 3 },
+        { "text": "왜요, 보고 싶어서요?", "emotion": "pout", "reply": "그냥 습관이에요, 습관. 옆자리니까 보이는 거고요.", "affection": 3 }
+      ]
+    }
+  ]
+}

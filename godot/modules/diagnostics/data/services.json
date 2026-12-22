@@ -1,0 +1,26 @@
+{
+	"note": "살펴볼 서버. 주소와 명령은 AI 쪽이 service.configured 소식으로 바꿀 수 있다. command가 비어 있으면 직접 켜지 않고 diagnostics.restart_service 소식만 보낸다.",
+	"services": {
+		"llm": {
+			"url": "", "health": "/health", "command": "", "args": [], "instead": "scripted",
+			"start_limit": 180, "probe_every": 10, "fails_allowed": 3, "backoff": [2, 8, 30],
+			"signs": [
+				{ "reason": "memory", "has": ["out of memory", "ErrorOutOfDeviceMemory", "failed to allocate", "unable to allocate"] },
+				{ "reason": "port", "has": ["couldn't bind", "address already in use", "bind: Only one usage"] },
+				{ "reason": "no_model", "kind": "tensors", "has": ["wrong number of tensors"] },
+				{ "reason": "no_model", "kind": "architecture", "has": ["unknown model architecture"] },
+				{ "reason": "no_model", "has": ["failed to open GGUF", "failed to load model", "error loading model", "invalid magic"] }
+			]
+		},
+		"voice": {
+			"url": "", "health": "/health", "command": "", "args": [], "instead": "silent",
+			"start_limit": 90, "probe_every": 10, "fails_allowed": 3, "backoff": [2, 8, 30],
+			"signs": [
+				{ "reason": "memory", "has": ["out of memory", "CUDA error: out of memory", "OutOfMemoryError"] },
+				{ "reason": "port", "has": ["address already in use", "only one usage of each socket address", "[Errno 10048]"] },
+				{ "reason": "no_program", "kind": "analyzer", "has": ["you have to install eunjeon", "No module named 'eunjeon'"] },
+				{ "reason": "no_model", "has": ["FileNotFoundError", "No such file or directory", "NO_SUCHFILE"] }
+			]
+		}
+	}
+}

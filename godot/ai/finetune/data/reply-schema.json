@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "properties": {
+    "safety": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "care",
+        "crisis"
+      ]
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "todo_add",
+              "todo_done",
+              "todo_move",
+              "todo_list",
+              "focus_start",
+              "music_play",
+              "music_stop",
+              "music_next"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "asked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "asked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "emotion": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "smirk",
+              "happy",
+              "laugh",
+              "pout",
+              "surprised",
+              "flustered",
+              "shy",
+              "serious",
+              "sleepy",
+              "sulky",
+              "proud",
+              "huffy",
+              "firm",
+              "curious",
+              "touched"
+            ]
+          },
+          "gesture": {
+            "type": "string",
+            "enum": [
+              "none",
+              "wave",
+              "chin_rest",
+              "giggle",
+              "lean_in",
+              "stretch",
+              "slump",
+              "hide_face",
+              "nod",
+              "shake",
+              "scratch",
+              "clap",
+              "thumbs_up"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "emotion",
+          "gesture"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "memory": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "safety",
+    "actions",
+    "beats",
+    "memory"
+  ],
+  "additionalProperties": false
+}

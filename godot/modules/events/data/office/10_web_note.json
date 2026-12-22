@@ -1,0 +1,117 @@
+{
+  "_": "웹 버전 src/story.ts에서 tools/import_web.mjs로 옮긴 것이다. 고치려면 새 파일에 같은 id로 적어 덮어쓴다.",
+  "place": "office",
+  "order": 0,
+  "events": [
+    {
+      "id": "reveal-won-3",
+      "type": "note",
+      "trigger": [ "reveal" ],
+      "when": { "level": 3, "result": "won" },
+      "variants": [
+        { "emotion": "pout", "text": "아까 쪽지 펴 볼게. \"{note}\". 아, 틀렸네. 이번엔 맞힌 줄 알았는데." },
+        { "emotion": "surprised", "text": "아까 이렇게 적었거든. \"{note}\". 완전 틀렸네. 내가 졌어." },
+        { "emotion": "laugh", "text": "쪽지 편다. \"{note}\". 아, 틀렸어? 나 왜 이렇게 못 맞히지.", "motion": "giggle" }
+      ]
+    },
+    {
+      "id": "reveal-lost-3",
+      "type": "note",
+      "trigger": [ "reveal" ],
+      "when": { "level": 3, "result": "lost" },
+      "variants": [
+        { "emotion": "happy", "text": "아까 쪽지 펴 볼게. \"{note}\". 맞혔다! 나 이제 너 좀 알지?" },
+        { "emotion": "laugh", "text": "쪽지 편다. \"{note}\". 맞았지? 사실 그냥 찍었어.", "motion": "giggle" }
+      ]
+    },
+    {
+      "id": "reveal-won",
+      "type": "note",
+      "trigger": [ "reveal" ],
+      "when": { "result": "won" },
+      "variants": [
+        { "emotion": "surprised", "text": "아까 쪽지 펴 볼게요. \"{note}\". 어, 틀렸네요. 약속대로 제가 살게요." },
+        { "emotion": "pout", "text": "아까 이렇게 적었거든요. \"{note}\". 아, 틀렸네. 맞힌 줄 알았는데." },
+        { "emotion": "laugh", "text": "쪽지 펴 볼까요? \"{note}\". 완전 틀렸네요. 제가 졌어요.", "motion": "giggle" }
+      ]
+    },
+    {
+      "id": "reveal-lost",
+      "type": "note",
+      "trigger": [ "reveal" ],
+      "when": { "result": "lost" },
+      "variants": [
+        { "emotion": "happy", "text": "아까 쪽지 펴 볼게요. \"{note}\". 맞혔다! 저 좀 잘하죠?" },
+        { "emotion": "laugh", "text": "쪽지 펴 볼까요? \"{note}\". 맞았네요. 사실 그냥 찍었어요.", "motion": "giggle" },
+        { "emotion": "smirk", "text": "아까 이렇게 적었어요. \"{note}\". 어때요, 맞죠?", "motion": "chin_rest" }
+      ]
+    },
+    {
+      "id": "promise-coffee",
+      "type": "note",
+      "trigger": [ "complete", "arrive" ],
+      "when": { "promise": "coffee" },
+      "beats": [
+        { "emotion": "happy", "text": "자, 커피요. 지난번 쪽지 제가 틀렸잖아요.", "look": "user" },
+        { "emotion": "neutral", "text": "아이스 아메리카노인데 괜찮죠? 고민하다가 제일 무난한 걸로 샀어요." }
+      ],
+      "choices": [
+        { "text": "고마워요, 잘 마실게요", "emotion": "happy", "reply": "다행이다. 안 좋아하면 어쩌나 했어요.", "affection": 2 },
+        { "text": "하린 씨 건요?", "emotion": "flustered", "reply": "아, 제 거... 깜빡했다. 대리님 거 고르다가 그냥 왔나 봐요.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "promise-lunch-3",
+      "type": "note",
+      "trigger": [ "complete", "arrive" ],
+      "when": { "level": 3, "promise": "lunch" },
+      "beats": [ { "emotion": "happy", "text": "지난번 쪽지 내가 틀렸잖아. 점심 살게.", "look": "user" }, { "emotion": "neutral", "text": "메뉴는 네가 골라. 김치찌개만 빼고. 나 어제 먹었어." } ],
+      "choices": [
+        { "text": "그럼 김치찌개", "emotion": "laugh", "reply": "아, 일부러 그러지? 알았어. 대신 계란말이도 시킨다.", "affection": 2 },
+        { "text": "너 먹고 싶은 걸로 가자", "emotion": "shy", "reply": "네가 고르라니까. ...그럼 파스타. 사실 아까부터 먹고 싶었어.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "promise-lunch",
+      "type": "note",
+      "trigger": [ "complete", "arrive" ],
+      "when": { "promise": "lunch" },
+      "beats": [
+        { "emotion": "happy", "text": "지난번 쪽지 제가 틀렸잖아요. 점심 살게요.", "look": "user" },
+        { "emotion": "neutral", "text": "메뉴는 대리님이 골라요. 김치찌개만 빼고요. 저 어제 먹었거든요." }
+      ],
+      "choices": [
+        { "text": "그럼 김치찌개요", "emotion": "laugh", "reply": "아, 일부러 그러는 거죠? 알았어요. 대신 계란말이도 시킬 거예요.", "affection": 2 },
+        { "text": "하린 씨 먹고 싶은 걸로 가요", "emotion": "shy", "reply": "대리님이 고르라니까요. ...그럼 파스타요. 사실 아까부터 먹고 싶었어요.", "affection": 3 }
+      ]
+    },
+    {
+      "id": "promise-truth",
+      "type": "note",
+      "trigger": [ "complete", "arrive" ],
+      "when": { "promise": "truth" },
+      "beats": [
+        { "emotion": "neutral", "text": "지난번 쪽지 내가 틀렸잖아. 궁금한 거 하나 물어봐. 솔직하게 대답할게.", "look": "user" },
+        { "emotion": "shy", "text": "...너무 어려운 건 말고.", "look": "away", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "일하다가 나 쳐다본 적 있어?", "emotion": "flustered", "reply": "있어. 가끔. ...아니, 자주. 됐지? 질문 끝.", "affection": 4 },
+        { "text": "나 처음 봤을 때 어땠어?", "emotion": "happy", "reply": "말 걸기 어려운 사람이면 어떡하나 했지. 근데 첫날부터 내가 계속 떠들고 있더라.", "affection": 4 }
+      ]
+    },
+    {
+      "id": "promise-wish",
+      "type": "note",
+      "trigger": [ "complete", "arrive" ],
+      "when": { "promise": "wish" },
+      "beats": [
+        { "emotion": "smirk", "text": "지난번 쪽지 내가 틀렸잖아. 소원 하나 들어줄게. 말해 봐.", "motion": "chin_rest", "look": "user" },
+        { "emotion": "serious", "text": "장난 아니야. 진짜로.", "before": 0.8, "look": "user", "shot": "close" }
+      ],
+      "choices": [
+        { "text": "내일도 옆에 있어 줘", "emotion": "shy", "reply": "그건 소원 아니어도 그럴 건데. ...그래도 말해 주니까 좋다.", "affection": 5 },
+        { "text": "오늘은 나 놀리지 마", "emotion": "laugh", "reply": "아, 그건 좀 어려운데. 알았어, 참아 볼게. ...벌써 힘들다.", "affection": 3 }
+      ]
+    }
+  ]
+}

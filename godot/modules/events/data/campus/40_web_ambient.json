@@ -1,0 +1,185 @@
+{
+  "_": "웹 버전 src/campus.ts에서 tools/import_web.mjs로 옮긴 것이다. 고치려면 새 파일에 같은 id로 적어 덮어쓴다.",
+  "place": "campus",
+  "order": 0,
+  "events": [
+    {
+      "id": "arrive-morning",
+      "type": "ambient",
+      "trigger": [ "arrive" ],
+      "when": { "time": "morning" },
+      "ai": "arrive",
+      "variants": [ { "emotion": "sleepy", "text": "좋은 아침. 나 1교시는 진짜 안 맞는 것 같아." }, { "emotion": "happy", "text": "왔어? 일찍 왔네.", "motion": "wave" } ]
+    },
+    {
+      "id": "arrive-night",
+      "type": "ambient",
+      "trigger": [ "arrive" ],
+      "when": { "time": "night" },
+      "ai": "arrive",
+      "variants": [ { "emotion": "surprised", "text": "어, 이 시간에 왔어? 나만 있는 줄 알았는데." }, { "emotion": "sleepy", "text": "왔어? 늦었으니까 오늘은 조금만 하자." } ]
+    },
+    {
+      "id": "arrive",
+      "type": "ambient",
+      "trigger": [ "arrive" ],
+      "ai": "arrive",
+      "variants": [
+        { "emotion": "happy", "text": "왔어? 나도 방금 앉았어.", "motion": "wave" },
+        { "emotion": "smirk", "text": "어, 왔다. 안 그래도 심심했는데." },
+        { "emotion": "neutral", "text": "왔어? 오늘은 뭐부터 할 거야?" }
+      ]
+    },
+    {
+      "id": "start",
+      "type": "ambient",
+      "trigger": [ "start" ],
+      "variants": [
+        { "emotion": "happy", "text": "응, 파이팅. 끝나면 말 걸게." },
+        { "emotion": "neutral", "text": "그래, 나도 논문 좀 쓸게." },
+        { "emotion": "smirk", "text": "나 안 떠들게. 진짜로." },
+        { "emotion": "serious", "text": "좋아, 시작. 이따 봐." }
+      ]
+    },
+    {
+      "id": "complete",
+      "type": "ambient",
+      "trigger": [ "complete" ],
+      "ai": "complete",
+      "variants": [
+        { "emotion": "happy", "text": "끝! 고생했어." },
+        { "emotion": "laugh", "text": "나 중간에 너 한 번 쳐다봤는데 몰랐지?" },
+        { "emotion": "smirk", "text": "너 집중하는 동안 나 두 줄 썼어. 많이 쓴 거야." },
+        { "emotion": "neutral", "text": "수고했어. 자판기 갈 건데 같이 갈래?" }
+      ]
+    },
+    {
+      "id": "quit-3",
+      "type": "ambient",
+      "trigger": [ "quit" ],
+      "ai": "quit",
+      "variants": [
+        { "emotion": "neutral", "text": "괜찮아. 안 되는 날도 있지 뭐." },
+        { "emotion": "smirk", "text": "잘됐다. 나도 쉬고 싶었어." },
+        { "emotion": "happy", "text": "그래, 좀 쉬자. 이따 10분만 해도 되고." }
+      ]
+    },
+    {
+      "id": "break-end",
+      "type": "ambient",
+      "trigger": [ "breakEnd" ],
+      "variants": [
+        { "emotion": "neutral", "text": "쉬는 시간 끝났다. 한 번 더 할래?" },
+        { "emotion": "sleepy", "text": "벌써 끝났어? 쉬는 시간은 왜 이렇게 짧지." },
+        { "emotion": "pout", "text": "아, 더 놀고 싶은데. 공부해야겠지?" }
+      ]
+    },
+    {
+      "id": "silence",
+      "type": "ambient",
+      "trigger": [ "silence" ],
+      "ai": "quiet",
+      "variants": [
+        { "emotion": "smirk", "text": "무슨 생각 해? 난 저녁 뭐 먹을지 생각 중이었는데." },
+        { "emotion": "neutral", "text": "이렇게 아무 말 안 하고 있어도 편하네.", "look": "window" },
+        { "emotion": "surprised", "text": "아, 교수님 물 줘야 되는데. ...내 화분 이름 말이야.", "look": "window" }
+      ]
+    },
+    {
+      "id": "focus-touch-3",
+      "type": "ambient",
+      "trigger": [ "focusTouch" ],
+      "variants": [ { "emotion": "serious", "text": "쉿. 끝나고 놀자." }, { "emotion": "shy", "text": "지금은 안 돼. 이따가." } ]
+    },
+    {
+      "id": "back-3",
+      "type": "ambient",
+      "trigger": [ "back" ],
+      "variants": [
+        { "emotion": "neutral", "text": "어, 왔어?" },
+        { "emotion": "smirk", "text": "금방 왔네. 나 보고 싶었어?" },
+        { "emotion": "happy", "text": "응, 나 여기 있어." }
+      ]
+    },
+    {
+      "id": "headpat-1",
+      "type": "ambient",
+      "trigger": [ "headpat" ],
+      "when": { "only_level": 1 },
+      "variants": [ { "emotion": "surprised", "text": "어? 너 지금 내 머리 만졌어?" }, { "emotion": "pout", "text": "아, 머리 망가져. 아침에 얼마나 열심히 한 건데." } ]
+    },
+    {
+      "id": "headpat-2",
+      "type": "ambient",
+      "trigger": [ "headpat" ],
+      "when": { "only_level": 2 },
+      "variants": [ { "emotion": "pout", "text": "나 지금 칭찬받은 거야, 놀림받은 거야?" }, { "emotion": "smirk", "text": "나 강아지 아니거든." } ]
+    },
+    {
+      "id": "headpat-3",
+      "type": "ambient",
+      "trigger": [ "headpat" ],
+      "when": { "only_level": 3 },
+      "variants": [ { "emotion": "flustered", "text": "깜짝이야. 갑자기 그러면 놀라잖아." }, { "emotion": "shy", "text": "...뭐야, 갑자기." } ]
+    },
+    {
+      "id": "headpat-4",
+      "type": "ambient",
+      "trigger": [ "headpat" ],
+      "when": { "only_level": 4 },
+      "variants": [ { "emotion": "shy", "text": "...조금만 더 해 줘. 아니야, 못 들은 걸로 해." }, { "emotion": "happy", "text": "뭐야, 나 잘했다고 해 주는 거야?" } ]
+    },
+    {
+      "id": "poke-3",
+      "type": "ambient",
+      "trigger": [ "poke" ],
+      "when": { "only_level": [ 1, 2, 3 ] },
+      "variants": [ { "emotion": "smirk", "text": "왜, 심심해?" }, { "emotion": "laugh", "text": "하지 마, 나 간지럼 많이 탄단 말이야." } ]
+    },
+    {
+      "id": "poke-4",
+      "type": "ambient",
+      "trigger": [ "poke" ],
+      "when": { "only_level": 4 },
+      "variants": [ { "emotion": "happy", "text": "응, 왜?" }, { "emotion": "smirk", "text": "또 찌른다. 그냥 부르면 되잖아." } ]
+    },
+    {
+      "id": "cheek-1",
+      "type": "ambient",
+      "trigger": [ "cheek" ],
+      "when": { "only_level": [ 1, 2 ] },
+      "variants": [ { "emotion": "huffy", "text": "앗, 지금 내 볼 찔렀어? 너 손가락 압수야." }, { "emotion": "flustered", "text": "뭐, 뭐 하는 거야. 사람들 보잖아." } ]
+    },
+    {
+      "id": "cheek-3",
+      "type": "ambient",
+      "trigger": [ "cheek" ],
+      "when": { "only_level": 3 },
+      "variants": [ { "emotion": "huffy", "text": "야! 너 방금 되게 자연스러웠다?" }, { "emotion": "flustered", "text": "아니, 왜 찔러... 얼굴 뜨거워졌잖아." } ]
+    },
+    {
+      "id": "cheek-4",
+      "type": "ambient",
+      "trigger": [ "cheek" ],
+      "when": { "only_level": 4 },
+      "variants": [ { "emotion": "huffy", "text": "또 찌르지. 너 나 빨개지는 거 보려고 그러지?" }, { "emotion": "shy", "text": "...한 번만 봐준다. 진짜 한 번만." } ]
+    },
+    {
+      "id": "cheek-mad-3",
+      "type": "ambient",
+      "trigger": [ "cheekMad" ],
+      "when": { "only_level": [ 1, 2, 3, 4 ] },
+      "variants": [
+        { "emotion": "huffy", "text": "그만! 나 지금 화난 거야. 빨개진 거 아니고!", "motion": "hide_face" },
+        { "emotion": "huffy", "text": "너 이리 와. 네 볼도 똑같이 찌를 거야.", "motion": "shake" }
+      ]
+    },
+    {
+      "id": "refuse-3",
+      "type": "ambient",
+      "trigger": [ "refuse" ],
+      "when": { "only_level": [ 1, 2, 3, 4 ] },
+      "variants": [ { "emotion": "firm", "text": "하지 마. 이건 장난으로 안 받아.", "motion": "shake" }, { "emotion": "firm", "text": "싫어. 손 치워.", "motion": "shake" } ]
+    }
+  ]
+}
