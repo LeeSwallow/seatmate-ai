@@ -17,6 +17,7 @@ var _tip := UI.label(TIP, &"Small", true)
 var _skip: Array[String] = []
 var _got: Dictionary = {}
 var _off := {} # 뗀 기본값(오늘, 프로젝트)
+var _made := "" # 이 칸에 와서 마지막으로 적은 일. Esc로 나가면 그 카드로 간다
 
 
 func _init(owner_app: Control) -> void:
@@ -34,7 +35,9 @@ func _init(owner_app: Control) -> void:
 	_pop.mouse_filter = Control.MOUSE_FILTER_STOP
 	field.text_changed.connect(func(_t: String) -> void: read())
 	field.text_submitted.connect(func(_t: String) -> void: submit())
-	field.focus_entered.connect(read)
+	field.focus_entered.connect(func() -> void:
+		_made = ""
+		read())
 	field.focus_exited.connect(func() -> void: _hide.call_deferred())
 	field.gui_input.connect(_keys)
 
@@ -50,12 +53,18 @@ func _exit_tree() -> void:
 		_pop.queue_free()
 
 
+# Esc를 누르면 적던 글을 지우고, 빈 칸에서 누르면 카드로 나간다
 func _keys(ev: InputEvent) -> void:
-	if ev.is_action_pressed("ui_cancel") and field.text != "":
-		field.accept_event()
-		field.clear()
-		_skip.clear()
-		read()
+	if not ev.is_action_pressed("ui_cancel"):
+		return
+	field.accept_event()
+	if field.text == "" and not field.has_ime_text():
+		app.leave_add(_made)
+		return
+	field.cancel_ime()
+	field.clear()
+	_skip.clear()
+	read()
 
 
 func read() -> void:
@@ -170,7 +179,9 @@ func submit() -> void:
 			fields[key] = _got[key]
 	if _got.project != "":
 		fields.project = app.book.project_named(_got.project).get("id", "")
-	if app.added(app.book.add(_got.text, fields)):
+	var made: Dictionary = app.book.add(_got.text, fields)
+	if app.added(made):
+		_made = made.id
 		field.clear()
 		_skip.clear()
 		_off.clear()

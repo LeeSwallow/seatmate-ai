@@ -17,10 +17,12 @@ func _init(owner_app: Control) -> void:
 	add_theme_constant_override("separation", 20)
 	var now := Views.today(app.book, app.all)
 	var left := UI.column(20)
-	left.add_child(_picks(now))
+	var bare: bool = now.picks.is_empty() and now.due.is_empty() and now.next.is_empty() # 고를 것이 하나도 없다
+	left.add_child(_picks(now, bare))
 	if not now.due.is_empty():
 		left.add_child(_list("오늘 할 일", now.due, false))
-	left.add_child(_list("다음 할 일", now.next, true))
+	if not bare:
+		left.add_child(_list("다음 할 일", now.next, true))
 	if not now.done.is_empty():
 		left.add_child(_list("오늘 완료", now.done, false))
 	var scroll := UI.scroll(UI.pad(left, 6, 6, 10, 90))
@@ -30,7 +32,7 @@ func _init(owner_app: Control) -> void:
 	add_child(_table())
 
 
-func _picks(now: Dictionary) -> Control:
+func _picks(now: Dictionary, bare: bool) -> Control:
 	var today: String = app.book.today()
 	var left: Array = now.picks.filter(func(t: Dictionary) -> bool: return t.done == null)
 	var head := UI.row(10, [UI.label("오늘의 세 가지", &"Heading"), UI.space()])
@@ -43,9 +45,11 @@ func _picks(now: Dictionary) -> Control:
 				tools.append(UI.icon_button(&"calendar", "시간표에 넣기 (B)", app.schedule.bind(t.id)))
 			tools.append(UI.button("집중", &"Tonal", app.focus_on.bind(t.id), &"focus"))
 		list.add_child(Card.new(app, t, "big", tools))
-	for i in range(now.picks.size(), app.book.PICKS):
-		var words := "아래에서 끌어 놓거나 T를 누릅니다." if i == now.picks.size() and not app.touch else ("아래에서 끌어 놓습니다." if i == now.picks.size() else "")
-		var slot := UI.card(UI.label(words, &"Small"), &"Drop")
+	var free: int = app.book.PICKS - now.picks.size()
+	if bare:
+		list.add_child(_first())
+	elif free > 0: # 남은 자리를 빈 상자로 늘어놓지 않고 한 칸에 적는다
+		var slot := UI.card(UI.row(8, [UI.line("아래에서 끌어 놓습니다." if app.touch else "아래에서 끌어 놓거나 T를 누릅니다.", &"Small"), UI.label("빈자리 %d개" % free, &"Caption")]), &"Drop")
 		slot.custom_minimum_size.y = 56
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		list.add_child(slot)
@@ -54,6 +58,22 @@ func _picks(now: Dictionary) -> Control:
 	if note != "":
 		box.add_child(UI.pad(UI.Scribble.new(note), 10, 2, 10, 4))
 	return box
+
+
+# 아직 아무것도 없을 때의 안내 하나. 눌러도 적는 칸으로 간다
+func _first() -> Button:
+	var b := UI.button("여기를 눌러 할 일을 더하세요" if app.touch else "N을 눌러 할 일을 더하세요", &"Quiet", app.start_add, &"plus")
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.set_meta(&"key", "first")
+	UI.follow(b, func() -> void:
+		b.custom_minimum_size.y = 64 * lerpf(1.0, UI.scale(b), 0.6)
+		var rest := b.get_theme_stylebox("panel", "Drop")
+		var over: StyleBoxFlat = rest.duplicate()
+		over.bg_color = UI.color(b, &"surface")
+		b.add_theme_stylebox_override("normal", rest)
+		for state: String in ["hover", "pressed", "hover_pressed"]:
+			b.add_theme_stylebox_override(state, over))
+	return b
 
 
 func _list(title: String, tasks: Array, movable: bool) -> Control:

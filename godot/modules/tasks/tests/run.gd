@@ -37,7 +37,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for part: Array in [["날짜", _days], ["말로 적기", _parse], ["대화 명령", _commands], ["되풀이", _repeat], ["장부", _book], ["되돌리기", _undo], ["화면별 묶음", _views], ["웹에서 가져오기", _web], ["저장과 이전 판", _saved], ["모듈", _module], ["화면", _screen], ["상세 저장", _detail_save]]:
+	for part: Array in [["날짜", _days], ["말로 적기", _parse], ["대화 명령", _commands], ["되풀이", _repeat], ["장부", _book], ["되돌리기", _undo], ["화면별 묶음", _views], ["웹에서 가져오기", _web], ["저장과 이전 판", _saved], ["모듈", _module], ["화면", _screen], ["상세 저장", _detail_save], ["글쇠만으로", _keyboard]]:
 		_part = part[0]
 		await part[1].call()
 	_part = "오류"
@@ -528,3 +528,8 @@ func _screen() -> void:
 # ---------- 상세에서 고친 글: Enter 없이 닫아도 남는다 ----------
 func _detail_save() -> void:
 	await preload("detail_save_test.gd").new().run(self)
+
+
+# ---------- 글쇠만으로: 빈 화면, Esc, 알림 자리, 시간표 따라가기 ----------
+func _keyboard() -> void:
+	await preload("keyboard_test.gd").new().run(self)

@@ -121,7 +121,7 @@ func put(data: Dictionary) -> void:
 	var start := _guide
 	_guide = -1
 	queue_redraw()
-	app.run(app.book.put_block(data.id, day, start, _guide_length if data.kind == "block" else 0, data.get("block", "")) != "")
+	app.put_block(data.id, day, start, _guide_length if data.kind == "block" else 0, data.get("block", ""))
 
 
 func _can_drop_data(at: Vector2, data: Variant) -> bool:
@@ -236,9 +236,9 @@ class Block extends Control:
 					if item.task.done != null:
 						used = false
 					elif ev.shift_pressed:
-						app.run(app.book.put_block(id, line.day, item.from, maxi(STEP, _length + by), item.block.id) != "")
+						app.put_block(id, line.day, item.from, maxi(STEP, _length + by), item.block.id)
 					else:
-						app.run(app.book.put_block(id, line.day, clampi(item.from + by, 0, 1440 - _length), _length, item.block.id) != "")
+						app.put_block(id, line.day, clampi(item.from + by, 0, 1440 - _length), _length, item.block.id)
 				KEY_F: app.focus_on(id, mini(_length, app.book.settings.focus))
 				KEY_ENTER, KEY_KP_ENTER: app.open_detail(id)
 				KEY_SPACE: app.toggle(id)

@@ -2,6 +2,8 @@ extends Control
 ## 할 일 화면의 틀. 위에 제목과 화면 고르기, 빠른 추가를 두고 아래를 갈아 끼운다.
 ## 글쇠: N이나 / 추가, 1~4 화면, Ctrl+Z 되돌리기, Ctrl+Shift+Z 다시 하기, ? 글쇠 안내
 
+signal _sorted # 미뤄 둔 자리 잡기가 한 겹 끝났다
+
 const UI := preload("../../theme/ui.gd")
 const Day := preload("../core/day.gd")
 const Book := preload("../core/book.gd")
@@ -13,10 +15,13 @@ const TodayView := preload("today_view.gd")
 const ListView := preload("list_view.gd")
 const BoardView := preload("board_view.gd")
 const ProjectView := preload("project_view.gd")
+const ToastLine := preload("toast_line.gd")
 
 const TABS := [["today", "오늘"], ["list", "할 일"], ["board", "보드"], ["project", "프로젝트"]]
 const NARROW := 900.0
 const WIDE := 1500.0
+const LAYERS := 16 # 다시 그린 판이 그리기 전에 자리를 다 잡도록 기다리는 번 수. 겹쳐 넣은 칸의 깊이보다 넉넉하게 둔다
+const NAME := 24 # 알림에서 이름 뒤에 말이 더 붙을 때 이름을 자르는 길이
 
 var module: Node
 var book: Book
@@ -34,7 +39,7 @@ var _title: Label
 var _tabs: Control
 var _undo: Button
 var _holder: Control
-var _toasts := UI.Toasts.new()
+var _toasts := ToastLine.new(_toast_room)
 var _add: Control
 var _sheet: Control
 var _clock_line: Label
@@ -43,6 +48,8 @@ var _held: Array[int] = [] # 마우스를 누른 채 떠난 칸. 손을 뗄 때 
 var _caret := {} # 다시 그리느라 없어진 칸의 글자 자리. 새로 만든 같은 칸이 이어받는다
 var _waiting := false
 var _day := ""
+var _seen := "" # 마지막으로 초점이 있던 카드나 시간표 칸. 빠른 추가에서 나올 때 돌아간다
+var _follow := "" # 방금 시간표에 넣거나 옮긴 칸. 시간표를 그릴 때 보이는 곳까지 따라간다
 
 
 func _init() -> void:
@@ -60,7 +67,9 @@ func _ready() -> void:
 	_fit()
 	_frame()
 	_toasts.z_index = 10
+	_toasts.placed.connect(_yield_title)
 	add_child(_toasts)
+	get_viewport().gui_focus_changed.connect(_note_focus)
 	book.changed.connect(_on_changed)
 	if module:
 		module.focus_changed.connect(_show_focus)
@@ -71,6 +80,8 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if book.changed.is_connected(_on_changed):
 		book.changed.disconnect(_on_changed)
+	if get_viewport().gui_focus_changed.is_connected(_note_focus):
+		get_viewport().gui_focus_changed.disconnect(_note_focus)
 
 
 func _own_theme() -> Theme:
@@ -88,7 +99,9 @@ func _frame() -> void:
 	_title = UI.label("", &"Title")
 	_clock_line = UI.label("", &"Small")
 	_tabs = UI.Segmented.new(TABS.map(func(t: Array) -> String: return t[1]), _tab_index())
-	_tabs.chosen.connect(func(i: int) -> void: show_view(TABS[i][0]))
+	_tabs.chosen.connect(func(i: int) -> void:
+		if TABS[i][0] != view: # 화면이 먼저 바뀌어 탭이 따라온 것이면 다시 그리지 않는다
+			show_view(TABS[i][0]))
 	_undo = UI.icon_button(&"undo", "실행 취소 (Ctrl+Z)", undo)
 	_undo.set_meta(&"key", "undo")
 	var help := UI.icon_button(&"keyboard", "글쇠 안내 (?)", open_help)
@@ -203,7 +216,11 @@ func _in_sight(scroll: ScrollContainer) -> bool:
 func refresh() -> void:
 	_day = book.today()
 	var kept := {}
-	_scrolls(_holder, func(s: ScrollContainer) -> void: kept[s.get_meta(&"key", "")] = Vector2(s.scroll_horizontal, s.scroll_vertical))
+	_scrolls(_holder, func(s: ScrollContainer) -> void:
+		if s.has_meta(&"goal"): # 아직 옮겨 가는 중이다
+			kept[s.get_meta(&"key")] = s.get_meta(&"goal")
+		elif not s.has_meta(&"new"): # 자리를 잡기 전에 또 그리면 맨 위를 보던 자리로 잘못 안다
+			kept[s.get_meta(&"key")] = Vector2(s.scroll_horizontal, s.scroll_vertical))
 	var focused := get_viewport().gui_get_focus_owner()
 	var key := ""
 	var order := []
@@ -213,6 +230,12 @@ func refresh() -> void:
 	UI.clear(_holder)
 	var made: Control = {today = TodayView, list = ListView, board = BoardView, project = ProjectView}[view].new(self)
 	_holder.add_child(made)
+	_scrolls(made, func(s: ScrollContainer) -> void:
+		var name: String = s.get_meta(&"key")
+		if kept.has(name):
+			s.set_meta(&"goal", kept[name])
+		else:
+			s.set_meta(&"new", true))
 	_title.text = _heading()
 	_show_focus()
 	_undo.disabled = not book.can_undo()
@@ -221,16 +244,64 @@ func refresh() -> void:
 		_tabs.select(_tab_index())
 	if key != "":
 		_focus_again(key, order)
+	# 다음 프레임까지 기다리면 그사이 맨 위가 한 번 보여 목록과 시간표가 깜박인다.
+	# 칸은 바깥부터 한 겹씩 미뤄서 자리를 잡으므로, 같은 프레임 안에서 그만큼 미룬 뒤에 옮긴다
+	for i in LAYERS:
+		_sorted.emit.call_deferred()
+		await _sorted
+		if not is_instance_valid(made) or not made.is_inside_tree(): # 그사이 또 다시 그렸다
+			return
+	if not _put_scrolls(made):
+		return
 	await get_tree().process_frame
-	if not is_instance_valid(made) or not made.is_inside_tree():
+	if not _put_scrolls(made): # 자리를 늦게 잡은 칸이 있으면 여기서 맞는다
 		return
 	_scrolls(made, func(s: ScrollContainer) -> void:
-		var name: String = s.get_meta(&"key", "")
-		if kept.has(name):
-			s.scroll_horizontal = int(kept[name].x)
-			s.scroll_vertical = int(kept[name].y)
+		s.remove_meta(&"goal")
+		s.remove_meta(&"new"))
+	_follow_block(made)
+
+
+# 보던 자리나 처음 보일 자리로 옮긴다. 그사이 판이 또 바뀌었으면 거짓
+func _put_scrolls(made: Control) -> bool:
+	if not is_instance_valid(made) or not made.is_inside_tree():
+		return false
+	_scrolls(made, func(s: ScrollContainer) -> void:
+		if s.has_meta(&"goal"):
+			s.scroll_horizontal = int(s.get_meta(&"goal").x)
+			s.scroll_vertical = int(s.get_meta(&"goal").y)
 		elif s.has_meta(&"start"):
 			s.scroll_vertical = int(s.get_meta(&"start").call()))
+	return true
+
+
+# 방금 시간표에 넣거나 옮긴 칸이 보이는 곳 밖에 있으면 다 보일 만큼만 따라간다.
+# 다른 화면에서 넣었으면 오늘 화면을 열 때 따라간다
+func _follow_block(made: Control) -> void:
+	if _follow == "" or view != "today":
+		return
+	var block := _keyed(made, _follow)
+	_follow = ""
+	var scroll := block.get_parent() if block else null
+	while scroll and not scroll is ScrollContainer:
+		scroll = scroll.get_parent()
+	if scroll == null:
+		return
+	var tall: float = scroll.size.y
+	var top: float = block.global_position.y - scroll.get_child(0).global_position.y # 방금 되돌린 자리는 다음 배치 때 옮겨지므로 안쪽 판에서 잰다
+	var gap := clampf((tall - block.size.y) / 2.0, 0.0, 40.0) # 앞뒤 시각도 함께 보이게 띄운다
+	var to := clampf(scroll.scroll_vertical, top + block.size.y + gap - tall, top - gap) if block.size.y < tall else top
+	to = clampf(roundf(to), 0.0, maxf(0.0, scroll.get_v_scroll_bar().max_value - tall))
+	if int(to) == scroll.scroll_vertical:
+		return
+	var sec := UI.seconds(self, 0.25)
+	if sec == 0.0:
+		scroll.scroll_vertical = int(to)
+		return
+	scroll.set_meta(&"goal", Vector2(scroll.scroll_horizontal, to))
+	var glide: Tween = scroll.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	glide.tween_property(scroll, "scroll_vertical", int(to), sec)
+	glide.tween_callback(scroll.remove_meta.bind(&"goal"))
 
 
 func _scrolls(node: Node, each: Callable) -> void:
@@ -277,6 +348,30 @@ func _focus_again(key: String, order: Array) -> void:
 					if c.task.id == order[i]:
 						c.grab_focus()
 						return
+
+
+func _note_focus(node: Control) -> void:
+	var key := str(node.get_meta(&"key", ""))
+	if (key.begins_with("card:") or key.begins_with("block:")) and _holder.is_ancestor_of(node):
+		_seen = key
+
+
+## 빠른 추가로 간다
+func start_add() -> void:
+	_add.field.grab_focus()
+
+
+## 빠른 추가에서 나온다. 방금 적은 카드, 적기 전에 보던 카드, 첫 카드 순서로 간다. 카드가 없으면 초점만 놓는다
+func leave_add(made := "") -> void:
+	var to: Control = _keyed(_holder, "card:%s" % made) if made != "" else null
+	if to == null and _seen != "":
+		to = _keyed(_holder, _seen)
+	if to == null:
+		to = _cards().pop_front()
+	if to:
+		to.grab_focus()
+	else:
+		_add.field.release_focus()
 
 
 func _heading() -> String:
@@ -389,6 +484,33 @@ func run(done: bool, news := "") -> bool:
 	return done
 
 
+# 알림을 띄울 자리. 제목 줄에서 탭(좁으면 되돌리기 버튼) 왼쪽이고, 아래로는 적는 칸(좁으면 탭)에 닿지 않는다.
+# 옆으로 판이 열려 있으면 판에도 닿지 않는다
+func _toast_room() -> Dictionary:
+	var here := get_global_transform().affine_inverse()
+	var line := here * _title.get_global_rect()
+	var stop := here * (_undo if narrow else _tabs).get_global_rect()
+	var under := here * (_tabs if narrow else _add).get_global_rect()
+	var right := minf(stop.position.x, _sheet_left())
+	return {zone = Rect2(line.position.x, 4.0, right - 12.0 - line.position.x, under.position.y - 8.0), middle = stop.get_center().y}
+
+
+# 옆에서 열린 판의 왼쪽 끝. 아래에서 올라오는 판은 폭이 화면만 하고 제목 줄에 닿지 않는다
+func _sheet_left() -> float:
+	var wide: float = _sheet._panel.size.x + 12.0 if is_instance_valid(_sheet) else 0.0
+	return size.x - wide if wide < size.x * 0.8 else size.x
+
+
+# 알림이 길어 제목까지 닿으면 그동안 제목을 비켜 준다. 글이 겹쳐 보이지 않는다
+func _yield_title(box: Rect2) -> void:
+	for words: Label in [_title, _clock_line]:
+		words.self_modulate.a = 0.0 if box.has_area() and box.grow(8.0).intersects(words.get_global_rect()) else 1.0
+
+
+static func _brief(text: String) -> String:
+	return text if text.length() <= NAME else text.left(NAME - 1).strip_edges() + "…"
+
+
 func say(text: String, action := "", work := Callable()) -> void:
 	_toasts.say(text, action, work)
 
@@ -402,10 +524,13 @@ func toggle(id: String) -> void:
 		return
 	# 확인 표시가 차는 것을 보여 준 다음에 옮긴다
 	await get_tree().create_timer(UI.seconds(self, 0.22)).timeout
-	if run(book.finish(id), "완료됨: %s" % t.text) and not t.repeat.is_empty():
+	var done := book.finish(id)
+	var news := "완료됨: %s" % t.text
+	if done and not t.repeat.is_empty(): # 알림은 하나만 뜨므로 다음 날짜도 함께 적는다
 		var next: Array = book.tasks.filter(func(x: Dictionary) -> bool: return x.get("series", "") == t.get("series", t.id) and x.done == null)
 		if not next.is_empty():
-			_toasts.say("다음은 %s입니다." % Day.name_of(next[-1].due, book.today()))
+			news = "완료됨: %s, 다음은 %s" % [_brief(t.text), Day.name_of(next[-1].due, book.today())]
+	run(done, news)
 
 
 func pick(id: String, on: bool, before := "") -> void:
@@ -431,7 +556,15 @@ func schedule(id: String) -> void:
 	if at < 0:
 		say("오늘은 %s 비는 시간이 없습니다." % Day.length_name(length))
 		return
-	run(book.put_block(id, book.today(), at, length) != "", "%s에 넣음: %s" % [Day.clock_name(Day.clock(at)), t.text])
+	put_block(id, book.today(), at, length, "", "%s에 넣음: %s" % [Day.clock_name(Day.clock(at)), t.text])
+
+
+## 시간표에 넣거나 옮기고, 그 칸이 보이는 곳까지 따라간다
+func put_block(id: String, day: String, start: int, length := 0, block := "", news := "") -> bool:
+	var made := book.put_block(id, day, start, length, block)
+	if made != "":
+		_follow = "block:%s" % made
+	return run(made != "", news)
 
 
 func focus_on(id: String, minutes := 0) -> void:
@@ -464,7 +597,7 @@ func added(t: Dictionary) -> bool:
 	var today := book.today()
 	var shown: bool = view == "board" or (view == "today" and (t.due == "" or t.due <= Day.add(today, 2))) or (view == "list" and (t.state == "inbox" or (group == "next" and t.due <= today) or (group == "planned" and t.due > today))) or (view == "project" and t.project == project)
 	if not shown:
-		run(true, "추가됨: %s%s" % [t.text, " (%s)" % Day.name_of(t.due, today) if t.due != "" else ""])
+		run(true, "추가됨: %s, %s" % [_brief(t.text), Day.name_of(t.due, today)] if t.due != "" else "추가됨: %s" % t.text)
 	return true
 
 
@@ -661,7 +794,7 @@ func open_help() -> void:
 		["N", "할 일 추가"], ["1  2  3  4", "오늘, 할 일, 보드, 프로젝트"], ["위  아래", "카드 옮겨 다니기"], ["Space", "완료"], ["Enter", "자세히"],
 		["T", "오늘의 세 가지에 넣기, 빼기"], ["B", "오늘 빈 시간에 넣기"], ["F", "집중 시작"], ["I", "중요 표시"],
 		["Ctrl + 위  아래", "순서 바꾸기"], ["Ctrl + 왼쪽  오른쪽", "보드에서 옆 칸으로"], ["Delete", "삭제"],
-		["Ctrl + Z", "실행 취소"], ["Ctrl + Shift + Z", "다시 하기"], ["Esc", "닫기"],
+		["Ctrl + Z", "실행 취소"], ["Ctrl + Shift + Z", "다시 하기"], ["Esc", "닫기, 적는 칸에서 카드로"],
 	]:
 		var key := UI.badge(pair[0], &"slate", &"Small")
 		var holder := UI.row(0, [key])
@@ -695,7 +828,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		open_help()
 	else:
 		match ev.keycode:
-			KEY_N, KEY_SLASH: _add.field.grab_focus()
+			KEY_N, KEY_SLASH: start_add()
 			KEY_1, KEY_2, KEY_3, KEY_4: show_view(TABS[ev.keycode - KEY_1][0])
 			KEY_UP, KEY_DOWN:
 				# 초점이 없을 때 처음 누르면 첫 카드로 간다

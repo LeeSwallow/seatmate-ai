@@ -322,7 +322,7 @@ func _board() -> void:
 	t.same(task("교수님께 추천서 부탁드리기").state, "next", "한도 셋이 차면 받지 않는다")
 	t.ok(s._toasts.get_child_count() > 0, "까닭을 알린다")
 	# 끌어서 완료로
-	var from := card("선행연구 장 초고").global_position + Vector2(90, 14) # 가운데는 알림이 가린다
+	var from := card("선행연구 장 초고").get_global_rect().get_center() # 알림이 떠 있어도 카드를 가리지 않는다
 	var done: Control = all(s, func(c: Control) -> bool: return c is ScrollContainer and c.get_meta(&"key", "") == "column:done")[0]
 	await drag(from, done.get_global_rect().get_center())
 	await rest()

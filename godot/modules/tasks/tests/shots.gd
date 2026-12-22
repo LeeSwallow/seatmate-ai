@@ -9,6 +9,9 @@ const LIST := [
 	["today-1280", Vector2i(1280, 720), {mode = "light"}, "today"],
 	["today-1920", Vector2i(1920, 1080), {mode = "light", scale = 1.1}, "today"],
 	["today-dark-tablet", Vector2i(1280, 960), {mode = "dark", scale = 1.1}, "today"],
+	["empty-1280", Vector2i(1280, 720), {mode = "light"}, "empty"],
+	["empty-dark-150", Vector2i(1280, 960), {mode = "dark", scale = 1.5}, "empty"],
+	["late-1280", Vector2i(1280, 720), {mode = "light"}, "late"],
 	["add-1280", Vector2i(1280, 720), {mode = "light"}, "add"],
 	["list-1280", Vector2i(1280, 720), {mode = "light"}, "list"],
 	["list-dark-1920", Vector2i(1920, 1080), {mode = "dark", scale = 1.1}, "list"],
@@ -69,6 +72,11 @@ func _shot(spec: Array) -> void:
 					s.open_detail(t.id)
 		"drag": await _drag(view, s._cards()[3], spec[4])
 		"help": s.open_help()
+		"empty": # 처음 켠 화면
+			demo.tasks.book.load_from(null)
+			s.refresh()
+		"late": # 저녁에야 비는 긴 일을 B로 넣으면 시간표가 따라간다
+			s.schedule(demo.tasks.book.add("기말 보고서 쓰기", {due = "2026-12-22", est = 6}).id)
 		"today":
 			var cards: Array = s._cards()
 			if spec[0] == "today-1280":
