@@ -12,6 +12,7 @@ const Matcher := preload("../games/doodle/matcher.gd")
 const Stage := preload("../ui/stage.gd")
 const Fake := preload("fake_ctx.gd")
 const Catch := preload("catch.gd")
+const Look := preload("../../theme/theme_builder.gd")
 const HOME := "res://modules/minigames"
 
 var _catch := Catch.new()
@@ -41,13 +42,18 @@ func _run() -> void:
 	await _autoplay()
 	await _cans_rules()
 	await _refs_rules()
+	await _refs_format()
 	await _sill_rules()
 	await _doodle_rules()
+	await _doodle_page()
 	_matcher()
 	await _input()
 	await _module()
 	await _user_game()
 	await _screen()
+	await _shelf_layout()
+	await _shelf_live()
+	await _play_live_scale()
 	ok(_catch.errors.is_empty(), "실행 중 오류: %s" % [_catch.errors.slice(0, 5)])
 	print("미니게임 시험 %d개 중 %d개 틀림" % [_count, _bad])
 	quit(1 if _bad else 0)
@@ -346,6 +352,70 @@ func _refs_rules() -> void:
 	l.drop()
 
 
+## 학위논문 양식: 국내 문헌을 가나다순으로 먼저, 국외 문헌은 그 뒤에 ABC순. 글자 차례대로만 놓으면 틀린다
+func _refs_format() -> void:
+	var l: RefCounted = await load_game("refs")
+	var bad := []
+	for level in [1, 2, 3]:
+		for s in 30:
+			var t := begin(l, s, level)
+			for sheet in 2:
+				t.sheet = sheet
+				t._deal()
+				var right: Array = t.sorted(t.cards)
+				var far: Array = right.filter(func(c: Dictionary) -> bool: return c.abroad).map(func(c: Dictionary) -> String: return c.name)
+				var abc := far.duplicate()
+				abc.sort()
+				var plain: Array = t.cards.duplicate()
+				plain.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.name < b.name if a.name != b.name else a.year < b.year if a.year != b.year else a.title < b.title)
+				var fine: bool = t.cards.size() == t.COUNT[level - 1][sheet] and far.size() == t.ABROAD[level - 1][sheet] and not t.abroad_first(right) and far == abc and plain != right and t.misplaced(t.cards, right).size() >= mini(3, t.cards.size() - 2)
+				if not fine:
+					bad.append("난이도 %d 씨앗 %d %d장: %s" % [level, s, sheet + 1, right.map(func(c: Dictionary) -> String: return c.name)])
+			ok(t.rules().size() == level + 1, "난이도 %d의 쪽지에는 규칙 %d개" % [level, level + 1]) if s == 0 else null
+			t.free()
+	ok(bad.is_empty(), "장마다 국외 문헌이 섞이고, 국내 문헌 뒤에 ABC순이 맞는 차례다: %s" % [bad.slice(0, 3)])
+	# 국외 문헌을 앞에 두면 처음 한 번은 규칙을 짚어 주고, 그다음부터는 몇 개 옮기면 되는지 말한다
+	var g := begin(l, 2, 1)
+	var said := []
+	g.said.connect(func(x: Dictionary) -> void: said.append(x.text))
+	var right: Array = g.sorted(g.cards)
+	g.cards = right.slice(right.size() - 1) + right.slice(0, right.size() - 1)
+	var hints: Array = g.lines.abroad.map(func(x: Dictionary) -> String: return x.text)
+	g.check()
+	g.check()
+	ok(said.size() == 2 and said[0] in hints and said[1] not in hints and g.state == &"play", "국외 문헌이 앞에 있으면 한 번 짚어 준다: %s" % [said])
+	# 이름과 제목이 줄에, 규칙이 쪽지에 들어간다
+	var w: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HOME + "/games/refs/words.json"))
+	var bold: Font = g.font(620)
+	var thin: Font = g.font(450)
+	var widest := func(texts: Array, f: Font, px: int) -> float:
+		return texts.map(func(t: String) -> float: return f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x).max()
+	var near: Array = []
+	for f: String in w.families:
+		for n: String in w.givens:
+			near.append("%s%s (2020)" % [f, n])
+	var abroad: Array = []
+	for f: String in w.abroad.families:
+		for n: String in w.abroad.initials:
+			abroad.append("%s, %s (2020)" % [f, n])
+	var room: float = g.WIDE - 70.0 # 이름 앞 손잡이 40, 사이 12, 오른쪽 여백
+	var fits := [
+		widest.call(near, bold, 19) + widest.call(w.titles, thin, 19), widest.call(abroad, bold, 19) + widest.call(w.abroad.titles, thin, 19),
+		widest.call(w.journals.map(func(j: String) -> String: return j + ", 30(4), 89–134"), thin, 15), widest.call(w.abroad.journals.map(func(j: String) -> String: return j + ", 30(4), 89–134"), thin, 15),
+	]
+	ok(fits.max() <= room, "가장 긴 이름과 제목도 한 줄에 들어간다: %s / %.0f" % [fits, room])
+	var note: float = widest.call(g.RULES, g.hand(), g.NOTE_PX) + 18.0
+	ok(note <= g.NOTE.size.x - 6.0 and 50.0 + 42.0 * g.RULES.size() + 10.0 <= g.NOTE.size.y, "규칙 네 줄이 쪽지에 들어간다: %.0f / %.0f" % [note, g.NOTE.size.x])
+	ok(_plain_words(g.LABELS.values()), "단추 글에 존댓말이 섞이지 않는다: %s" % [g.LABELS.values()])
+	g.free()
+	l.drop()
+
+
+## 단추 글은 반말이나 "-기"로 쓴다. 해요체, 합쇼체로 끝나면 거짓
+func _plain_words(texts: Array) -> bool:
+	return texts.all(func(t: String) -> bool: return not (t.ends_with("요") or t.ends_with("니다") or t.ends_with("세요")))
+
+
 func _sill_rules() -> void:
 	var l: RefCounted = await load_game("sill")
 	for level in [1, 2, 3]:
@@ -416,6 +486,39 @@ func _doodle_rules() -> void:
 	var a := play(l, 77, 3)
 	var size_of := JSON.stringify(a[0].detail).length()
 	ok(a[0].detail.doodle.strokes.size() > 0 and size_of < 6000, "달력에 남기는 낙서 %d바이트" % size_of)
+	l.drop()
+
+
+## 단추와 그리는 곳 밑은 모두 종이다. 공책 그림을 직접 보고 스프링 고리나 표지에 걸치지 않았는지 본다
+func _doodle_page() -> void:
+	var l: RefCounted = await load_game("doodle")
+	var g := begin(l, 4, 1)
+	var img: Image = (l.art.bg_notebook as Texture2D).get_image()
+	if img.is_compressed():
+		img.decompress()
+	var k: float = img.get_width() / g.SIZE.x
+	var paper: Color = img.get_pixel(int(g.PAPER.get_center().x * k), int(g.PAPER.get_center().y * k))
+	for pair: Array in [["되돌리기", g.UNDO], ["다 그렸어", g.DONE], ["그리는 곳", g.PAPER]]:
+		var r: Rect2 = pair[1]
+		var worst := 0.0
+		for y in range(int(r.position.y * k), int(r.end.y * k), 2):
+			for x in range(int(r.position.x * k), int(r.end.x * k), 2):
+				var c := img.get_pixel(x, y)
+				worst = maxf(worst, Vector3(c.r - paper.r, c.g - paper.g, c.b - paper.b).length())
+		ok(worst < 0.2, "%s 밑은 모두 종이다(종이와 가장 다른 색 %.2f, 고리는 0.6쯤)" % [pair[0], worst])
+	ok(g.UNDO.position.x - g.RING >= 12.0 and not g.PAPER.intersects(g.UNDO) and not g.PAPER.intersects(g.DONE), "되돌리기는 고리에서 떨어져 있고, 그리는 곳은 단추에 닿지 않는다")
+	ok(_plain_words(g.LABELS.values()), "낙서의 단추와 안내에 존댓말이 섞이지 않는다: %s" % [g.LABELS.values()])
+	# 줄인 낙서는 그리는 곳의 비율 그대로다
+	g.pointer(&"down", g.PAPER.position, 0.5, false)
+	for i in 12:
+		g.pointer(&"move", g.PAPER.end, 0.5, false)
+	g.pointer(&"up", g.PAPER.end, 0.5, false)
+	var line: Array = g._keep(false).strokes[0]
+	var xs := range(0, line.size(), 2).map(func(i: int) -> int: return line[i])
+	var ys := range(1, line.size(), 2).map(func(i: int) -> int: return line[i])
+	var wide: int = ceili(g.PAPER.size.x * 100.0 / g.PAPER.size.y)
+	ok(line.slice(0, 2) == [0, 0] and xs.max() <= wide and xs.max() >= wide - 2 and ys.max() <= 100 and ys.max() >= 99, "낙서는 그리는 곳 높이를 100으로 줄여 남긴다: %s" % [line])
+	g.free()
 	l.drop()
 
 
@@ -640,6 +743,136 @@ func _screen() -> void:
 		m.close()
 		await process_frame
 		ok(s._play == null and s._shelf != null, "닫으면 고르는 화면으로")
+	m.teardown()
+	m.free()
+	host.queue_free()
+	await process_frame
+
+
+## 게임 고르는 책장은 창의 폭을 고루 쓴다. 오른쪽만 비거나 마지막 줄에 카드 하나만 남지 않는다
+func _shelf_layout() -> void:
+	var Screen := preload("../ui/games_screen.gd")
+	ok(Screen.plan_columns(1864, 4) == 4 and Screen.plan_columns(1224, 4) == 2 and Screen.plan_columns(744, 4) == 1 and Screen.plan_columns(1224, 4, 1.5) == 2, "폭에 맞춰 한 줄의 카드 수를 정한다")
+	ok(Screen.plan_columns(1224, 5) == 3 and Screen.plan_columns(1864, 7) == 4 and Screen.plan_columns(0, 4) == 1 and Screen.plan_columns(1864, 0) == 1, "마지막 줄에 하나만 남지 않게 고르게 나눈다")
+	for want: Array in [[Vector2i(1920, 1080), 4], [Vector2i(1280, 720), 2], [Vector2i(3840, 2160), 4], [Vector2i(800, 900), 1]]:
+		var ctx := Fake.make("2026-12-22 14:00")
+		var m := Module.new()
+		root.add_child(m)
+		m.setup(ctx)
+		var host := SubViewport.new()
+		host.size = want[0]
+		root.add_child(host)
+		var s: Control = m.make_screen()
+		host.add_child(s)
+		for i in 4:
+			await process_frame
+		var boxes: Array = s._grid.get_children().map(func(c: Control) -> Rect2: return c.get_global_rect())
+		var frame: Rect2 = s._frame.get_global_rect()
+		var left: float = boxes.map(func(b: Rect2) -> float: return b.position.x).min() - frame.position.x
+		var right: float = frame.end.x - boxes.map(func(b: Rect2) -> float: return b.end.x).max()
+		var widths: Array = boxes.map(func(b: Rect2) -> float: return roundf(b.size.x))
+		ok(s._grid.columns == want[1] and absf(left - right) <= 2.0 and widths.max() - widths.min() <= 1.0 and widths.max() <= Screen.CARD_MOST + 1.0, "%s: 한 줄에 %d개, 양옆 여백 %.0f와 %.0f, 카드 폭 %s" % [want[0], s._grid.columns, left, right, widths])
+		m.teardown()
+		m.free()
+		host.queue_free()
+		await process_frame
+
+
+## 책장을 열어 둔 채로 창 크기와 글자 크기를 바꾼다. 늘 지금 폭과 지금 글자 크기로 다시 놓이고, 어떤 단추도 창 밖으로 나가지 않는다
+func _shelf_live() -> void:
+	var Screen := preload("../ui/games_screen.gd")
+	var ctx := Fake.make("2026-12-22 14:00")
+	var m := Module.new()
+	root.add_child(m)
+	m.setup(ctx)
+	ctx.bus.publish(&"theme.changed", {theme = Look.build({scale = 1.0})})
+	var host := SubViewport.new()
+	host.size = Vector2i(1920, 1080)
+	root.add_child(host)
+	var s: Control = m.make_screen()
+	host.add_child(s)
+	for i in 4:
+		await process_frame
+	for want: Array in [[Vector2i(1920, 1080), 4], [Vector2i(1280, 720), 2], [Vector2i(1500, 800), 2], [Vector2i(800, 900), 1], [Vector2i(1920, 1080), 4], [Vector2i(800, 600), 1], [Vector2i(1280, 720), 2]]:
+		host.size = want[0]
+		for i in 4:
+			await process_frame
+		var bad := _shelf_faults(s, host)
+		ok(s._grid.columns == want[1] and bad == "", "열어 둔 채 창을 %s로 바꾼다: 한 줄에 %d개 %s" % [want[0], s._grid.columns, bad])
+	# 카드가 화면을 밀어 넓히지 않는다. 밀면 창을 줄여도 화면이 카드 폭에 붙들린다
+	ok(s._grid.get_combined_minimum_size().x > 700.0 and s.get_combined_minimum_size().x < 100.0, "카드 줄은 %.0f이 필요해도 화면은 %.0f까지 좁아질 수 있다" % [s._grid.get_combined_minimum_size().x, s.get_combined_minimum_size().x])
+	# 글자를 키우고 줄이면 처음 한 번에 바로 맞는다. 한 박자 늦게 예전 크기로 놓이지 않는다
+	host.size = Vector2i(1920, 1080)
+	for want: Array in [[1.5, 2], [1.0, 4], [1.5, 2], [1.4, 2], [1.0, 4]]:
+		ctx.bus.publish(&"theme.changed", {theme = Look.build({scale = want[0]})})
+		for i in 4:
+			await process_frame
+		var least: float = s._grid.get_child(0).custom_minimum_size.x
+		var bad := _shelf_faults(s, host)
+		ok(s._grid.columns == want[1] and is_equal_approx(least, Screen.CARD * want[0]) and bad == "", "열어 둔 채 글자를 %d%%로: 한 줄에 %d개, 가장 좁은 폭 %.0f %s" % [roundi(want[0] * 100), s._grid.columns, least, bad])
+	# 줄 수가 바뀌는 언저리의 폭에서도, 세로 막대가 있든 없든 넘치지 않는다
+	for k: float in [1.0, 1.5]:
+		ctx.bus.publish(&"theme.changed", {theme = Look.build({scale = k})})
+		var faults := []
+		for high: int in [700, 1400]:
+			for wide: int in range(2600, 640, -7):
+				host.size = Vector2i(wide, high)
+				await process_frame
+				await process_frame
+				var bad := _shelf_faults(s, host)
+				if bad != "":
+					faults.append("%dx%d %s" % [wide, high, bad])
+		ok(faults.is_empty(), "글자 %d%%에서 창을 2600부터 640까지 줄여도 넘치지 않는다: %d곳 %s" % [roundi(k * 100), faults.size(), faults.slice(0, 3)])
+	m.teardown()
+	m.free()
+	host.queue_free()
+	await process_frame
+
+
+## 책장이 창에 맞지 않는 까닭. 맞으면 빈 글
+func _shelf_faults(s: Control, host: SubViewport) -> String:
+	if absf(s.size.x - host.size.x) > 0.5:
+		return "화면 폭 %.0f" % s.size.x
+	var bar: HScrollBar = s._shelf.get_h_scroll_bar()
+	if bar.max_value > bar.page + 0.5 or s._shelf.scroll_horizontal != 0:
+		return "옆으로 %.0f 넘침" % (bar.max_value - bar.page)
+	for b: Button in s.find_children("*", "Button", true, false):
+		var r := b.get_global_rect()
+		if r.position.x < 0.0 or r.end.x > host.size.x:
+			return "'%s' 단추가 %.0f~%.0f" % [b.text, r.position.x, r.end.x]
+	return ""
+
+
+## 게임을 하는 중에 글자 크기를 바꿔도 바로 지금 크기로 놓인다
+func _play_live_scale() -> void:
+	var ctx := Fake.make("2026-12-22 14:00")
+	var m := Module.new()
+	root.add_child(m)
+	m.setup(ctx)
+	ctx.bus.publish(&"theme.changed", {theme = Look.build({scale = 1.0})})
+	var host := SubViewport.new()
+	host.size = Vector2i(1280, 720)
+	root.add_child(host)
+	var s: Control = m.make_screen()
+	host.add_child(s)
+	ctx.bus.publish(&"minigame.start", {id = "refs"})
+	for i in 300:
+		await process_frame
+		if s._play._state == &"ready":
+			break
+	s._play.play()
+	await process_frame
+	var tops := []
+	for k: float in [1.0, 1.5, 1.0]:
+		ctx.bus.publish(&"theme.changed", {theme = Look.build({scale = k})})
+		for i in 3:
+			await process_frame
+		tops.append(roundi(s._play.stage.position.y))
+		var side: Rect2 = s._play._side.get_global_rect()
+		ok(s._play._state == &"play" and absf(s._play._head.size.y - (60.0 * k - 8.0)) < 0.5 and side.end.x <= host.size.x, "노는 중에 글자를 %d%%로: 윗줄 높이 %.0f, 옆자리 끝 %.0f" % [roundi(k * 100), s._play._head.size.y, side.end.x])
+	ok(tops[1] > tops[0] and tops[2] == tops[0], "무대도 윗줄을 따라 내려갔다가 돌아온다: %s" % [tops])
+	m.close()
+	await process_frame
 	m.teardown()
 	m.free()
 	host.queue_free()

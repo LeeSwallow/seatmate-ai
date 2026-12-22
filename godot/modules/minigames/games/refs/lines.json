@@ -19,7 +19,11 @@
   ],
   "some": [
     { "emotion": "curious", "text": "{n}개만 옮기면 되겠다. 표시해 둘게." },
-    { "emotion": "neutral", "text": "음, {n}개가 자리가 아니야. 연도도 한번 봐 봐." }
+    { "emotion": "neutral", "text": "음, {n}개가 자리가 아니야. 쪽지 한번 봐 봐." }
+  ],
+  "abroad": [
+    { "emotion": "curious", "text": "영어 논문은 국내 거 다 놓은 다음이야. 학교 양식이 그래." },
+    { "emotion": "neutral", "text": "영어로 된 건 맨 뒤로 모아야 해. 그냥 글자 순서면 앞에 오거든." }
   ],
   "titles": [
     { "emotion": "laugh", "text": "제목 봤어? 이거 내가 진짜로 인용한 거야." },

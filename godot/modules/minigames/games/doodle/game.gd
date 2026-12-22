@@ -4,10 +4,16 @@ extends "../../core/minigame.gd"
 
 const Matcher := preload("matcher.gd")
 
-const PAPER := Rect2(612, 106, 382, 474) # 그리는 곳(오른쪽 장)
+## 오른쪽 장은 x 603~1001, y 아래 끝 639이고, 스프링 고리가 x 619까지 나와 있다(art/bg_notebook.png를 잰 값).
+## 단추는 고리와 장의 오른쪽 끝, 아래 끝에서 똑같이 15씩 떨어뜨리고, 그리는 곳은 고리와 단추에 닿지 않게 둔다.
+const RING := 619.0
+const PAPER := Rect2(626, 106, 368, 462) # 그리는 곳(오른쪽 장)
 const LEFT := Rect2(206, 106, 376, 520) # 왼쪽 장
-const UNDO := Rect2(614, 586, 110, 46)
-const DONE := Rect2(862, 586, 132, 46)
+const UNDO := Rect2(634, 578, 110, 46)
+const DONE := Rect2(854, 578, 132, 46)
+## 단추 글. 하린에게 건네는 말은 반말("다 그렸어"), 도구는 "-기"로 쓰고 존댓말은 섞지 않는다.
+## 빈 종이의 안내는 하린의 공책에 하린의 글씨로 적힌 말이라 이것도 반말이다.
+const LABELS := {undo = "되돌리기", done = "다 그렸어", hint = "여기에 그려 봐"}
 const SURE := 0.11 # 이보다 가까우면 자신 있게 말한다
 const MAYBE := 0.16 # 이보다 멀면 그리는 중에는 아무 말도 하지 않는다
 
@@ -25,7 +31,7 @@ var state := &"draw" # draw, think, shown
 var wait := 0.0
 var quiet := 0.0 # 마지막으로 획을 그은 뒤 지난 초
 var over_button := 0
-var cursor := Vector2(803, 340)
+var cursor := PAPER.get_center()
 var show_cursor := false
 var _held := {}
 var _queue: Array = [] # 견줄 차례를 기다리는 낱말. 한 프레임에 몇 개씩만 본다
@@ -322,9 +328,9 @@ func _draw_front() -> void:
 	for i in past.size(): # 지금까지 그린 것
 		_small(Rect2(LEFT.position.x + 14 + i * 71, 542, 66, 80), past[i])
 	if strokes.is_empty() and state == &"draw":
-		_front.draw_string(hand(), Vector2(PAPER.position.x, PAPER.get_center().y), "여기에 그리세요", HORIZONTAL_ALIGNMENT_CENTER, PAPER.size.x, 32, Color(gray, 0.75))
-	_button(UNDO, "되돌리기", false, over_button == 1, strokes.is_empty() or state != &"draw")
-	_button(DONE, "다 그렸어", true, over_button == 2, state != &"draw")
+		_front.draw_string(hand(), Vector2(PAPER.position.x, PAPER.get_center().y), LABELS.hint, HORIZONTAL_ALIGNMENT_CENTER, PAPER.size.x, 32, Color(gray, 0.75))
+	_button(UNDO, LABELS.undo, false, over_button == 1, strokes.is_empty() or state != &"draw")
+	_button(DONE, LABELS.done, true, over_button == 2, state != &"draw")
 	if show_cursor:
 		_front.draw_circle(cursor, 7.0 if pen else 10.0, Color("#1667d9"), pen.size() > 0, -1.0 if pen else 2.5, true)
 
@@ -336,7 +342,7 @@ func _small(r: Rect2, p: Dictionary) -> void:
 	b.set_border_width_all(2)
 	b.set_corner_radius_all(8)
 	_front.draw_style_box(b, r)
-	var k := minf(r.size.x / 81.0, r.size.y / 100.0) * 0.9
+	var k := minf(r.size.x / (PAPER.size.x * 100.0 / PAPER.size.y), r.size.y / 100.0) * 0.9 # _keep이 높이를 100으로 줄였다
 	for s: Array in p.strokes:
 		var line := PackedVector2Array()
 		for i in range(0, s.size(), 2):

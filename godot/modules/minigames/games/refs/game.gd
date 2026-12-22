@@ -1,5 +1,7 @@
 extends "../../core/minigame.gd"
-## 참고문헌 정리. 뒤섞인 줄을 끌어서 이름, 연도, 제목 차례로 놓는다.
+## 참고문헌 정리. 뒤섞인 줄을 끌어서 학위논문 양식대로 놓는다.
+## 국내 문헌을 먼저 저자 가나다순으로, 국외 문헌은 그 뒤에 성의 ABC순으로 놓는다. 그냥 글자 차례로 늘어놓으면 영문이 앞에 와서 틀린다.
+## 보통부터는 같은 사람의 글(이른 해 먼저), 어려움에서는 같은 해의 글(제목 가나다순)이 섞인다.
 ## 틀린 줄을 세지 않고 "몇 개만 옮기면 되는지"를 알려 준다. 가장 적게 옮기는 수라서 거의 다 맞았으면 하나라고 나온다.
 
 const LEFT := 300.0
@@ -8,11 +10,19 @@ const TOP := 78.0
 const ROW := 62.0 # 줄 사이
 const TALL := 54.0
 const DONE := Rect2(478, 652, 250, 48)
-const NOTE := Rect2(962, 150, 206, 236)
+const NOTE := Rect2(956, 150, 232, 262)
+const COUNT := [[5, 6], [6, 7], [7, 8]] # 난이도별, 장별 줄 수
+## 그 가운데 국외 문헌. 보통에서 같은 사람을 섞으려면 국내 문헌이 넉 줄, 어려움에서 같은 해까지 섞으려면 여섯 줄은 있어야 한다
+const ABROAD := [[2, 2], [2, 2], [1, 2]]
+## 쪽지에 적는 규칙. 쉬움은 둘, 보통은 셋, 어려움은 넷을 보여 준다
+const RULES := ["1. 국내 문헌 가나다순", "2. 국외 문헌은 뒤에 ABC순", "3. 같은 사람은 이른 해 먼저", "4. 같은 해면 제목 가나다순"]
+const NOTE_PX := 26
+## 단추 글. 하린에게 건네는 말이라 반말로 쓰고, 맞은 뒤에도 존댓말로 바꾸지 않는다
+const LABELS := {check = "다 됐어", right = "맞았어"}
 
 var sheets := 2
 var sheet := 0
-var cards: Array = [] # 놓인 차례대로 {name, year, title, rest, y, mark}
+var cards: Array = [] # 놓인 차례대로 {name, year, title, rest, abroad, y, mark}
 var tries := 0
 var points: Array = []
 var at := -1 # 고른 줄. cards.size()면 '다 됐어'
@@ -24,6 +34,7 @@ var wait := 0.0
 var _words: Dictionary = {}
 var _front := Control.new()
 var _talked := false
+var _told_abroad := false # 국외 문헌이 앞에 있다고 한 번 알려 줬다
 var _plan: Array = []
 
 
@@ -39,12 +50,14 @@ func _begin() -> void:
 
 ## 새 종이 한 장
 func _deal() -> void:
-	var count: int = [[5, 6], [6, 7], [7, 8]][level - 1][sheet]
-	var people: Array = rng.some(_words.families, count).map(func(f: String) -> String: return f + rng.pick(_words.givens))
-	var titles := rng.some(_words.titles, count)
+	var count: int = COUNT[level - 1][sheet]
+	var far: int = ABROAD[level - 1][sheet]
+	var near := count - far
+	var people: Array = rng.some(_words.families, near).map(func(f: String) -> String: return f + rng.pick(_words.givens))
+	var titles := rng.some(_words.titles, near)
 	cards = []
-	for i in count:
-		cards.append({name = people[i], year = 2008 + rng.below(18), title = titles[i], mark = false})
+	for i in near:
+		cards.append({name = people[i], year = 2008 + rng.below(18), title = titles[i], mark = false, abroad = false})
 	if level >= 2: # 같은 사람이 쓴 것
 		cards[1].name = cards[0].name
 		while cards[1].year == cards[0].year:
@@ -57,7 +70,12 @@ func _deal() -> void:
 		cards[4].name = cards[5].name
 		cards[4].year = cards[5].year
 	for c: Dictionary in cards:
-		c.rest = "%s, %d(%d), %d–%d" % [rng.pick(_words.journals), 1 + rng.below(30), 1 + rng.below(4), 10 + rng.below(80), 95 + rng.below(40)]
+		c.rest = _where(_words.journals)
+	var abroad: Dictionary = _words.abroad
+	var authors := rng.some(abroad.families, far)
+	var heads := rng.some(abroad.titles, far)
+	for i in far:
+		cards.append({name = "%s, %s" % [authors[i], rng.pick(abroad.initials)], year = 2008 + rng.below(18), title = heads[i], mark = false, abroad = true, rest = _where(abroad.journals)})
 	var right := sorted(cards)
 	while true: # 이미 맞은 차례나, 한 줄만 옮기면 끝나는 차례로는 시작하지 않는다
 		cards = rng.shuffled(cards)
@@ -73,13 +91,32 @@ func _deal() -> void:
 	progress(sheet, sheets, "%d줄" % count)
 
 
+## 학술지 이름, 권(호), 쪽
+func _where(journals: Array) -> String:
+	return "%s, %d(%d), %d–%d" % [rng.pick(journals), 1 + rng.below(30), 1 + rng.below(4), 10 + rng.below(80), 95 + rng.below(40)]
+
+
+## 맞는 차례: 국내 문헌 먼저, 그 안에서 저자, 연도, 제목 차례
 static func sorted(list: Array) -> Array:
 	var out := list.duplicate()
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a.get("abroad", false) != b.get("abroad", false):
+			return not a.get("abroad", false)
 		if a.name != b.name:
 			return a.name < b.name
 		return a.year < b.year if a.year != b.year else a.title < b.title)
 	return out
+
+
+## 국외 문헌이 국내 문헌보다 앞에 놓인 데가 있는지
+static func abroad_first(list: Array) -> bool:
+	var seen := false
+	for c: Dictionary in list:
+		if c.get("abroad", false):
+			seen = true
+		elif seen:
+			return true
+	return false
 
 
 ## 가장 적게 옮겨서 맞추려면 어느 줄을 옮겨야 하는지(가장 긴 오름차순을 남긴다)
@@ -137,7 +174,11 @@ func check() -> void:
 		progress(sheet + 1, sheets)
 	else:
 		sound("soft")
-		say("one" if wrong.size() == 1 else "some", {n = wrong.size()})
+		if abroad_first(cards) and not _told_abroad: # 가장 흔한 실수라 처음 한 번은 규칙을 짚어 준다
+			_told_abroad = true
+			say("abroad")
+		else:
+			say("one" if wrong.size() == 1 else "some", {n = wrong.size()})
 
 
 func _end() -> void:
@@ -231,8 +272,12 @@ func _draw_front() -> void:
 	if grabbed >= 0:
 		_draw_card(grabbed)
 	var on := at == cards.size()
-	_box(DONE, Color("#0f55b8") if on else Color("#1667d9"), 12, Color("#0a2f66") if on and by_key else Color.TRANSPARENT)
-	_center("다 됐어" if state == &"play" else "맞았어요", DONE, 20, Color.WHITE)
+	if state == &"play":
+		_box(DONE, Color("#0f55b8") if on else Color("#1667d9"), 12, Color("#0a2f66") if on and by_key else Color.TRANSPARENT)
+		_center(LABELS.check, DONE, 20, Color.WHITE)
+	else: # 맞았다. 같은 자리의 단추가 초록으로 바뀌고 표시가 붙는다
+		_box(DONE, Color("#13694c"), 12)
+		_center(LABELS.right, DONE, 20, Color.WHITE, true)
 
 
 func _draw_card(i: int) -> void:
@@ -261,10 +306,16 @@ func _draw_note() -> void:
 	_front.draw_rect(Rect2(Vector2.ZERO, NOTE.size), Color("#ffeb9c"))
 	var y := 44.0
 	_front.draw_string(hand(), Vector2(18, y), "놓는 순서", HORIZONTAL_ALIGNMENT_LEFT, -1, 33, INK)
-	for t in ["1. 이름 가나다순", "2. 이른 해 먼저", "3. 제목 가나다순"].slice(0, maxi(level, 1)):
-		y += 44.0
-		_front.draw_string(hand(), Vector2(18, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, INK)
+	y += 6.0
+	for t: String in rules():
+		y += 42.0
+		_front.draw_string(hand(), Vector2(18, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, NOTE_PX, INK)
 	_front.draw_set_transform(Vector2.ZERO)
+
+
+## 이 난이도에서 쪽지에 적는 규칙
+func rules() -> Array:
+	return RULES.slice(0, clampi(level, 1, 3) + 1)
 
 
 func _box(r: Rect2, fill: Color, radius: int, edge := Color.TRANSPARENT, wide := 2) -> void:
@@ -277,9 +328,17 @@ func _box(r: Rect2, fill: Color, radius: int, edge := Color.TRANSPARENT, wide :=
 	_front.draw_style_box(b, r)
 
 
-func _center(text: String, r: Rect2, px: int, color: Color) -> void:
+## 글을 가운데에 쓴다. check면 앞에 맞았다는 표시를 붙이고 둘을 함께 가운데에 놓는다
+func _center(text: String, r: Rect2, px: int, color: Color, check := false) -> void:
 	var f := font(620)
-	_front.draw_string(f, Vector2(r.position.x, r.get_center().y + (f.get_ascent(px) - f.get_descent(px)) / 2.0), text, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, px, color)
+	var mark := 18.0 if check else 0.0
+	var gap := 8.0 if check else 0.0
+	var wide := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var x := r.get_center().x - (mark + gap + wide) / 2.0
+	var y := r.get_center().y
+	if check:
+		_front.draw_polyline(PackedVector2Array([Vector2(x, y), Vector2(x + 6, y + 6), Vector2(x + mark, y - 7)]), color, 3.0, true)
+	_front.draw_string(f, Vector2(x + mark + gap, y + (f.get_ascent(px) - f.get_descent(px)) / 2.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
 
 
 # ---------- 혼자 놀기 ----------

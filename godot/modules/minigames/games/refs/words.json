@@ -8,5 +8,15 @@
     "공책 귀퉁이 낙서의 갈래", "알람을 다섯 개 맞추는 마음", "복사기 앞에서 기다리는 법", "에어컨 바람과 담요의 거리", "논문 제목만 고치는 하루", "커피가 식는 속도와 대화의 길이", "조별 과제의 침묵",
     "빈 강의실의 온도", "학생증을 찾는 데 걸린 시간", "딸기 사탕과 집중", "눈 오는 날의 출석률", "엘리베이터를 기다릴까 걸을까", "연필 끝을 씹는 버릇"
   ],
-  "journals": ["창가자리연구", "휴게실학보", "세미나와 생활", "학교생활논총", "낮잠연구", "자판기학회지"]
+  "journals": ["창가자리연구", "휴게실학보", "세미나와 생활", "학교생활논총", "낮잠연구", "자판기학회지"],
+  "abroad": {
+    "_": "국외 문헌. 학위논문 양식대로 국내 문헌을 다 놓은 뒤에 성의 ABC순으로 놓는다. 성, 이름 첫 글자, 제목, 학술지 모두 지어낸 것이다.",
+    "families": ["Adler", "Baker", "Carter", "Dalton", "Ellis", "Foster", "Grant", "Hughes", "Moore", "Nolan", "Parker", "Reed", "Shaw", "Turner", "Walsh", "Young"],
+    "initials": ["A.", "B.", "C.", "D.", "E.", "J.", "K.", "L.", "M.", "R.", "S.", "T."],
+    "titles": [
+      "Afternoon naps and memory", "Why one pen always remains", "Snack sounds in quiet rooms", "Waiting at the copy machine", "Rainy days and lost umbrellas", "The first-period mystery",
+      "Vending machine regret", "Where eraser dust goes", "Five alarms, one morning", "Cats on screen in exam week", "Silence in group projects", "Empty lecture halls in winter"
+    ],
+    "journals": ["Journal of Break Studies", "Seminar Life Review", "Nap Research Quarterly", "Campus Habits"]
+  }
 }

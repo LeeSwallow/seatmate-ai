@@ -58,7 +58,7 @@ func _ready() -> void:
 	_cover.theme_type_variation = &"Lifted"
 	_cover.minimum_size_changed.connect(_place)
 	resized.connect(_place)
-	theme_changed.connect(_place)
+	theme_changed.connect(_place, CONNECT_DEFERRED) # 신호가 올 때는 아직 예전 글자 크기가 읽힌다
 	_place()
 
 
