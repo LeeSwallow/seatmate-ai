@@ -44,6 +44,11 @@ func setup(ctx: Dictionary) -> void:
 
 
 func teardown() -> void:
+	# 화면의 칸에 Enter 없이 적어 둔 글부터 장부에 넣어야 함께 저장된다
+	for ref in _screens:
+		var s: Object = ref.get_ref()
+		if s and s.has_method("flush"):
+			s.flush()
 	save_now()
 	if _ctx.get("bus") and _ctx.bus.has_method("unsubscribe"):
 		for pair: Array in _ears():

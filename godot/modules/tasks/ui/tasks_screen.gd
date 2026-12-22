@@ -39,6 +39,8 @@ var _add: Control
 var _sheet: Control
 var _clock_line: Label
 var _down := false # 마우스를 누르고 있는 동안에는 다시 그리지 않는다
+var _held: Array[int] = [] # 마우스를 누른 채 떠난 칸. 손을 뗄 때 저장한다
+var _caret := {} # 다시 그리느라 없어진 칸의 글자 자리. 새로 만든 같은 칸이 이어받는다
 var _waiting := false
 var _day := ""
 
@@ -133,6 +135,10 @@ func _fit() -> bool:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED and _tabs and is_node_ready():
 		_on_resized.call_deferred()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and _down:
+		# 누른 채 다른 창으로 가면 손 떼는 소식이 오지 않는다. 뗀 것으로 본다
+		_down = false
+		_let_go()
 
 
 func _tab_index() -> int:
@@ -141,6 +147,7 @@ func _tab_index() -> int:
 
 # ---------- 다시 그리기 ----------
 func _on_changed(_kind: StringName, _ids: Array) -> void:
+	_steady_sheet()
 	if _waiting:
 		return
 	_waiting = true
@@ -154,6 +161,42 @@ func _settle() -> void:
 	_waiting = false
 	if is_inside_tree():
 		refresh()
+
+
+# 상세는 바뀔 때마다 칸을 새로 만들고, 새 칸은 자리를 잡기 전에 초점을 받는다.
+# 그때 판이 초점을 따라가면 맨 위로 튀어 적던 칸이 가려진다. 자리를 잡을 때까지 따라가지 않게 한다
+func _steady_sheet() -> void:
+	var scroll := _sheet_scroll()
+	if scroll == null or not scroll.follow_focus: # 이미 기다리는 중이다
+		return
+	var seen := _in_sight(scroll)
+	scroll.follow_focus = false
+	for i in 3: # 상세는 저장한 글로 한 번 더 그릴 수 있다
+		await get_tree().process_frame
+	if not is_instance_valid(scroll) or not scroll.is_inside_tree():
+		return
+	scroll.follow_focus = true
+	# 단계가 늘어 아래로 밀린 칸은 보이게 하고, 처음부터 안 보이던 칸으로는 끌고 가지 않는다
+	if seen and _in_sheet(scroll):
+		scroll.ensure_control_visible(get_viewport().gui_get_focus_owner())
+
+
+func _sheet_scroll() -> ScrollContainer:
+	var node: Node = _sheet.body if is_instance_valid(_sheet) else null
+	while node and node != _sheet:
+		if node is ScrollContainer:
+			return node
+		node = node.get_parent()
+	return null
+
+
+func _in_sheet(scroll: ScrollContainer) -> bool:
+	var focused := get_viewport().gui_get_focus_owner()
+	return focused != null and scroll.is_ancestor_of(focused)
+
+
+func _in_sight(scroll: ScrollContainer) -> bool:
+	return _in_sheet(scroll) and scroll.get_global_rect().intersects(get_viewport().gui_get_focus_owner().get_global_rect())
 
 
 ## 화면을 다시 만들고, 보던 자리와 초점을 되돌려 놓는다
@@ -436,18 +479,135 @@ func add_line(text: String, place: Dictionary) -> void:
 	run(not book.add(got.text, place).is_empty())
 
 
-## 칸을 떠나거나 Enter를 누를 때, 바뀐 것이 있으면 저장한다
+## 칸을 떠나거나 Enter를 누를 때, 바뀐 것이 있으면 저장한다.
+## 판이나 화면이 닫혀 칸이 없어질 때도 저장한다. 적다 만 글을 Enter 없이 잃지 않는다
 func on_leave(field: Control, save: Callable) -> void:
-	var was: String = field.text
-	var done := [false]
-	var leave := func() -> void:
-		if not done[0] and field.text != was and field.is_inside_tree() and not field.is_queued_for_deletion():
-			done[0] = true
-			save.call()
+	var state := {was = field.text} # 마지막으로 저장한 글. 같으면 다시 저장하지 않는다
+	var keep := func() -> void:
+		if field.text == state.was:
+			return
+		state.was = field.text
+		save.call()
+	field.set_meta(&"keep", keep)
 	# 초점이 새 자리로 옮겨 간 다음에 저장해야, 다시 그린 뒤에 그 자리로 돌아간다
-	field.focus_exited.connect(func() -> void: leave.call_deferred())
+	field.focus_exited.connect(_keep_later.bind(field.get_instance_id()), CONNECT_DEFERRED)
+	# 없어지는 칸은 미뤄 둔 저장 때 이미 없으므로, 빠지기 전에 바로 저장한다
+	field.tree_exiting.connect(_keep_now.bind(field.get_instance_id()))
+	# 다시 그려 새로 만든 칸이면 적던 글자 자리에서 이어 적는다
+	field.focus_entered.connect(_put_caret.bind(field.get_instance_id()))
 	if field is LineEdit:
-		field.text_submitted.connect(func(_t: String) -> void: leave.call())
+		field.text_submitted.connect(func(_t: String) -> void: keep.call())
+
+
+# 미뤄 둔 저장. 마우스를 누른 채 다른 버튼으로 옮겨 왔으면 뗄 때까지 미룬다.
+# 누르고 떼는 사이에 판을 다시 그리면 누른 버튼이 없어져, 처음 누른 것이 사라진다
+func _keep_later(id: int) -> void:
+	if _down:
+		if id not in _held:
+			_held.append(id)
+		return
+	_keep_id(id)
+
+
+# 그사이 칸이 없어졌으면 빠질 때 이미 저장했으므로 부르지 않는다
+func _keep_id(id: int) -> void:
+	var field := instance_from_id(id) as Control
+	if field and field.has_meta(&"keep"):
+		field.get_meta(&"keep").call()
+
+
+# 손을 뗐다. 버튼이 눌리기 전에 적던 글부터 저장한다.
+# 다시 그리기는 미뤄지므로 누른 버튼은 그대로 있고, 버튼은 고친 글을 본다
+func _let_go() -> void:
+	var ids := _held
+	_held = []
+	for id in ids:
+		_keep_id(id)
+
+
+# 칸이 화면에서 빠지기 직전. 적던 칸이면 다시 그린 판에서 같은 칸, 같은 글자 자리로 돌린다
+func _keep_now(id: int) -> void:
+	var field := instance_from_id(id) as Control
+	if field == null or not field.has_meta(&"keep"):
+		return
+	_finish_word(field)
+	var key := str(field.get_meta(&"key", "")) if field.has_focus() else ""
+	var place: Control = _sheet if is_instance_valid(_sheet) and _sheet.is_ancestor_of(field) else _holder
+	# 상세는 저장하기 전의 글로 한 번 그리고, 저장한 글로 곧 또 그린다.
+	# 그사이 잠깐 있던 칸의 자리는 옛 글 길이에 잘려 있으므로, 처음 적던 칸의 자리를 지킨다
+	if key != "" and (_caret.get("key") != key or _caret.get("place") != place.get_instance_id()):
+		_caret = _caret_of(field)
+		_caret.merge({key = key, place = place.get_instance_id()})
+	field.get_meta(&"keep").call()
+	if key != "" and not is_queued_for_deletion():
+		_focus_key.call_deferred(place, key)
+
+
+# 다시 그리다 초점을 잃었을 때만 돌린다. 그사이 다른 곳으로 옮겼으면 그대로 둔다
+func _focus_key(place: Control, key: String) -> void:
+	if is_instance_valid(place) and place.is_inside_tree() and not place.is_queued_for_deletion() and get_viewport().gui_get_focus_owner() == null:
+		var again := _keyed(place, key)
+		if again:
+			again.grab_focus()
+	_caret = {} # 다시 그리기가 끝났다. 나중에 이 칸에 들어올 때는 맨 앞에서 시작한다
+
+
+# 한글은 마지막 글자가 아직 조합 중일 때가 많고, 그 글자는 text에 없다. 저장하기 전에 칸에 넣는다
+static func _finish_word(field: Control) -> void:
+	if field.has_ime_text():
+		field.apply_ime()
+
+
+# 글자 자리와 골라 둔 글
+static func _caret_of(field: Control) -> Dictionary:
+	var at := {}
+	if field is TextEdit:
+		at = {line = field.get_caret_line(), column = field.get_caret_column(), scroll = field.scroll_vertical}
+		if field.has_selection():
+			at.origin = Vector2i(field.get_selection_origin_column(), field.get_selection_origin_line())
+	elif field is LineEdit:
+		at = {column = field.caret_column}
+		if field.has_selection():
+			at.picked = Vector2i(field.get_selection_from_column(), field.get_selection_to_column())
+	return at
+
+
+# 초점을 받은 칸이 방금 없어진 칸을 새로 만든 것이면 글자 자리를 돌려놓는다.
+# 초점을 누가 돌렸든(상세가 스스로, 또는 _focus_key가) 같은 자리에서 이어 적는다
+func _put_caret(id: int) -> void:
+	var field := instance_from_id(id) as Control
+	if _caret.is_empty() or field == null or str(field.get_meta(&"key", "")) != _caret.key:
+		return
+	var place := instance_from_id(_caret.place) as Control
+	if place == null or not place.is_ancestor_of(field):
+		return
+	if field is LineEdit:
+		var end: int = field.text.length()
+		if _caret.has("picked") and _caret.picked.x < end:
+			field.select(_caret.picked.x, mini(_caret.picked.y, end))
+		field.caret_column = mini(_caret.column, end)
+	elif field is TextEdit:
+		var at := _inside(field, Vector2i(_caret.column, _caret.line))
+		field.set_caret_line(at.y)
+		field.set_caret_column(at.x)
+		if _caret.has("origin"):
+			var from := _inside(field, _caret.origin)
+			field.select(from.y, from.x, at.y, at.x)
+		field.scroll_vertical = _caret.scroll
+
+
+# 글이 그사이 짧아졌으면 글 안으로 당긴다. x는 칸, y는 줄
+static func _inside(field: TextEdit, at: Vector2i) -> Vector2i:
+	var line := clampi(at.y, 0, field.get_line_count() - 1)
+	return Vector2i(mini(at.x, field.get_line(line).length()), line)
+
+
+## 칸에 적다 만 글을 지금 장부에 넣는다. 모듈을 내리기 전에 부른다
+func flush() -> void:
+	for field in find_children("*", "Control", true, false):
+		if field.has_meta(&"keep"):
+			_finish_word(field)
+			field.get_meta(&"keep").call()
 
 
 # ---------- 판 ----------
@@ -514,6 +674,8 @@ func open_help() -> void:
 func _input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
 		_down = ev.pressed
+		if not _down:
+			_let_go()
 
 
 func _unhandled_key_input(ev: InputEvent) -> void:
