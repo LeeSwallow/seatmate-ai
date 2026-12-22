@@ -111,7 +111,9 @@ func _build() -> void:
 	_main.add_child(_head)
 	_page = UI.column(26)
 	_scroll = DragScroll.on(UI.scroll(UI.pad(_page, ROOM, 4, ROOM, 90)))
-	_scroll.get_v_scroll_bar().value_changed.connect(func(_v: float) -> void: _wake())
+	# 굴리기, 창 크기, 새로 그리기, 글의 줄바꿈은 모두 이 둘 가운데 하나를 다시 배치한다
+	_scroll.sort_children.connect(_wake_soon)
+	_page.sort_children.connect(_wake_soon)
 	_main.add_child(_scroll)
 	_draw_nav()
 	_draw_page()
@@ -325,7 +327,6 @@ func _draw_page() -> void:
 		_draw_home()
 	else:
 		_draw_list()
-	_wake.call_deferred()
 
 
 func _draw_list() -> void:
@@ -481,6 +482,15 @@ func _wake() -> void:
 			c.rest()
 
 
+# 목록이나 쪽이 자리를 다시 잡을 때마다 불린다. 카드가 옮겨지기 전에 재면 보이는 카드를
+# 놓쳐 그림 없이 남으므로, 굴린 값이 바뀐 때나 새로 그린 때가 아니라 배치된 뒤에 잰다.
+# 안쪽 칸의 배치까지 같은 프레임에 이어지니 다음 프레임에 한 번만 잰다.
+# await로 기다리면 그 사이 화면이 없어질 때 오류가 나서, 한 번짜리로 이어 둔다
+func _wake_soon() -> void:
+	if is_inside_tree() and not get_tree().process_frame.is_connected(_wake):
+		get_tree().process_frame.connect(_wake, CONNECT_ONE_SHOT)
+
+
 func _draw_empty() -> void:
 	var words: Array = {
 		"@owned": ["아직 연 항목이 없습니다", "카드의 '열기'를 누르면 바로 열리고 여기에 모입니다."],
@@ -570,7 +580,6 @@ func leave_detail() -> void:
 	await get_tree().process_frame
 	if is_inside_tree() and is_instance_valid(_scroll):
 		_scroll.scroll_vertical = _keep.get("scroll", 0)
-		_wake()
 
 
 func _drop_detail() -> void:

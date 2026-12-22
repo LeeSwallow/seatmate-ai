@@ -43,6 +43,8 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r15 | 하린과 같은 그림체의 여러 캐릭터 | 대기 |
 | r16 | 전부 무료인 마켓과 진짜 미리보기 | 진행 |
 | r16-esc-close | fix(market): 찾기 칸에 초점이 있어도 Esc로 마켓 닫기 | 합침 |
+| r16-150-thumbs | fix(market): 150%로 처음 열 때 카드 그림이 안 뜨는 것 고치기. 내린 채 창을 키우거나 키보드로 건너뛸 때도 | 합침 |
+| r16-layout-loop | fix(market): **급함, 튕김.** 1280x720에 글자 125%로 '옷'이나 '캐릭터'를 누르거나 창 높이를 줄이면 막대가 생겼다 없어졌다 하며 배치가 끝없이 되풀이되어 앱이 죽는다(signal 11). 카드 높이가 너비를 따라가서다. `market_view.gd`의 `_scroll.vertical_scroll_mode`를 `SCROLL_MODE_RESERVE`로 두면 멈춘다(심사자가 해 봄). 갈래마다 100, 110, 125, 150%로 열고 창 높이를 800에서 560까지 1픽셀씩 줄이는 시험을 더하고, `UI.scroll`을 쓰는 다른 화면도 본다 | 대기 |
 | market-research | docs(market): 비슷한 상점과 장터 조사, 권고 M1~M16, 심사표 C1~C20 ([godot/docs/research/market.md](../godot/docs/research/market.md)) | 합침 |
 | r16-urgency-words | test(market): 급하게 만드는 낱말 목록 다듬기: 놓치는 말('마지막 기회', '선착순', '남은 수량')을 더하고, 잘못 잡는 말('선물 상자', '세일러', '슬퍼하는')을 뺀다. 조사 문서의 동물의 숲 문장과 7장 `run_ui.gd` 결과도 고친다 | 대기 |
 | r17 | 우리만의 산타 옷과 크리스마스 | 대기 |

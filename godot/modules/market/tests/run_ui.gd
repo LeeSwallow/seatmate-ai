@@ -43,11 +43,12 @@ func ok(value: bool, what: String) -> void:
 
 
 # ── 도우미 ──
-func _open(size := Vector2i(1280, 720), settings := {}) -> Control:
+func _open(size := Vector2i(1280, 720), settings := {}, look := {}) -> Control:
 	root.size = size
 	demo = Demo.new()
 	demo.ctx = Fake.make("2026-12-22 10:00")
 	demo.ctx.settings = {"market": settings}
+	demo.look.merge(look, true)
 	demo.look.motion = false
 	root.add_child(demo)
 	for i in 4:
@@ -84,13 +85,14 @@ func _click(c: Control) -> void:
 	await process_frame
 
 
-func _key(code: Key, ctrl := false) -> void:
+func _key(code: Key, ctrl := false, shift := false) -> void:
 	for down in [true, false]:
 		var ev := InputEventKey.new()
 		ev.keycode = code
 		ev.physical_keycode = code
 		ev.pressed = down
 		ev.ctrl_pressed = ctrl
+		ev.shift_pressed = shift
 		root.push_input(ev)
 	await process_frame
 	await process_frame
@@ -207,6 +209,119 @@ func test_layout_fits() -> void:
 			demo.market.teardown()
 			demo.free()
 			demo = null
+
+
+# 글자를 크게 둔 채 처음 열어도 보이는 카드에는 그림이 뜬다.
+# 카드 자리는 첫 배치가 몇 번 지나야 정해지므로, 그리자마자 자리를 재면 보이는 카드를 놓친다
+func test_pictures_show_on_first_open() -> void:
+	for size: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		for scale: float in [1.0, 1.25, 1.5]:
+			await _open(size, {}, {"scale": scale})
+			await _check_pictures("%s %d%%: 처음 열 때" % [size, scale * 100])
+			_shut()
+
+
+# 창을 위아래로만 늘려도(다시 짜지 않아도) 새로 보이는 카드에 그림이 뜬다
+func test_pictures_follow_taller_window() -> void:
+	var v := await _open(Vector2i(1280, 720))
+	await _pictures()
+	root.size = Vector2i(1280, 2000)
+	await _check_pictures("창이 길어진 뒤")
+	ok(v._scroll.size.y > 1500, "창이 길어지면 목록도 길어진다 (%d)" % v._scroll.size.y)
+	root.size = Vector2i(1280, 720)
+
+
+# 목록을 내린 채 창을 키우면 화면을 다시 짜고 보던 자리로 돌아간다. 그 자리의 카드에도 그림이 뜬다
+func test_pictures_stay_when_window_grows_while_scrolled() -> void:
+	for scale: float in [1.0, 1.5]:
+		for y: int in [900, 1500, 99999]:
+			var v := await _open(Vector2i(1280, 720), {}, {"scale": scale})
+			await _pictures()
+			v._scroll.scroll_vertical = y
+			await _check_pictures("%d%% %d까지 내린 뒤" % [scale * 100, y])
+			root.size = Vector2i(1920, 1080)
+			await _check_pictures("%d%% %d까지 내린 채 창을 키운 뒤" % [scale * 100, y])
+			ok(v._scroll.scroll_vertical > 500, "%d%% 창을 키워도 보던 자리에 있다 (%d)" % [scale * 100, v._scroll.scroll_vertical])
+			root.size = Vector2i(1280, 720)
+			await _check_pictures("%d%% %d까지 내린 채 창을 되돌린 뒤" % [scale * 100, y])
+			_shut()
+
+
+# 자세히 보는 동안 창을 키우면 돌아올 때 목록을 다시 짠다
+func test_pictures_come_back_after_resizing_in_detail() -> void:
+	for scale: float in [1.0, 1.5]:
+		var v := await _open(Vector2i(1280, 720), {}, {"scale": scale})
+		await _pictures()
+		v._scroll.scroll_vertical = 1500
+		await _pictures()
+		v.show_detail("theme.fir")
+		for i in 4:
+			await process_frame
+		root.size = Vector2i(1920, 1080)
+		for i in 4:
+			await process_frame
+		await _key(KEY_ESCAPE)
+		ok(v.detail == null, "%d%% Esc로 목록에 돌아온다" % (scale * 100))
+		await _check_pictures("%d%% 자세히 보는 동안 창을 키우고 돌아온 뒤" % (scale * 100))
+		ok(v._scroll.scroll_vertical > 500, "%d%% 돌아와도 보던 자리에 있다 (%d)" % [scale * 100, v._scroll.scroll_vertical])
+		_shut()
+
+
+# 키보드로 거꾸로 가면 맨 위에서 맨 아래 카드로 한 번에 건너뛴다
+func test_pictures_follow_keyboard_focus() -> void:
+	for scale: float in [1.0, 1.5]:
+		var v := await _open(Vector2i(1280, 720), {}, {"scale": scale})
+		await _pictures()
+		var far := 0
+		for i in 60:
+			await _key(KEY_TAB, false, true)
+			if v._scroll.scroll_vertical > 1000:
+				far = v._scroll.scroll_vertical
+				break
+		ok(far > 1000, "%d%% Shift+Tab으로 맨 아래 카드까지 건너뛴다 (%d)" % [scale * 100, far])
+		await _check_pictures("%d%% Shift+Tab으로 건너뛴 뒤" % (scale * 100))
+		_shut()
+
+
+# 여는 도중에 화면을 없애도 나중에 부르기로 한 일이 남지 않는다
+func test_closing_while_opening_leaves_nothing() -> void:
+	var v := await _open()
+	v._wake_soon()
+	v._wake_soon()
+	var planned := func() -> int:
+		return process_frame.get_connections().filter(func(c: Dictionary) -> bool: return c.callable.get_method() == &"_wake").size()
+	ok(planned.call() == 1, "여러 번 불러도 다음 프레임에 한 번만 잰다")
+	_shut()
+	ok(planned.call() == 0, "화면이 없어지면 재기로 한 것도 없어진다")
+
+
+# 부른 그림이 다 올 때까지 기다린다
+func _pictures() -> void:
+	for i in 6:
+		await process_frame
+	await _until(func() -> bool: return demo.market.loader.waiting() == 0, 10.0)
+	for i in 2:
+		await process_frame
+
+
+func _check_pictures(when: String) -> void:
+	await _pictures()
+	var seen: Rect2 = demo.view._scroll.get_global_rect()
+	var shown := 0
+	var bare := []
+	for c: Control in demo.view.cards:
+		if not seen.intersects(c.cover.get_global_rect()) or demo.market.thumbs.path_of(c.entry) == "":
+			continue
+		shown += 1
+		if c._art.texture == null:
+			bare.append(c.entry.id)
+	ok(shown > 0 and bare.is_empty(), "%s 보이는 카드 %d장에 모두 그림이 있다 %s" % [when, shown, bare])
+
+
+func _shut() -> void:
+	demo.market.teardown()
+	demo.free()
+	demo = null
 
 
 func _in_scroll(n: Node) -> bool:
