@@ -17,14 +17,14 @@ foreach ($name in $links.Keys) {
   }
 }
 if (-not (Test-Path "$here/addons")) {
-  Copy-Item -Recurse "$godot/game/addons" "$here/addons"
+  Copy-Item -Recurse "$godot/addons" "$here/addons"
 }
 # 시험 장면의 책상
 New-Item -ItemType Directory -Force "$here/assets/props" | Out-Null
-foreach ($f in Get-ChildItem "$godot/game/assets/props" | Where-Object { $_.Name -like "lecture_desk*" -and $_.Extension -ne ".import" }) {
+foreach ($f in Get-ChildItem "$godot/assets/props" | Where-Object { $_.Name -like "lecture_desk*" -and $_.Extension -ne ".import" }) {
   if (-not (Test-Path "$here/assets/props/$($f.Name)")) { Copy-Item $f.FullName "$here/assets/props/" }
 }
 $vrm = "$here/assets/character/character.vrm"
-if (-not (Test-Path $vrm) -or (Get-FileHash $vrm).Hash -ne (Get-FileHash "$godot/game/assets/character/character.vrm").Hash) {
-  Copy-Item -Force "$godot/game/assets/character/character.vrm" $vrm
+if (-not (Test-Path $vrm) -or (Get-FileHash $vrm).Hash -ne (Get-FileHash "$godot/assets/character/character.vrm").Hash) {
+  Copy-Item -Force "$godot/assets/character/character.vrm" $vrm
 }

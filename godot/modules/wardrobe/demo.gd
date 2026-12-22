@@ -237,7 +237,7 @@ func _build_stage() -> void:
 	camera.current = true
 	camera.near = 0.05
 
-	# 책상: 본 앱의 세미나실과 같은 자리(game/scripts/stage/stage.gd의 DESK, _build_seats)
+	# 책상: 본 앱의 세미나실과 같은 자리(app/scripts/stage/stage.gd의 DESK, _build_seats)
 	if ResourceLoader.exists(DESK):
 		desk = (load(DESK) as PackedScene).instantiate()
 		desk.position = Vector3(0.36, 0, 0.5)
@@ -274,7 +274,7 @@ static func _paint(hex: String, rough: float, metal := 0.0) -> StandardMaterial3
 	return m
 
 
-## 본 앱과 같은 만화풍 그늘(game/scripts/character/wardrobe.gd의 _tone). 옷은 윗옷 재질에서 이 값을 베껴 간다
+## 본 앱과 같은 만화풍 그늘(app/scripts/character/wardrobe.gd의 _tone). 옷은 윗옷 재질에서 이 값을 베껴 간다
 static func _tone(root: Node) -> void:
 	var seen := {}
 	for node: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):

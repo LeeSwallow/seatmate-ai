@@ -1,7 +1,7 @@
 extends RefCounted
 ## 사람 뼈대에 정해 둔 자세를 놓는다. 옷을 살필 때만 쓴다(움직임은 캐릭터 모듈의 일이다).
 ## 자세 표(data/poses.json)의 회전은 T자로 섰을 때 0이고, 앞이 +Z, 하린의 왼쪽이 +X다.
-## game/scripts/character/human_rig.gd와 같은 기준이라 같은 셈으로 실제 뼈에 옮긴다.
+## app/scripts/character/human_rig.gd와 같은 기준이라 같은 셈으로 실제 뼈에 옮긴다.
 ## 표는 tools/blender/outfits/poses.py가 만든다. 옷을 만들 때 살피는 자세와 같다.
 
 const FILE := "res://modules/wardrobe/data/poses.json"
@@ -16,7 +16,7 @@ const LOOK := {
 	"stretch": { grip = 0.2, seated = true },
 	"asleep": { grip = 0.4, seated = true },
 }
-## 앉으면 엉덩이가 놓이는 높이. game/scripts/character/character.gd의 SEAT_HEIGHT와 같다
+## 앉으면 엉덩이가 놓이는 높이. app/scripts/character/character.gd의 SEAT_HEIGHT와 같다
 const SEAT_HEIGHT := 0.605
 
 var skeleton: Skeleton3D

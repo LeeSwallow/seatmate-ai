@@ -11,9 +11,10 @@ const Wording := preload("../core/wording.gd")
 var kit: Kit
 
 
-## 저장소의 맨 위. 시험 프로젝트는 modules/diagnostics/dev에 있다.
+## 문서가 있는 godot/ 폴더. 본 앱의 프로젝트가 바로 그 폴더이고, 옛 시험 프로젝트는 modules/diagnostics/dev에 있다.
 func _root() -> String:
-	return ProjectSettings.globalize_path("res://").path_join("../../..").simplify_path()
+	var here := ProjectSettings.globalize_path("res://")
+	return here if DirAccess.dir_exists_absolute(here.path_join("docs")) else here.path_join("../../..").simplify_path()
 
 
 func _boom_key() -> Variant:

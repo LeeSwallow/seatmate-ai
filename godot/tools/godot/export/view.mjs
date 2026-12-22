@@ -1,10 +1,10 @@
 // 캔버스로 그리던 창밖 그림(src/stage/campus-view.ts)을 PNG로 굽는다. 설치된 크롬을 화면 없이 띄워 그린다.
-//   node view.mjs <웹 앱 폴더> <game 폴더> <임시 폴더>
+//   node view.mjs <웹 앱 폴더> <godot 폴더> <임시 폴더>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-const [web, game, temp] = process.argv.slice(2);
+const [web, godot, temp] = process.argv.slice(2);
 const code = stripTypeScriptTypes(readFileSync(join(web, 'src/stage/campus-view.ts'), 'utf8')).replace(/^export /gm, '');
 const page = join(temp, 'campus-view.html');
 writeFileSync(page, `<body><script>${code}
@@ -23,6 +23,6 @@ const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const run = spawnSync(chrome, ['--headless=new', '--disable-gpu', `--user-data-dir=${join(temp, 'chrome-view')}`, '--dump-dom', `file:///${page.replaceAll('\\', '/')}`], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const json = run.stdout.slice(run.stdout.indexOf('{"campus'), run.stdout.lastIndexOf('}') + 1);
 for (const [name, url] of Object.entries(JSON.parse(json))) {
-  writeFileSync(join(game, 'assets/stage', `${name}.png`), Buffer.from(url.split(',')[1], 'base64'));
+  writeFileSync(join(godot, 'assets/stage', `${name}.png`), Buffer.from(url.split(',')[1], 'base64'));
   console.log(name);
 }

@@ -40,13 +40,12 @@ for m in sorted((ROOT / "modules").iterdir()):
 for a in sorted((ROOT / "assets").iterdir()):
     if a.is_dir():
         total[f"assets/{a.name}"] = copy(a, DEV / "assets" / a.name)
-total["addons"] = copy(ROOT / "game" / "addons", DEV / "addons", set())
-total["character"] = copy(ROOT / "game" / "assets" / "character", DEV / "assets" / "character")
-# 가져온 뒤 고치는 스크립트는 game에 있다. 시험 프로젝트에도 같은 자리에 둔다
-post = ROOT / "game" / "scripts" / "character" / "vrm_post_import.gd"
+total["addons"] = copy(ROOT / "addons", DEV / "addons", set())
+# 가져온 뒤 고치는 스크립트는 app에 있다. 시험 프로젝트에도 같은 자리에 둔다
+post = ROOT / "app" / "scripts" / "character" / "vrm_post_import.gd"
 if post.exists():
-    (DEV / "scripts" / "character").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(post, DEV / "scripts" / "character" / post.name)
+    (DEV / "app" / "scripts" / "character").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(post, DEV / "app" / "scripts" / "character" / post.name)
 
 link = DEV / "modules" / "market"
 if not link.exists():

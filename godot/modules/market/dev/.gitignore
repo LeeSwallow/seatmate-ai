@@ -3,6 +3,7 @@ modules/
 assets/
 addons/
 avatar/
+app/
 scripts/
 shots/
 *.log

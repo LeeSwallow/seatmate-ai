@@ -29,6 +29,10 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r4-seasons-window | fix(seasons): 계절 모듈이 혼자서도 읽히지 않는 문제 고치기 | 합침 |
 | r4-class-name-clash | fix(godot): 본 앱과 모듈의 이름 겹침 없애기 | 합침 |
 | r4-parity-doc | docs(godot): 웹 기능 대조표를 고치고 뺀 기능을 사용자에게 알리기 ([port-map](../godot/docs/port-map.md#웹-기능-대조표)). 뺄 다섯 가지의 답은 아직 받지 못했다 | 합침 |
+| r4-single-project | refactor(godot): 본 앱, 모듈, 에셋을 `godot/project.godot` 하나로 합치기 | 합침 |
+| r4-remove-dev-copies | refactor(godot): 남은 `project.godot` 8개 없애기: `modules/{cast,character,diagnostics,market,memory,seasons,wardrobe}/dev`와 `tools/blender/desk/preview`. 옷장의 탈의실(`wardrobe/dev/fitting.ps1`)과 책상 미리보기의 시험은 하나로 합친 프로젝트에서 돌게 옮긴 뒤에 지운다. 끝나면 `find godot -name project.godot`(애드온 빼고)이 `godot/project.godot` 하나만 찍는다 | 대기 |
+| r4-test-all | test(godot): 모든 시험을 명령 하나로 돌리기. 이제 모든 작업 폴더가 사용자 폴더 `app_userdata/SeatMate`를 함께 쓰므로 시험마다 `APPDATA`를 따로 준다. 심사 때 미니게임 시험 6개를 함께 돌리니 2개가 서로의 파일을 덮어써 실패했다 | 대기 |
+| r4-ime-out | fix(godot): `tools/godot/ime-check.cmd`가 `tools/godot/out` 폴더가 없으면 '경로를 찾을 수 없다'며 켜지지 않는 것. 기록을 쓰기 전에 폴더를 만든다. 사용자에게 켜 달라고 한 도구라 먼저 한다 | 대기 |
 | r5 | 로컬 LLM: 16GB 안에서 돌고, 꺼도 쓸 수 있다 | 대기 |
 | r6 | 한국어 말투 교정과 파인튜닝 | 사용자 |
 | r7 | 켜고 끌 수 있는 더 나은 목소리 | 사용자 |
@@ -36,6 +40,7 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r9 | 졸기, 엎드려 자기, 깨기, 쉬기 | 대기 |
 | r10 | 이벤트, 달력, 미니게임 | 진행 |
 | r10-minigame-polish | fix(minigames): 미니게임 화면 자잘한 것 다듬기 | 합침 |
+| r10-doodle-crash | fix(minigames): 창 없이 시험하다가 낙서의 글자 그리기(`doodle/game.gd:313`)에서 한 번 튕긴 것(signal 11). 그 뒤 만든 쪽 24번, 심사 7번, 합친 뒤 1번에서는 다시 나오지 않았고 까닭을 모른다 | 대기 |
 | r11 | 할 일과 방법론 | 진행 |
 | r11-detail-save | fix(tasks): 할 일 상세에서 고친 글이 닫아도 남게 하기 | 합침 |
 | r11-detail-rest | fix(tasks): 상세에서 아직 잃는 글: '단계 추가'와 '날짜'에 적고 Enter 없이 떠나거나 닫으면 버려지는 것, 밖에서 다시 그릴 때 끝의 빈칸과 쉼표가 빠지는 것. 화면을 떼어 냈다가 지울 때 나는 `grab_focus` 오류와 `detail.gd` `_place()`의 누수도 고친다 | 대기 |

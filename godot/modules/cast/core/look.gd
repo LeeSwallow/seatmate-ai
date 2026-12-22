@@ -68,7 +68,7 @@ func _tone(m: ShaderMaterial, name: String) -> void:
 	})
 
 
-## 무대의 빛 묶음(game/data/light.json을 섞은 값)을 받는다. 본 앱이 하린의 재질에 하는 계산과 같다
+## 무대의 빛 묶음(app/data/light.json을 섞은 값)을 받는다. 본 앱이 하린의 재질에 하는 계산과 같다
 func expose(light: Dictionary) -> void:
 	_exposure = minf(0.95, 1.85 / (float(light.sunPower) * 0.42 + float(light.roomPower) + float(light.fill) + float(light.lamp) * 0.15))
 	_sun = light.sun

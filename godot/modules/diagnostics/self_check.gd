@@ -1,7 +1,7 @@
 extends SceneTree
 ## 켜기 전에 확인하는 명령. 화면 없이 돌고, 문제가 있으면 0이 아닌 값으로 끝난다.
 ##
-##   godot_console --headless --path game -s res://modules/diagnostics/self_check.gd -- [옵션]
+##   godot_console --headless --path godot -s res://modules/diagnostics/self_check.gd -- [옵션]
 ##     --deep             모듈을 가짜 자료로 한 번씩 열고 닫아 본다
 ##     --saves=<폴더>     저장 파일이 읽히는지 본다(고치지 않는다)
 ##     --need=llm,voice   이 서버가 켜져 있지 않으면 실패로 친다

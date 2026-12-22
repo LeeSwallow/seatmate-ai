@@ -3,4 +3,4 @@
 here="$(cd "$(dirname "$0")" && pwd)"
 export APPDATA="$(cygpath -w "$here/user")"
 export LOCALAPPDATA="$APPDATA"
-exec "$here/4.8-stable/Godot_v4.8-stable_win64_console.exe" --path "$(cygpath -m "$here/../../game")" "$@"
+exec "$here/4.8-stable/Godot_v4.8-stable_win64_console.exe" --path "$(cygpath -m "$here/../..")" "$@"

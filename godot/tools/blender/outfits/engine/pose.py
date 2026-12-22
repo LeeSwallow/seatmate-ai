@@ -64,7 +64,7 @@ class Rig:
         self.solve()
 
     def reach(self, side, wrist, point, palm, pole):
-        """손목을 목표에 놓는다. game/scripts/character/arm_rig.gd와 같은 셈이다"""
+        """손목을 목표에 놓는다. app/scripts/character/arm_rig.gd와 같은 셈이다"""
         U, L, H = side + 'UpperArm', side + 'LowerArm', side + 'Hand'
         wrist, pole = np.asarray(wrist, float), np.asarray(pole, float)
         self.solve()

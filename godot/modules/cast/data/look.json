@@ -1,5 +1,5 @@
 {
-  "설명": "모든 인물이 함께 쓰는 만화풍 재질 값. 본 앱이 하린에게 쓰는 값(game/scripts/character/wardrobe.gd)과 같다. 한쪽만 바꾸면 한 화면에서 붙여 넣은 것처럼 보이니, 하린의 값을 바꾸면 여기도 바꾼다. outline은 화면 높이에 대한 굵기가 아니라 미터",
+  "설명": "모든 인물이 함께 쓰는 만화풍 재질 값. 본 앱이 하린에게 쓰는 값(app/scripts/character/wardrobe.gd)과 같다. 한쪽만 바꾸면 한 화면에서 붙여 넣은 것처럼 보이니, 하린의 값을 바꾸면 여기도 바꾼다. outline은 화면 높이에 대한 굵기가 아니라 미터",
   "kinds": {
     "hair": { "match": ["hair"], "shade": "#8a6f86", "toony": 0.7, "shift": -0.05, "rim": "#5a4438", "rim_power": 3.2, "warm": -0.12, "level": 1.0 },
     "eye": { "match": ["eye"], "keep": true, "warm": -0.12, "level": 1.0 },

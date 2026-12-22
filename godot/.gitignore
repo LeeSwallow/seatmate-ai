@@ -4,6 +4,13 @@
 __pycache__/
 *.pyc
 
+# 모듈의 시험과 도구가 프로젝트 맨 위(res://)에 남기는 것. shots/는 .gdignore로 가져오기에서도 뺀다.
+/.out/
+/export/
+/out/
+/shots/*
+!/shots/.gdignore
+
 # 받아 오는 큰 것: tools/setup.ps1이 받는다. 저장소에는 올리지 않는다.
 *.gguf
 /ai/llm/models/

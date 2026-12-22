@@ -1,6 +1,6 @@
 # 웹에서 Godot으로 옮기는 지도
 
-웹 앱(Study-Companion)의 부품이 Godot에서 무엇이 되는지, 그대로 옮길 수 있는 것과 새로 만들어야 하는 것이 무엇인지 적었다. 2026-12-22에 `game/`에 작은 시험판을 만들어 돌려 보고 쓴 것이다. 숫자는 따로 적지 않으면 이 컴퓨터(RTX 5070 Ti, Ryzen 5 9600X)에서 잰 값이다.
+웹 앱(Study-Companion)의 부품이 Godot에서 무엇이 되는지, 그대로 옮길 수 있는 것과 새로 만들어야 하는 것이 무엇인지 적었다. 2026-12-22에 작은 시험판(지금의 `godot/app/`)을 만들어 돌려 보고 쓴 것이다. 아래 표의 Godot 자리에서 `scripts/`, `data/`, `shaders/`, `tests/`는 모두 `godot/app/` 아래이고, `assets/`와 `modules/`는 `godot/` 바로 아래다. 웹 쪽의 `app/`은 `src/app/`이다. 숫자는 따로 적지 않으면 이 컴퓨터(RTX 5070 Ti, Ryzen 5 9600X)에서 잰 값이다.
 
 ## 결론
 
@@ -195,7 +195,7 @@ awk -F' *[|] *' '/^[|] [0-9]+ [|]/ { n[$(NF-1)]++; all++ } END { for (s in n) pr
 
 | # | 기능 | 웹 | Godot 근거 | 맡은 일 | 상태 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 하린 불러오기, 앉은 자세, 손끝이 책상에 닿음 | `character/*` | `game/scripts/character/*` | r8-game-integration | 있음 |
+| 1 | 하린 불러오기, 앉은 자세, 손끝이 책상에 닿음 | `character/*` | `scripts/character/*` | r8-game-integration | 있음 |
 | 2 | 표정 16가지, 눈 깜빡임, 말하는 입 | `face.ts`, `emotions.ts` | `face.gd`, `mouth.gd`, `data/emotions.json`. 찍기 도구(`tests/run.gd`)가 빠진 표정을 세어 `[face] missing []`를 찍는다. 앱은 찍지 않는다 | fb-mouth-i | 있음 |
 | 3 | 몸짓 13가지, 시선, 타자 치기 | `character/gestures`, `gaze`, `typist` | `minds.gd`, `data/poses.json` | r8-game-integration | 있음 |
 | 4 | 옷 3벌, 머리색 4가지 고르기 | `wardrobe/*`, 설정의 '하린' | `wardrobe.gd`에 모두 있지만 고르는 화면이 없어 늘 대학생룩이다 | r14-wardrobe-module, r4-settings | 부분 |
@@ -434,19 +434,19 @@ awk -F' *[|] *' '/^[|] [0-9]+ [|]/ { n[$(NF-1)]++; all++ } END { for (s in n) pr
 ## 돌려 보기
 
 ```bash
-tools/godot/godot.sh                                              # 앱. 숫자 키로 구도를 바꾸고 태블릿을 누른다
-tools/godot/godot.sh -e                                           # 편집기
-tools/godot/godot.sh res://tests/run.tscn -- shots                # 구도마다 찍기. hour=22 theme=night
-tools/godot/godot.sh res://tests/run.tscn -- act ui               # 몸짓과 표정, 태블릿 누르기와 한글
-tools/godot/godot.sh res://tests/run.tscn -- mouth wav=소리.wav   # 입 모양
-tools/godot/godot.sh res://tests/run.tscn -- bench                # 속도. quick size=3840x2160
-tools/godot/godot.sh --headless --import                          # names.gd 전에 먼저. 전역 이름 목록을 새로 만든다
-tools/godot/godot.sh --headless -s res://tests/names.gd           # 이름 규칙과 모든 스크립트가 읽히는지. 틀리면 1로 끝난다
+tools/godot/godot.sh                                                 # 앱. 숫자 키로 구도를 바꾸고 태블릿을 누른다
+tools/godot/godot.sh -e                                              # 편집기
+tools/godot/godot.sh res://app/tests/run.tscn -- shots               # 구도마다 찍기. hour=22 theme=night
+tools/godot/godot.sh res://app/tests/run.tscn -- act ui              # 몸짓과 표정, 태블릿 누르기와 한글
+tools/godot/godot.sh res://app/tests/run.tscn -- mouth wav=소리.wav  # 입 모양
+tools/godot/godot.sh res://app/tests/run.tscn -- bench               # 속도. quick size=3840x2160
+tools/godot/godot.sh --headless --import                             # names.gd 전에 먼저. 전역 이름 목록을 새로 만든다
+tools/godot/godot.sh --headless -s res://app/tests/names.gd          # 이름 규칙과 모든 스크립트가 읽히는지. 틀리면 1로 끝난다
 ```
 
 `godot.sh`는 사용자 폴더를 `tools/godot/user`로 돌려 컴퓨터의 다른 곳에 아무것도 남기지 않는다. 그림은 `tools/godot/out`에 쌓이며 지워도 된다. `--headless`로는 그림이 나오지 않는다.
 
-`modules/`와 `assets/`는 프로젝트 폴더 밖에 있다. 합칠 때 `game/` 안으로 들이는 방법(복사하는 스크립트나 폴더 연결)을 정해야 한다.
+프로젝트는 `godot/project.godot` 하나다. 본 앱은 `res://app/`, 모듈은 `res://modules/<이름>/`, 에셋은 `res://assets/<묶음>/`이라서 복사하거나 잇지 않고 서로를 부른다. 폴더마다의 쓰임은 [README](../README.md#폴더)에 있다.
 
 전역 이름(`class_name`)은 쓰지 않는다. 예전에는 본 앱이 `Mouth`, `Spring`, `Stage`, `Look`, `Face` 등 20개를 전역으로 써서 모듈의 같은 이름 상수와 부딪혔다. 본 앱과 모듈을 한 프로젝트에 넣으면 스크립트 284개 중 8개(cast `person.gd`, character `body_modifier.gd`, `character_rig.gd`, `tools/baker.gd`, `tools/shoot.gd`, market `market.gd`, `tests/run.gd`, `tools/shoot_thumbs.gd`)가 읽히지 않았다. 지금은 부품을 `preload` 상수로 불러 0개다. 규칙은 [MODULE-CONTRACT.md의 '이름'](MODULE-CONTRACT.md#이름)에 있고 `tests/names.gd`가 확인한다. 하나 더 읽히지 않던 seasons `core/stage.gd`는 상수 `Window`가 Godot의 `Window`와 같아서였고, 모듈 혼자서도 읽히지 않아 따로 고쳤다(r4-seasons-window, 합침).
 

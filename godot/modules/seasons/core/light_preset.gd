@@ -1,5 +1,5 @@
 extends RefCounted
-## 계절의 빛. 하루의 빛(game/data/light.json과 같은 이름들) 위에 덮는 값이다. 낮에는 거의 건드리지 않는다.
+## 계절의 빛. 하루의 빛(app/data/light.json과 같은 이름들) 위에 덮는 값이다. 낮에는 거의 건드리지 않는다.
 ##   { "follow": "night", "weight": 1.0, "values": { "room": "#c89a72", "lamp": 3.6 } }
 ## follow가 "night"이면 어두운 만큼만, "always"면 늘 덮는다.
 

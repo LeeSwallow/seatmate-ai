@@ -19,4 +19,4 @@
 ## 이용 조건
 
 SeatMate 안팎에서 상업적으로 써도 되고, 고쳐도 되고, 다시 나눠도 된다. 각 폴더의 `item.json`의 `license`에도 같은 내용을 적었다.
-하린 모델(`godot/game/assets/character/character.vrm`)은 이 조건에 들지 않는다. 모델의 조건은 그 모델의 문서를 따른다.
+하린 모델(`godot/assets/character/character.vrm`)은 이 조건에 들지 않는다. 모델의 조건은 그 모델의 문서를 따른다.

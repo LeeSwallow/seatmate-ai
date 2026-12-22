@@ -47,5 +47,5 @@
 살피기:
 
 ```powershell
-& C:/Applications/Godot_v4.8-stable_win64/godot_console.exe --headless --path modules/market/dev -s res://modules/market/schema/validate.gd -- D:/폴더/경로
+& C:/Applications/Godot_v4.8-stable_win64/godot_console.exe --headless --path godot -s res://modules/market/schema/validate.gd -- D:/폴더/경로
 ```

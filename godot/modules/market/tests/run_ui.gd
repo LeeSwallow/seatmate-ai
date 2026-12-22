@@ -19,6 +19,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED # 본 앱의 프로젝트는 화면을 늘려 그린다. 시험은 창 크기 그대로 잰다
 	for name: String in get_method_list().map(func(m: Dictionary) -> String: return m.name):
 		if name.begins_with("test_"):
 			await call(name)

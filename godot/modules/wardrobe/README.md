@@ -44,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File godot/modules/wardrobe/dev/fitting.ps1 
 
 그림 이름은 `<항목 id 또는 옷 id들>_<구도>.png`이다. `-Colors`로 찍은 것은 `<옷 id>_<색>_<구도>.png`이고, 구도는 옷의 자리에 맞춘다
 (윗옷과 겉옷은 타자, 바지는 앞, 양말과 신발은 발 가까이. `-Views`를 주면 그 구도). `-Shots`를 빼면 창을 띄워 둔다(1~6 구도, Q/W/E/R/T 옷 하나씩 입고 벗기, 0 기본 옷).
-책상과 의자는 본 앱의 세미나실(`game/scripts/stage/stage.gd`)과 같은 자리, 앉는 높이는 `game/scripts/character/character.gd`의 `SEAT_HEIGHT`와 같다.
+책상과 의자는 본 앱의 세미나실(`app/scripts/stage/stage.gd`)과 같은 자리, 앉는 높이는 `app/scripts/character/character.gd`의 `SEAT_HEIGHT`와 같다.
 
 ## 폴더
 
@@ -118,7 +118,7 @@ GPU용으로 눌러 담으면 두 색이 만나는 자리의 합이 1에 조금 
 
 ```powershell
 cd godot/tools/blender/outfits
-$env:SEATMATE_VRM = "<저장소>/godot/game/assets/character/character.vrm"
+$env:SEATMATE_VRM = "<저장소>/godot/assets/character/character.vrm"
 & "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --factory-startup --python-exit-code 1 --python build.py -- ../../../assets/outfits tee jeans varsity sneakers socks
 # 대표 그림을 다시 찍은 뒤 item.json만 다시 쓰기(옷은 다시 짓지 않는다)
 & "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --factory-startup --python build.py -- ../../../assets/outfits --item tee
@@ -146,7 +146,7 @@ $env:SEATMATE_VRM = "<저장소>/godot/game/assets/character/character.vrm"
 ## 시험
 
 ```
-godot_console --headless --path godot/modules/wardrobe/dev -s res://modules/wardrobe/tests/run.gd
+godot_console --headless --path godot -s res://modules/wardrobe/tests/run.gd
 ```
 
 옷 폴더마다 wear.json의 칸, GLB를 불러오는지, 뼈가 하린의 뼈대에 있는지, 그림 크기(2048 이하)와 GPU 압축, item.json이 마켓 규칙에 맞는지,
@@ -167,4 +167,4 @@ godot_console --headless --path godot/modules/wardrobe/dev -s res://modules/ward
 
 이 폴더의 코드와 `godot/assets/outfits`의 옷(모양, 그림, 대표 그림)은 SeatMate가 `tools/blender/outfits`의 스크립트로 처음부터 만들었다.
 실제 상표, 남의 의상, 다른 게임의 캐릭터를 본뜨지 않았다. 상업 이용, 수정, 재배포를 모두 허락한다(`godot/assets/outfits/CREDITS.md`).
-하린 모델은 `game/assets/character`의 것을 쓴다(그 출처는 본 앱의 문서를 따른다).
+하린 모델은 `godot/assets/character`의 것을 쓴다(그 출처는 본 앱의 문서를 따른다).

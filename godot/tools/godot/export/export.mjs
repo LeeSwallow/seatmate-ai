@@ -1,15 +1,15 @@
 // 웹 앱(Study-Companion)의 설정 표와 대본을 Godot이 읽는 JSON으로 옮긴다. 웹 쪽 파일은 읽기만 한다.
-//   node tools/godot/export/export.mjs [웹 앱 폴더] [game 폴더]
+//   node tools/godot/export/export.mjs [웹 앱 폴더] [godot 폴더]
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { deflateSync, inflateSync, crc32 } from 'node:zlib';
 import { join } from 'node:path';
 
 const web = process.argv[2] ?? 'D:/Workspace/Projects/Study-Companion';
-const game = process.argv[3] ?? join(import.meta.dirname, '../../../game');
+const godot = process.argv[3] ?? join(import.meta.dirname, '../../..');
 const from = (path) => import(pathToFileURL(join(web, path)).href);
-const out = join(game, 'data');
-mkdirSync(join(game, 'assets/character/outfits'), { recursive: true });
+const out = join(godot, 'app/data');
+mkdirSync(join(godot, 'assets/character/outfits'), { recursive: true });
 
 // 함수나 undefined가 섞이면 조용히 사라지므로 찾아서 알린다
 const lost = [];
@@ -54,8 +54,8 @@ save('story_campus', { scenes: campus.CAMPUS_SCENES, chat: campus.CAMPUS_CHAT })
 const machines = await from('src/app/machines.ts');
 save('machines', Object.fromEntries(Object.entries(machines).filter(([, f]) => typeof f === 'function').map(([k, f]) => { const m = f('idle'); return [m.name, { label: m.label, initial: m.state, table: m.table }]; })));
 copyFileSync(join(web, 'public/motions.json'), join(out, 'motions.json'));
-copyFileSync(join(web, 'public/character.vrm'), join(game, 'assets/character/character.vrm'));
-copyFileSync(join(web, 'public/furniture.glb'), join(game, 'assets/furniture.glb'));
+copyFileSync(join(web, 'public/character.vrm'), join(godot, 'assets/character/character.vrm'));
+copyFileSync(join(web, 'public/furniture.glb'), join(godot, 'assets/furniture.glb'));
 
 // ---------- 옷: 화가 함수를 여기서 돌려 그림 파일로 굽는다 ----------
 const { createAtlas } = await from('src/wardrobe/atlas.ts');
@@ -147,7 +147,7 @@ for (const [image, { slot, pieces, names }] of cloths) {
       const px = original.px.slice();
       dye(px, color);
       const to = `hair_${image}_${name}.png`;
-      writePng(join(game, 'assets/character/outfits', to), { width, height, px });
+      writePng(join(godot, 'assets/character/outfits', to), { width, height, px });
       ((list.hair ??= {})[name] ??= []).push({ materials, file: to });
     }
     continue;
@@ -165,7 +165,7 @@ for (const [image, { slot, pieces, names }] of cloths) {
       if (color) for (let k = 0; k < 4; k++) px[i * 4 + k] = color[k] * 255;
     }
     const to = `${slot}_${name}.png`;
-    writePng(join(game, 'assets/character/outfits', to), { width, height, px });
+    writePng(join(godot, 'assets/character/outfits', to), { width, height, px });
     ((list.outfits ??= {})[name] ??= []).push({ materials, file: to });
     console.log('outfit', to, width);
   }
