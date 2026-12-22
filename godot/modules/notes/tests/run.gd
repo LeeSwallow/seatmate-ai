@@ -14,6 +14,7 @@ const Templates := preload("../core/templates.gd")
 const TextLayout := preload("../core/text_layout.gd")
 const Journal := preload("../core/journal_import.gd")
 const Pdf := preload("../core/pdf_export.gd")
+const Renderer := preload("../view/page_renderer.gd")
 
 const DIR := "res://.out/store-test"
 
@@ -679,6 +680,57 @@ func test_templates_are_valid() -> void:
 			ok(Rect2(Vector2.ZERO, size).grow(0.1).has_point(l.a) and Rect2(Vector2.ZERO, size).grow(0.1).has_point(l.b), "%s의 선이 종이를 벗어난다" % t.id)
 		var r := Templates.rule(t.id, size)
 		ok(r.right > r.left and r.bottom > r.first, "%s의 글 자리" % t.id)
+
+
+# ---------- 끌 때 ----------
+
+## 페이지 그림의 조각은 창의 뷰포트에 매달린다. 하나라도 놓지 않고 앱이 꺼지면 고돗 4.8이 끝날 때 죽는다(exit 139).
+## 찍는 중이든 아니든 어느 길로 놓아도 Renderer.alive가 처음으로 돌아와야 한다.
+## 정말로 창을 띄워 끄는 확인은 tests/exit_check.gd가 한다(pwsh -File tests/dev.ps1 quit).
+func test_page_pictures_are_let_go() -> void:
+	var rs := RenderingServer
+	var start := Renderer.alive
+	var doc := PageDoc.new()
+	doc.add([line(Vector2(100, 100), Vector2(1900, 2800))] as Array[Stroke])
+	var host := rs.viewport_create()
+	var made := func() -> Renderer:
+		var one := Renderer.new(doc, host)
+		one.update(Rect2(Vector2.ZERO, doc.size))
+		return one
+	var got: Array[Image] = []
+	var keep := func(image: Image) -> void: got.append(image)
+	# 찍는 중에 페이지를 넘기면, 다 찍을 때까지 남았다가 스스로 놓는다
+	var r: Renderer = made.call()
+	ok(r.memory_mb() > 0.0, "조각을 만든다")
+	r.snapshot(0.05, keep)
+	ok(not r.let_go(), "찍는 중이면 바로 놓지 않는다")
+	eq(Renderer.alive, start + 1, "찍을 때까지 남는다")
+	rs.frame_post_draw.emit()
+	ok(got.is_empty() and not r.is_freed(), "한 프레임 뒤에는 아직 찍는 중이다")
+	rs.frame_post_draw.emit()
+	ok(got.size() == 1 and r.is_freed(), "두 프레임 뒤에 그림을 넘기고 놓는다")
+	ok(not rs.frame_post_draw.is_connected(r._develop), "다 찍으면 프레임 소식을 끊는다")
+	eq(Renderer.alive, start, "넘긴 페이지의 그림이 남지 않는다")
+	# 찍는 중에 화면째로 없어지면 찍던 것을 버리고 모두 놓는다
+	got.clear()
+	r = made.call()
+	r.snapshot(0.05, keep)
+	r.let_go()
+	r.free_all()
+	r.free_all()
+	eq(Renderer.alive, start, "찍던 것이 있어도 모두 놓는다. 두 번 불러도 된다")
+	rs.frame_post_draw.emit()
+	rs.frame_post_draw.emit()
+	ok(got.is_empty(), "놓은 뒤에는 그림을 넘기지 않는다")
+	# 누구도 놓지 않고 손을 떼면 지워질 때 놓는다
+	r = made.call()
+	r.snapshot(0.05, keep)
+	r = null
+	eq(Renderer.alive, start, "붙든 곳이 없어지면 스스로 놓는다")
+	rs.frame_post_draw.emit()
+	rs.frame_post_draw.emit()
+	ok(got.is_empty(), "지워진 뒤에는 그림을 넘기지 않는다")
+	rs.free_rid(host)
 
 
 # ---------- 속도 ----------

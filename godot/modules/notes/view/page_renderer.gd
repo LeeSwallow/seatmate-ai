@@ -47,11 +47,16 @@ var _frame := 0
 var _text_scale := 0.0
 var _seen: Rect2i
 var _leaving := false
-var _shots: Array[Dictionary] = []
+var _freed := false
+var _shots: Array[Dictionary] = [] # 찍는 중인 그림: { view, done, frames }
+
+## 아직 놓지 않은 것의 수. 앱이 꺼질 때 0이어야 한다. 시험이 센다.
+static var alive := 0
 
 
 func _init(new_doc: PageDoc, host: RID) -> void:
 	var rs := RenderingServer
+	alive += 1
 	doc = new_doc
 	_host = host
 	_canvas = rs.canvas_create()
@@ -72,29 +77,62 @@ func _init(new_doc: PageDoc, host: RID) -> void:
 	doc.blocks_changed.connect(_on_blocks)
 
 
+## 그래픽 카드에 만든 것을 모두 놓는다. 여러 번 불러도 된다. 찍던 그림이 있으면 버리고 done은 부르지 않는다.
+## 조각 뷰포트는 창의 뷰포트에 매달려 있어서, 하나라도 놓지 않고 앱이 꺼지면 고돗 4.8이 끝날 때 죽는다.
 func free_all() -> void:
+	if _freed:
+		return
 	var rs := RenderingServer
+	if rs.frame_post_draw.is_connected(_develop):
+		rs.frame_post_draw.disconnect(_develop)
 	doc.ink_changed.disconnect(_on_ink)
 	doc.blocks_changed.disconnect(_on_blocks)
-	for t: Tile in _tiles.values() + _old.values():
+	_freed = true
+	alive -= 1
+	_free_each([_paper_lines, _paper, _marker_root, _text_root, _ink_root, _paper_mesh, _canvas], _tiles, _old, _spare, _shots, _items)
+
+
+func is_freed() -> bool:
+	return _freed
+
+
+func _notification(what: int) -> void:
+	# 붙든 곳이 모두 사라졌는데 아직 놓지 않았다면 여기서라도 놓는다. 연결한 신호는 엔진이 끊는다.
+	# 이때는 자기 함수를 부르지 못하므로(고돗 4.8의 RefCounted) 필드와 static 함수만 쓴다.
+	if what == NOTIFICATION_PREDELETE and not _freed:
+		_freed = true
+		alive -= 1
+		_free_each([_paper_lines, _paper, _marker_root, _text_root, _ink_root, _paper_mesh, _canvas], _tiles, _old, _spare, _shots, _items)
+
+
+static func _free_each(own: Array, tiles: Dictionary, old: Dictionary, spare: Array[RID], shots: Array[Dictionary], items: Dictionary) -> void:
+	var rs := RenderingServer
+	for t: Tile in tiles.values() + old.values():
 		rs.free_rid(t.view)
-	for v in _spare:
+	for v in spare:
 		rs.free_rid(v)
-	for s in _shots:
+	for s in shots:
 		rs.free_rid(s.view)
-	for g in _items:
-		rs.free_rid(_items[g][0])
-		rs.free_rid(_items[g][1])
-	for r: RID in [_paper_lines, _paper, _marker_root, _text_root, _ink_root, _paper_mesh, _canvas]:
+	for g in items:
+		rs.free_rid(items[g][0])
+		rs.free_rid(items[g][1])
+	for r in own:
 		rs.free_rid(r)
+	tiles.clear()
+	old.clear()
+	spare.clear()
+	shots.clear()
+	items.clear()
 
 
-## 찍는 중인 그림이 있으면 다 찍은 뒤에 놓는다. 페이지를 넘길 때 쓴다.
-func let_go() -> void:
+## 찍는 중인 그림이 있으면 다 찍은 뒤에 놓는다. 페이지를 넘길 때 쓴다. 바로 놓았으면 참이다.
+## 거짓이면 부른 쪽이 다 찍을 때까지 붙들고 있다가, 그 전에 자기가 없어지면 free_all()을 부른다.
+func let_go() -> bool:
 	if _shots.is_empty():
 		free_all()
 	else:
 		_leaving = true
+	return _freed
 
 
 func set_host(host: RID) -> void:
@@ -395,24 +433,36 @@ func snapshot(pixels_per_unit: float, done: Callable) -> void:
 	rs.viewport_set_canvas_transform(v, _canvas, Transform2D(0.0, Vector2(size) / doc.size, 0.0, Vector2.ZERO))
 	rs.viewport_set_update_mode(v, RenderingServer.VIEWPORT_UPDATE_ONCE)
 	rs.viewport_set_active(v, true)
-	var shot := {"view": v}
-	_shots.append(shot)
-	_develop(self, shot, done)
+	_shots.append({"view": v, "done": done, "frames": 2})
+	if not rs.frame_post_draw.is_connected(_develop):
+		rs.frame_post_draw.connect(_develop)
 
 
-## 이 일이 끝날 때까지 이 객체를 붙들고 있어야 한다. 멤버 함수에서 기다리면 마지막으로 붙든 것이 자기 자신이 되어,
-## 끝나는 순간 엔진이 이미 사라진 객체를 건드린다(고돗 4.8에서 끌 때 죽는다). 그래서 static으로 둔다.
-static func _develop(me: RefCounted, shot: Dictionary, done: Callable) -> void:
+## 프레임을 다 그릴 때마다 불린다. 두 번째에 찍은 그림을 꺼내 done에 넘긴다.
+## await로 기다리지 않는다. 기다리는 사이에 앱이 꺼지면 이 객체가 조각 뷰포트를 놓지 못한 채 남고,
+## 창의 뷰포트에 매달린 그 뷰포트 때문에 고돗 4.8이 끝날 때 죽었다(exit 139). 신호로 받으면 놓을 때 끊기만 하면 된다.
+func _develop() -> void:
 	var rs := RenderingServer
-	await rs.frame_post_draw
-	await rs.frame_post_draw
-	if not me._shots.has(shot):
-		return # 그사이 화면째로 없어졌다
-	me._text_scale = 0.0
-	var image := rs.texture_2d_get(rs.viewport_get_texture(shot.view))
-	me._shots.erase(shot)
-	rs.free_rid(shot.view)
-	if me._leaving and me._shots.is_empty():
-		me.free_all()
-	if done.is_valid():
-		done.call(image)
+	var ready: Array[Dictionary] = []
+	for shot in _shots:
+		shot.frames -= 1
+		if shot.frames <= 0:
+			ready.append(shot)
+	if ready.is_empty():
+		return
+	var images: Array[Image] = []
+	for shot in ready:
+		_shots.erase(shot)
+		var texture := rs.viewport_get_texture(shot.view)
+		images.append(rs.texture_2d_get(texture) if texture.is_valid() else null) # 창 없이 돌 때는 그림이 없다
+		rs.free_rid(shot.view)
+	_text_scale = 0.0
+	if _shots.is_empty():
+		rs.frame_post_draw.disconnect(_develop)
+		if _leaving:
+			free_all()
+	# 받는 쪽이 이 객체를 놓거나 다시 찍어도 되도록 맨 끝에 부른다
+	for i in ready.size():
+		var done: Callable = ready[i].done
+		if done.is_valid():
+			done.call(images[i])

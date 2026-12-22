@@ -45,6 +45,10 @@ func teardown() -> void:
 	screen = null
 	NotebookView.release()
 	library.close()
+	_stop_listening()
+
+
+func _stop_listening() -> void:
 	if _ctx.get("bus") and _ctx.bus.has_method("unsubscribe"):
 		for e in _ears:
 			_ctx.bus.unsubscribe(e[0], e[1])
@@ -75,6 +79,21 @@ func _process(delta: float) -> void:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_CRASH] and library.store != null:
 		library.save_now()
+	elif what == NOTIFICATION_PREDELETE:
+		_let_go_on_exit()
+
+
+## teardown() 없이 모듈이 지워질 때(본 앱이 teardown을 부르지 않고 꺼질 때).
+## 창 닫기 요청(NOTIFICATION_WM_CLOSE_REQUEST)에서는 하지 않는다. 본 앱이 끄기를 물리면 화면이 사라진 채 남기 때문이다.
+## 어디에도 붙지 않은 화면은 아무도 지우지 않으므로 여기서 지운다. 그 화면의 그림 조각을 놓지 않고 꺼지면 고돗이 끝날 때 죽는다.
+## 붙어 있는 화면은 부모와 함께 지워진다. 읽거나 저장하던 일은 끝까지 기다린다. 지워지는 중이므로 소식은 내지 않는다.
+func _let_go_on_exit() -> void:
+	if screen != null and is_instance_valid(screen) and screen.get_parent() == null:
+		screen.free()
+	screen = null
+	_stop_listening()
+	if library.store != null:
+		library.close()
 
 
 func _say(name: StringName, data: Dictionary) -> void:

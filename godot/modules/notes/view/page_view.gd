@@ -86,6 +86,7 @@ var _space := false
 var _editor: TextEdit
 var _editing := {}
 var _fade := 0
+var _letting_go: Array[Renderer] = [] # 넘긴 페이지의 그림. 찍던 작은 그림을 마칠 때까지 여기서 붙든다
 
 
 func _init() -> void:
@@ -121,9 +122,13 @@ func _enter_tree() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PREDELETE:
+			# 찍던 그림은 버리고 모두 놓는다. 하나라도 남기고 꺼지면 고돗이 끝날 때 죽는다
 			if renderer != null:
 				renderer.free_all()
 				renderer = null
+			for r in _letting_go:
+				r.free_all()
+			_letting_go.clear()
 			if live != null:
 				live.free_all()
 			for r: RID in [_lift, _lift_marker, _lift_text, _lift_mesh, _lift_marker_mesh, _tiles_item, _live_item, _over_item]:
@@ -142,7 +147,8 @@ func show_page(new_doc: PageDoc) -> void:
 	drop_selection()
 	stop_editing()
 	if renderer != null:
-		renderer.let_go()
+		if not renderer.let_go():
+			_letting_go.append(renderer)
 		renderer = null
 	doc = new_doc
 	queue_redraw()
@@ -223,6 +229,9 @@ func visible_page() -> Rect2:
 
 
 func _process(delta: float) -> void:
+	for i in range(_letting_go.size() - 1, -1, -1):
+		if _letting_go[i].is_freed():
+			_letting_go.remove_at(i)
 	if renderer == null or not is_visible_in_tree():
 		return
 	if _settle > 0.0:
