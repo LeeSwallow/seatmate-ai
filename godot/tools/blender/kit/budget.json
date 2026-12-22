@@ -1,0 +1,52 @@
+{
+  "about": "에셋의 예산. check_budget.py가 읽는다. 뜻과 이유는 docs/MODULE-CONTRACT.md의 '예산'에 있다. MB는 1,048,576바이트다.",
+
+  "kinds": [
+    { "id": "backdrop", "name": "창밖 배경", "props": ["campus/outside", "campus/outside_life", "campus/outside_trees"], "lod0": 6000, "lod1": false, "why": "카메라가 방을 나가지 않아 늘 멀리 있다. 처음부터 먼 거리용으로 만들므로 LOD1이 없다" },
+    { "id": "hand", "name": "손에 드는 소품", "longest_m": 0.35, "lod0": 1500 },
+    { "id": "furniture", "name": "가구와 큰 물건", "lod0": 2500 }
+  ],
+  "lod1": { "above": 500, "ratio": 0.45 },
+  "texture": { "side": 2048 },
+
+  "places": [
+    {
+      "name": "세미나실",
+      "packs": ["campus", "desk", "christmas"],
+      "texture_vram_mb": 200,
+      "not_loaded": ["desk/textures/desk_office_*", "desk/textures/desk_screen_office.png"],
+      "layers": [
+        { "name": "방과 가구", "read": "room", "file": "campus/layout.json", "also": ["room_shell", "room_blocker"], "lod0": 60000 },
+        { "name": "책상 위", "read": "desk", "file": "desk/layout.json", "set": "campus", "lod0": 14000 },
+        { "name": "계절 장식", "read": "season", "file": "christmas/season.json", "lod0": 35000 },
+        { "name": "창밖", "read": "view", "file": "campus/outside.json", "lod0": 90000 }
+      ]
+    }
+  ],
+
+  "runtime": { "vram_mb": 2560, "about": "게임 전체(화면 버퍼, 그림자, 인물 포함)가 쓰는 VRAM. 파일로는 알 수 없어 check_budget.py가 보지 않는다. 본 앱을 켜서 잰다" },
+
+  "exceptions": [
+    { "prop": "desk/tablet", "lod0": 1960, "why": "가장 가까이서 보는 물건이고, 접히는 덮개와 다리가 따로 움직여 조각이 넷이다" },
+
+    { "prop": "christmas/tree", "lod0": 8698, "lod1_ratio": 0.47, "why": "바늘잎 카드가 겉모양을 만들어 노말맵으로 대신하지 못한다", "fix": "LOD1을 3,914개까지 줄인다(지금 4,016)" },
+    { "prop": "christmas/desk_tree", "lod0": 3261, "lod1_ratio": 0.47, "why": "바늘잎 카드가 겉모양을 만들어 노말맵으로 대신하지 못한다", "fix": "LOD1을 1,467개까지 줄인다(지금 1,531)" },
+    { "prop": "christmas/wreath", "lod0": 2853, "lod1_ratio": 0.53, "why": "바늘잎 카드가 겉모양을 만들어 노말맵으로 대신하지 못한다", "fix": "LOD1을 1,283개까지 줄인다(지금 1,487)" },
+    { "prop": "christmas/garland", "lod1_ratio": 0.52, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 941개까지 줄인다(지금 1,084)" },
+    { "prop": "christmas/garland_swag", "lod1_ratio": 0.52, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 941개까지 줄인다(지금 1,084)" },
+    { "prop": "christmas/candy_canes", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 491개까지 줄인다(지금 546)" },
+    { "prop": "christmas/cookies", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 616개까지 줄인다(지금 683)" },
+    { "prop": "christmas/mug", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 522개까지 줄인다(지금 580)" },
+    { "prop": "christmas/stocking_green", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 318개까지 줄인다(지금 354)" },
+    { "prop": "christmas/stocking_red", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 318개까지 줄인다(지금 354)" },
+    { "prop": "christmas/snow_globe", "no_lod1": true, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 466개 안으로 만든다(LOD0은 1,036)" },
+
+    { "prop": "campus/window_frame", "no_lod1": true, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 738개 안으로 만든다(LOD0은 1,640)" },
+    { "prop": "campus/hooks", "lod1_ratio": 0.6, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 386개까지 줄인다(지금 514)" },
+    { "prop": "campus/lectern", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 292개까지 줄인다(지금 324)" },
+    { "prop": "campus/professor", "lod0": 1636, "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD0을 1,500개, LOD1을 675개까지 줄인다(지금 1,636과 818)" },
+    { "prop": "campus/tote", "lod1_ratio": 0.5, "why": "예산보다 먼저 만들었다", "fix": "LOD1을 253개까지 줄인다(지금 282)" },
+
+    { "prop": "desk/office_lamp", "lod1_ratio": 0.51, "why": "전구(116개)에 LOD1이 없어 멀리서도 그대로 그린다", "fix": "전구를 넣어 LOD1을 335개까지 줄인다(지금 380)" }
+  ]
+}

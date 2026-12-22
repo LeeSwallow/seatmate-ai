@@ -23,6 +23,10 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r2 | 책상 위에 놓인 진짜 같은 태블릿 | 대기 |
 | r3 | Blender 에셋의 폴리곤, 노말맵, LOD 예산 | 진행 |
 | r3-commit-models | fix(godot): Blender로 만든 모델 101개와 그림의 가져오기 설정(`.import`)을 맞춰 저장소에 넣기 | 합침 |
+| r3-budget | build(godot): 세모 수와 그림 용량의 예산을 정하고 `kit/check_budget.py`와 커밋 훅으로 확인하기. 숫자는 `kit/budget.json`, 뜻은 [MODULE-CONTRACT의 '예산'](../godot/docs/MODULE-CONTRACT.md#예산). 메이드 카페처럼 새 장소를 합칠 때는 `places`에 더해야 합계도 센다 | 합침 |
+| r3-budget-rest | fix(godot): 예산 검사의 남은 것: 장소에 든 묶음이라도 `models` 폴더 밖의 GLB는 이름만 알리고 넘어가는 것(`desk/deco/`에 세모 1만 개를 두어도 0으로 끝난다), 배치표에 없는 모델(강의실의 시침, 분침, 스크린 봉, 합쳐서 340개)을 합계에서 빼면서 알리지 않는 것, `budget.json`이 깨지면 파이썬 오류와 함께 예산을 넘었다고 잘못 말하는 것 | 대기 |
+| r3-lod-debts | fix(godot): 예산에 빚으로 적어 둔 모델 17개의 LOD 줄이기(크리스마스 11, 강의실 5, 책상 1). `window_frame`과 `snow_globe`는 LOD1이 없다. 목표 숫자는 `kit/budget.json`의 `fix`에 있고, 끝나면 `check_budget.py --strict`가 0으로 끝난다 | 대기 |
+| r3-cast-budget | feat(godot): 인물과 옷의 예산 정하기. 지금은 세지 않고 이름만 알린다. 압축하지 않고 들어가는 그림도 함께 본다: 하린의 임시 옷과 머리색 18장 96.0MB, 차도연 11장 30.2MB, 본 앱의 `assets/props` 5장 26.7MB와 `assets/stage` 4장 16.0MB | 대기 |
 | r3-import-check | build(godot): `kit/import_rules.py --check`를 커밋 훅이나 CI에 붙이기. 지금은 사람이 돌려야 해서, 옛 캐시 위에서 다시 가져오다 기본값으로 돌아간 `.import`를 그대로 커밋할 수 있다. `r3-budget`의 pre-commit은 `.import`가 빠졌는지만 보고 설정은 보지 않는다. `kit/README.md`에는 이미 저장소에 든 `.import`가 되돌아갔으면 먼저 `git checkout`으로 되돌리고 다시 가져오라고 적는다(`import_rules.py`로만 고치면 uid가 새것으로 남는다) | 대기 |
 | r3-desk-catalog | fix(godot): 책상 모델과 `catalog.json`이 어긋난 것 맞추기. 책상 미리보기 시험 1400개 중 4개가 실패한다: earphone_case 세모 636(목록 316), tablet 1960(목록 1864), harin_notebook과 harin_candy_b의 겹침 | 대기 |
 | r4 | 웹 기능을 빠짐없이 옮긴다 | 진행 |
@@ -31,7 +35,7 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r4-parity-doc | docs(godot): 웹 기능 대조표를 고치고 뺀 기능을 사용자에게 알리기 ([port-map](../godot/docs/port-map.md#웹-기능-대조표)). 뺄 다섯 가지의 답은 아직 받지 못했다 | 합침 |
 | r4-single-project | refactor(godot): 본 앱, 모듈, 에셋을 `godot/project.godot` 하나로 합치기 | 합침 |
 | r4-remove-dev-copies | refactor(godot): 남은 `project.godot` 8개 없애기: `modules/{cast,character,diagnostics,market,memory,seasons,wardrobe}/dev`와 `tools/blender/desk/preview`. 옷장의 탈의실(`wardrobe/dev/fitting.ps1`)과 책상 미리보기의 시험은 하나로 합친 프로젝트에서 돌게 옮긴 뒤에 지운다. 끝나면 `find godot -name project.godot`(애드온 빼고)이 `godot/project.godot` 하나만 찍는다 | 대기 |
-| r4-test-all | test(godot): 모든 시험을 명령 하나로 돌리기. 이제 모든 작업 폴더가 사용자 폴더 `app_userdata/SeatMate`를 함께 쓰므로 시험마다 `APPDATA`를 따로 준다. 심사 때 미니게임 시험 6개를 함께 돌리니 2개가 서로의 파일을 덮어써 실패했다 | 대기 |
+| r4-test-all | test(godot): 모든 시험을 명령 하나로 돌리기. 이제 모든 작업 폴더가 사용자 폴더 `app_userdata/SeatMate`를 함께 쓰므로 시험마다 `APPDATA`를 따로 준다. 심사 때 미니게임 시험 6개를 함께 돌리니 2개가 서로의 파일을 덮어써 실패했다. 에셋 예산 검사 두 줄(`python3 -I godot/tools/blender/kit/check_budget.py --self-test`와 `--self-test`를 뺀 것)도 여기와 `ci.yml`에 넣는다. 지금은 커밋 훅을 켠 사람의 컴퓨터에서만 돈다 | 대기 |
 | r4-ime-out | fix(godot): `tools/godot/ime-check.cmd`가 `tools/godot/out` 폴더가 없으면 '경로를 찾을 수 없다'며 켜지지 않는 것. 기록을 쓰기 전에 폴더를 만든다. 사용자에게 켜 달라고 한 도구라 먼저 한다 | 대기 |
 | r5 | 로컬 LLM: 16GB 안에서 돌고, 꺼도 쓸 수 있다 | 대기 |
 | r6 | 한국어 말투 교정과 파인튜닝 | 사용자 |

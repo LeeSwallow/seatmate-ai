@@ -1,0 +1,30 @@
+#!/bin/sh
+# pre-commit: 에셋이나 예산을 바꾸는 커밋이면 세모 수와 그림 크기가 예산 안인지 본다.
+#
+# 다른 커밋은 건드리지 않는다. 커밋에 넣은 것이 아니라 지금 폴더에 있는 파일을 본다.
+# 다만 .import는 Godot이 폴더에 저절로 만들어 두므로, 그림만 커밋에 넣고 빠뜨리지 않았는지 따로 본다.
+# 예산은 godot/tools/blender/kit/budget.json에, 뜻은 godot/docs/MODULE-CONTRACT.md에 있다.
+# commit-msg와 함께 git config core.hooksPath .githooks로 켠다.
+set -eu
+kit=godot/tools/blender/kit
+git diff --cached --quiet -- godot/assets "$kit/budget.json" "$kit/check_budget.py" && exit 0
+
+bare="$(git -c core.quotepath=off ls-files -- godot/assets | awk '
+	{ have[$0] = 1 }
+	tolower($0) ~ /\.(png|jpe?g)$/ { picture[++n] = $0 }
+	END { for (i = 1; i <= n; i++) if (!((picture[i] ".import") in have)) print "  " picture[i] }')"
+if [ -n "$bare" ]; then
+	printf '%s\n\n%s\n' "$bare" "위 그림의 .import가 커밋에 없어 멈췄다. 없으면 받는 사람은 압축하지 않은 채로 가져온다. $kit/README.md의 'Godot으로 가져오는 설정'대로 만들어 git add한다." >&2
+	exit 1
+fi
+
+for python in python3 python py; do
+	# 윈도우의 python3은 설치 안내만 띄우는 빈 껍데기일 수 있어서 정말 도는지 본다
+	"$python" -I -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1 || continue
+	if ! said="$("$python" -I "$kit/check_budget.py" 2>&1)"; then
+		printf '%s\n\n%s\n' "$said" "에셋이 예산을 넘어 커밋을 멈췄다. 모델이나 그림을 줄이거나, 까닭이 있으면 $kit/budget.json에 적는다." >&2
+		exit 1
+	fi
+	exit 0
+done
+echo "pre-commit: 파이썬 3.9 이상이 없어 에셋 예산을 보지 못했다." >&2
