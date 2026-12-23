@@ -85,6 +85,18 @@ GitHub에 이슈를 열기 전까지 일은 여기 적는다. 줄 하나가 나�
 | r25 | 화보 같은 상점 사진(shop-photo) | 진행 |
 | r26 | 창밖 풍경(window-view) | 진행 |
 | r27 | 캐릭터 명암과 셰이더(look-*) | 진행 |
+| look-core | feat(look): 공용 명암 모듈. 셰이더 값, 노출, 무대 빛을 `modules/look` 하나로 모으고 본 앱, 다른 인물, 옷장과 옷 맞춤이 쓴다. 쓰는 법은 [look.md](../godot/docs/modules/look.md) | 합침 |
+| look-stages | feat(look): 나머지 미리보기와 시험 무대(이벤트, 동작 시험 창 `character/demo_stage.gd`, `cast/dev`, 계절 시험 방, 마켓의 방 미리보기)도 `Look.Stage`를 쓰기. 지금은 제 빛 그대로라 본 앱보다 얼굴이 어둡다 | 대기 |
+| look-stages-shop | feat(market): 상점의 돌려 보는 무대를 `Look.Stage`로 바꾸기. 지금은 제 빛 그대로 `turntable.gd`의 값과 `doll.gd`의 `SKIN`(살의 밝기)만 새 명암에 맞췄다. 옮기면 `SKIN`은 지운다. 밤에도 본 앱의 밤과 같은 사람으로 보이는지 본다. 낮에 발판 앞 테두리(#fbf0e8)가 흰 운동화의 밝은 쪽(#f4ede8)보다 밝아 눈을 끄는 것도 `_make_floor`에서 함께 낮춘다. `feat/shop-photo`가 같은 파일(`turntable.gd`, `doll.gd`, `doll_preview.gd`)을 바꾸므로, 그것을 합친 뒤 `modules/look/tests/run.gd`의 흰 티셔츠, 흰 운동화, 얼굴 검사를 다시 통과시킨다 | 대기 |
+| look-stages-hands | fix(look): 책상에 얹은 손과 팔 아래의 닿는 그늘을 더 짙게 하기. 햇볕이 든 낮의 책상에서 아직 옅다 | 대기 |
+| look-stages-sleeves | fix(look): 빛을 받은 흰 소매에 주름이 거의 보이지 않는 것. 상점의 민무늬 흰 티셔츠는 거꾸로 가슴 위의 짧고 짙은 주름 하나가 얼룩처럼 보일 수 있어 함께 본다(티셔츠의 노멀 맵이나 `cloth.gdshader`의 `WRINKLE`) | 대기 |
+| look-stages-grain | fix(look): 목, 옷깃, 셔츠의 부드러운 그림자 가장자리에 2~3배로 키우면 보이는 고운 점무늬를 없애기. 고개를 돌리는 동안 목에서 튀는 화소가 0.29~0.37%(전에는 0.17~0.20%)다. 일하는 자세의 옆모습에서 먼 쪽 머리칼 속이 까만 조각으로 보이는 것도 함께 본다 | 대기 |
+| look-stages-thumbs | feat(market): 상점의 대표 그림을 새 명암으로 다시 찍기. 지금은 예전 명암이라 돌려 보는 무대와 살빛이 다르다. 화보 사진(`shop-photo`)이 들어온 뒤에 한다 | 대기 |
+| look-stages-textures | fix(assets): 그림에 그려진 것: 머리칼의 딱딱한 흰 하이라이트와 들쭉날쭉한 목둘레선. 셰이더가 아니라 그림을 고쳐야 한다 | 대기 |
+| look-stages-sheets | test(look): 나머지 시각, 날씨, 표정, 인물의 견줌 그림을 더 찍어 보기 | 대기 |
+| look-stages-api | feat(look): `Look.Stage`의 편의 기능은 새 무대가 필요로 할 때만 더하기(바닥, 발 밑 그늘, 화질 단계). 지금은 본 앱과 옷장이 쓰는 것만 있다 | 대기 |
+| look-shop-worn | fix(market): 본 앱을 켠 채 상점을 열면 기본 옷차림과, 기본 옷 위에 보여 주는 것이 앱에서 지금 입은 옷으로 나오는 것(전부터 있던 것). 카디건 미리보기에 대학생룩 점퍼가 보이고 운동화 미리보기에 청치마가 보인다. 앱이 가져온 재질에 옷 그림을 써 넣고(`app/scripts/character/wardrobe.gd`의 `_put`), 상점의 인형이 그것을 원래 옷으로 적어 둔다(`market/preview/doll.gd`의 `_make_private`). 본 앱에 상점을 잇는 `r4-host-wiring`과 함께 고친다 | 대기 |
+| look-exit-hang | fix(godot): 처음 보는 셰이더가 있는 채 켜자마자 끄면 끝나는 중에 멈추고 프로그램이 남는 일이 있는 것. main에서도, 부드러운 그림자를 켜지 않아도 되풀이된다: 빈 캐시로 켜서 4.3초 안에 끄면 멈추고 5초를 넘겨 끄면 멈추지 않는다. 캐시가 쌓이면 사라진다. 원인은 아직 모른다. 남은 프로그램이 쌓일 수 있어 먼저 한다 | 대기 |
 
 ## 전체
 

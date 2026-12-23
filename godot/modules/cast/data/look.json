@@ -1,11 +1,4 @@
 {
-  "설명": "모든 인물이 함께 쓰는 만화풍 재질 값. 본 앱이 하린에게 쓰는 값(app/scripts/character/wardrobe.gd)과 같다. 한쪽만 바꾸면 한 화면에서 붙여 넣은 것처럼 보이니, 하린의 값을 바꾸면 여기도 바꾼다. outline은 화면 높이에 대한 굵기가 아니라 미터",
-  "kinds": {
-    "hair": { "match": ["hair"], "shade": "#8a6f86", "toony": 0.7, "shift": -0.05, "rim": "#5a4438", "rim_power": 3.2, "warm": -0.12, "level": 1.0 },
-    "eye": { "match": ["eye"], "keep": true, "warm": -0.12, "level": 1.0 },
-    "face": { "match": ["face"], "shade": "#f3c4b4", "toony": 0.85, "shift": 0.5, "rim": "#2c2420", "rim_power": 5.0, "warm": -0.36, "level": 1.15, "shadow": 0.35 },
-    "skin": { "match": ["body_", "skin"], "shade": "#f3c4b4", "toony": 0.85, "shift": 0.15, "rim": "#2c2420", "rim_power": 5.0, "warm": -0.36, "level": 1.15 },
-    "cloth": { "match": [""], "shade": "#c8b3b8", "toony": 0.85, "shift": -0.05, "rim": "#2c2420", "rim_power": 5.0, "warm": -0.12, "level": 1.0 }
-  },
+  "설명": "다른 인물에게만 다른 값. outline은 외곽선의 굵기(_OutlineWidth, 1이면 1cm). 살과 옷과 머리의 톤은 modules/look/data/look.json 하나에 있다",
   "outline": 0.075
 }

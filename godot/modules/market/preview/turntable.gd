@@ -2,10 +2,12 @@ extends SubViewportContainer
 ## 돌려 보는 무대. 끌면 돌고, 휠로 다가가고, 화살표로도 돈다. 만지기 전까지는 천천히 돈다.
 ## 아래에서 올려다보는 각도는 막아 둔다.
 
+# from은 얼굴의 한쪽 뺨이 부드럽게 그늘지는 각도다(modules/look). 45도를 넘으면 얼굴 반쪽이 어두워진다
+# 흰 옷이 희게 보일 만큼 비춘다. 그늘의 보랏빛이 옷에 남지 않게 key와 ambient를 초록 쪽으로 조금 기울였다. 살은 doll.gd의 SKIN이 맞춘다
 const LIGHTS := {
-	"day": {"label": "낮", "key": "#fff4e6", "power": 0.8, "from": Vector3(-34, -32, 0), "ambient": "#dfe8f6", "fill": 0.55, "back": ["#eef2f8", "#cfd9e8"]},
-	"sunset": {"label": "노을", "key": "#ffb27a", "power": 1.15, "from": Vector3(-16, -58, 0), "ambient": "#b7a9cf", "fill": 0.55, "back": ["#f7dcc4", "#b99bb4"]},
-	"night": {"label": "밤", "key": "#ffd2a0", "power": 0.62, "from": Vector3(-40, 48, 0), "ambient": "#6f82ad", "fill": 0.42, "back": ["#33405c", "#161d2e"]},
+	"day": {"label": "낮", "key": "#fffaf0", "power": 1.65, "from": Vector3(-26, -34, 0), "ambient": "#e0ecea", "fill": 0.55, "back": ["#eef2f8", "#cfd9e8"]},
+	"sunset": {"label": "노을", "key": "#ffd8b8", "power": 1.55, "from": Vector3(-20, -38, 0), "ambient": "#d2c8ca", "fill": 0.6, "back": ["#f7dcc4", "#b99bb4"]},
+	"night": {"label": "밤", "key": "#ffdeba", "power": 1.2, "from": Vector3(-26, 36, 0), "ambient": "#8ea0ba", "fill": 0.55, "back": ["#33405c", "#161d2e"]},
 }
 # 이름, 바라보는 높이(m), 거리(m), 앉았을 때 머리를 따라 내려가는 정도
 const VIEWS := {"full": ["전신", 0.74, 2.72, 0.4], "upper": ["상반신", 1.27, 1.12, 1.0], "face": ["얼굴", 1.38, 0.72, 1.0], "low": ["신발", 0.22, 1.05, 0.0]}
@@ -84,8 +86,9 @@ func _make_floor() -> Node3D:
 	disc.mesh = mesh
 	disc.position.y = -0.021
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color("#d9d5ce")
+	m.albedo_color = Color("#bab2b2") # 흰 신발보다 어두워야 신발이 희게 보인다
 	m.roughness = 0.85
+	m.metallic_specular = 0.0 # 앞쪽 옆면이 하얗게 날아가지 않게
 	disc.material_override = m
 	disc.name = "Floor"
 	return disc

@@ -1,0 +1,34 @@
+{
+  "설명": "인물의 명암에 쓰는 값은 모두 여기에 있다. 뜻은 godot/docs/modules/look.md. 색은 화면 색(sRGB), 각도는 도, 길이는 미터",
+  "kinds": {
+    "face": { "tone": "#fff4f4", "shade": "#e8b2b2", "edge": 0.46, "width": 0.30, "core": 0.35, "tint": "#ffb9a4", "band": 0.6, "fall": 0.06, "rim": "#5a4438", "rim_power": 4.0, "warm": -0.10, "level": 1.08, "room": 0.9, "cast": 0.55, "hollow": 0.35, "bump": 0.0 },
+    "skin": { "tone": "#fff2ee", "shade": "#e6c0ca", "edge": 0.40, "width": 0.30, "core": 0.35, "tint": "#ffc4b4", "band": 0.35, "fall": 0.10, "rim": "#5a4438", "rim_power": 4.0, "warm": -0.10, "level": 1.0, "room": 0.9, "hollow": 0.6 },
+    "cloth": { "tone": "#ffffff", "shade": "#b7a4bc", "edge": 0.36, "width": 0.30, "core": 0.4, "tint": "#fff0e6", "band": 0.3, "fall": 0.26, "rim": "#3a3230", "rim_power": 4.5, "warm": -0.06, "level": 0.86, "room": 0.9, "hollow": 0.8 },
+    "hair": { "tone": "#ffffff", "shade": "#a88aa0", "edge": 0.30, "width": 0.36, "core": 0.3, "tint": "#ffe2d0", "band": 0.4, "fall": 0.0, "rim": "#7a5a48", "rim_power": 3.0, "warm": -0.06, "level": 0.9, "room": 1.1, "hollow": 1.0, "inside": "#a07468" },
+    "eye": { "tone": "#ffeadc", "shade": "#d8b8c0", "edge": 0.2, "width": 0.4, "core": 0.0, "tint": "#ffffff", "band": 0.0, "fall": 0.0, "rim": "#000000", "rim_power": 5.0, "warm": -0.06, "level": 0.95, "room": 1.0, "cast": 0.6, "flat": 1.0, "hollow": 0.0 },
+    "line": { "tone": "#fff4f4", "shade": "#e8b2b2", "edge": 0.46, "width": 0.30, "core": 0.35, "tint": "#ffb9a4", "band": 0.6, "fall": 0.06, "rim": "#000000", "rim_power": 5.0, "warm": -0.10, "level": 1.08, "room": 0.9, "cast": 0.55, "hollow": 0.35, "bump": 0.0 }
+  },
+  "names": [
+    ["hair", ["hair"]],
+    ["line", ["eyeline", "eyelash", "brow", "mouth"]],
+    ["eye", ["eye"]],
+    ["face", ["face"]],
+    ["skin", ["skin", "body_"]]
+  ],
+  "limit": 1.4,
+  "outline": 0.075,
+  "skin_match": 0.6,
+  "face": { "turn": [38, 72], "from": [20, 90], "high": [0.10, 0.55], "side": 1 },
+  "exposure": { "top": 0.95, "target": 1.85, "sun": 0.42, "room": 1.0, "fill": 1.0, "lamp": 0.15 },
+  "key": {
+    "day": { "side": -31, "high": 16, "power": 1.38, "leak": 0.5 },
+    "low_sun": { "side": -43 },
+    "night": { "side": -39, "high": 20, "power": 1.2, "leak": 0.4, "color": "#ffd2a4" },
+    "white": 0.3, "follow_high": 0.7,
+    "away": 5.0, "reach": 12.0, "radius": 0.8,
+    "bias": 0.004, "normal_bias": 1.2, "blur": 2.5, "atlas": 2048, "filter": 3
+  },
+  "back": { "side": -150, "high": 34, "power": 0.6, "white": 0.6, "room": 0.4 },
+  "bake": { "rays": 40, "reach": 0.13, "egg": 0.85, "skirt": { "step": 0.02, "gap": [0.015, 0.03], "above": [0.0, 0.08], "close": 0.005, "lift": 0.03 } },
+  "contact": { "color": "#4a2c20", "strength": 0.75, "reach": 0.05 }
+}

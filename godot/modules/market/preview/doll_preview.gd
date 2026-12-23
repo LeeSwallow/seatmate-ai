@@ -184,7 +184,7 @@ func _sit_on_stool() -> void:
 		post.height = 1.0
 		leg.mesh = post
 		var m := StandardMaterial3D.new()
-		m.albedo_color = Color("#b08a68")
+		m.albedo_color = Color("#927255")
 		m.roughness = 0.7
 		top.material_override = m
 		leg.material_override = m

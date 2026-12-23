@@ -80,6 +80,10 @@ uniform float _DebugMode : hint_range(0,3,1) = 0.0;
 
 uniform float _MToonVersion = 33;
 
+// SeatMate: 빛 셈을 부드러운 명암으로 바꿨다. _ShadeShift, _ShadeToony, _LightColorAttenuation, _IndirectLightIntensity는 이제 읽지 않는다
+#include "res://modules/look/shaders/soft_light.gdshaderinc"
+#include "res://modules/look/shaders/soft_skin.gdshaderinc"
+
 // const
 const float PI_2 = 6.283185307180;
 const float EPS_COL = 0.00001;
@@ -138,54 +142,6 @@ vec3 UnpackScaleNormal(vec4 normalmap, float scale) {
 	return normalmap.xyz;
 }
 
-vec3 calculateLighting(vec2 mainUv, float dotNL, float lightAttenuation, vec4 shade_arg, vec4 lit_arg, vec3 lightColor, out vec3 col, out float lightIntensity) {
-	// Decide albedo color rate from Direct Light
-	float shadingGrade = 1.0 - _ShadingGradeRate * (1.0 - texture(_ShadingGradeTexture, mainUv).r);
-	lightIntensity = dotNL; // [-1, +1]
-	lightIntensity = lightIntensity * 0.5 + 0.5; // from [-1, +1] to [0, 1]
-	lightIntensity = lightIntensity * lightAttenuation; // receive shadow
-	lightIntensity = lightIntensity * shadingGrade; // darker
-	lightIntensity = lightIntensity * 2.0 - 1.0; // from [0, 1] to [-1, +1]
-	// tooned. mapping from [minIntensityThreshold, maxIntensityThreshold] to [0, 1]
-	float maxIntensityThreshold = mix(1, _ShadeShift, _ShadeToony);
-	float minIntensityThreshold = _ShadeShift;
-	lightIntensity = clamp((lightIntensity - minIntensityThreshold) / max(EPS_COL, (maxIntensityThreshold - minIntensityThreshold)),0.0,1.0);
-
-	col = mix(shade_arg.rgb, lit_arg.rgb, lightIntensity);
-	// Direct Light
-	vec3 lighting = lightColor / 3.14159;
-	lighting = mix(lighting, max(vec3(EPS_COL), max(lighting.x, max(lighting.y, lighting.z))), _LightColorAttenuation); // color atten
-	return lighting;
-}
-
-vec3 calculateAddLighting(vec2 mainUv, float dotNL, float dotNV, float shadowAttenuation, vec3 lighting, vec3 col, out vec3 specularLight) {
-//	UNITY_LIGHT_ATTENUATION(shadowAttenuation, i, posWorld.xyz);
-//#ifdef _ALPHABLEND_ON
-//	lighting *= step(0, dotNL); // darken if transparent. Because Unity's transparent material can't receive shadowAttenuation.
-//#endif
-
-	float lightAtten = shadowAttenuation;
-	// Godot specific code to deal with clustering artifacts: We balance out the light attenuation to make it appear toony so we can hard-cut it when ATTENUATION == 0
-	float maxIntensityThreshold = mix(1, _ShadeShift, _ShadeToony);
-	float minIntensityThreshold = _ShadeShift;
-	lightAtten = clamp((shadowAttenuation - minIntensityThreshold) / max(EPS_COL, (maxIntensityThreshold - minIntensityThreshold)),0.0,1.0);
-	// End Godot Specific code
-
-	lighting *= 0.5; // darken if additional light.
-	lighting *= min(0.0, dotNL) + 1.0; // darken dotNL < 0 area by using float lambert
-	lighting *= lightAtten; // darken if receiving shadow
-	col *= lighting;
-
-	// parametric rim lighting
-	vec3 staticRimLighting = vec3(0.0);
-	vec3 mixedRimLighting = lighting;
-
-	vec3 rimLighting = mix(staticRimLighting, mixedRimLighting, _RimLightingMix);
-	vec3 rimuru = pow(clamp(1.0 - dotNV + _RimLift, 0.0, 1.0), _RimFresnelPower) * _RimColor.rgb * texture(_RimTexture, mainUv).rgb;
-	specularLight = mix(rimuru * rimLighting, vec3(0.0), isOutline);
-	return col;
-}
-
 vec4 GammaToLinearSpace (vec4 sRGB)
 {
 	// Approximate version from http://chilliant.blogspot.com.au/2012/08/srgb-approximations-for-hlsl.html?m=1
@@ -203,9 +159,11 @@ varying vec3 rim;
 varying vec3 fragment_albedo_output;
 varying vec2 mainUv;
 varying vec3 viewNormal;
+varying float occlusion;
 
 // SeatMate: 책상에 비친 그림(scripts/stage/gloss.gd)을 그릴 때, 책상 아래의 몸은 버린다. 원본에 없는 부분이다
 const float SEATMATE_DESK = 0.745;
+const float LIFT = 0.2; // COLOR.b가 0일 때의 거리(m). modules/look/core/bake.gd의 LIFT와 같다
 
 void fragment() {
 	if (CAMERA_POSITION_WORLD.y < SEATMATE_DESK && (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y < SEATMATE_DESK && CAMERA_VISIBLE_LAYERS == 1u) discard;
@@ -241,14 +199,17 @@ void fragment() {
 		tangentNormal = UnpackScaleNormal(texture(_BumpMap, mainUv), _BumpScale);
 	}
 
-	shade *= _ShadeColor;
-	lit *= _Color;
+	// SeatMate: 살과 옷을 가르고, 목과 손의 살빛을 얼굴에 맞추고, 뒤집힌 면(머리칼 안쪽)을 제 빛깔로 어둡게 한다
+	float painted = skin_painted(mainTex.rgb);
+	vec3 even = skin_even(mainTex.rgb, painted, _Painted > 0.5 ? 0.0 : COLOR.g) * (FRONT_FACING ? vec3(1.0) : _Inside.rgb);
+	shade *= mix(_ShadeColor, _PaintedShade, painted) * vec4(even, 1.0);
+	lit *= mix(_Color, _PaintedColor, painted) * vec4(even, 1.0);
 	
 	//shade = min(shade, lit); ///// Mimic look of non-PBR min() clamp we commented out below.
 
 	// normal
 	viewNormal = vec3(0.0);
-	if (_NORMALMAP) {
+	if (_NORMALMAP && _FaceTurn.y == 0.0) { // 얼굴의 접선은 굽는 자리에서 얼굴이 향하는 쪽으로 바꿔 두었다
 		viewNormal.x = dot(tspace0, tangentNormal);
 		viewNormal.y = dot(tspace1, tangentNormal);
 		viewNormal.z = dot(tspace2, tangentNormal);
@@ -256,15 +217,14 @@ void fragment() {
 		viewNormal = vec3(tspace0.z, tspace1.z, tspace2.z);
 	}
 	vec3 viewView = VIEW;
-	viewNormal *= step(0.0, dot(viewView, viewNormal)) * 2.0 - 1.0; // flip if projection matrix is flipped
-	viewNormal *= mix(+1.0, -1.0, isOutline);
+	// SeatMate: 뒷면만 뒤집는다. 원본은 보는 쪽을 등진 법선을 모두 뒤집어서, 매끈하게 눕힌 법선의 옆 가장자리에 빛과 그늘이 뒤바뀐 띠가 생겼다
+	viewNormal *= isOutline == 1.0 ? 1.0 - 2.0 * step(0.0, dot(viewView, viewNormal)) : (FRONT_FACING ? 1.0 : -1.0);
 	viewNormal = normalize(viewNormal);
 
 	// Unity lighting
 
 	// Indirect Light
 	vec3 up_normal = mat3(VIEW_MATRIX) * vec3(0.0,1.0,0.0);
-	float LIGHT_COME_FROM_UP_RATIO = mix(0.8, 1.0, sin(_IndirectLightIntensity));
 	fragment_albedo_output = max(lit.rgb, vec3(0.0001));
 
 	rim = pow(clamp(1.0 - dot(viewNormal, viewView) + _RimLift, 0.0, 1.0), max(_RimFresnelPower, 0.001)) * _RimColor.rgb;
@@ -280,8 +240,12 @@ void fragment() {
 
 	emission += mix(rim * (1.0 - _RimLightingMix), vec3(0, 0, 0), isOutline);
 	fragment_albedo_output += mix(rim * _RimLightingMix, vec3(0, 0, 0), isOutline);
-	vec3 albedo = LIGHT_COME_FROM_UP_RATIO * fragment_albedo_output;
-	NORMAL = normalize(mix_normal(up_normal, viewNormal, _IndirectLightIntensity));
+	// 방의 빛은 그늘에만 든다. 가려진 자리(목, 머리칼 속)는 그늘 그림이 더 어둡게 한다
+	float grade = 1.0 - _ShadingGradeRate * (1.0 - texture(_ShadingGradeTexture, mainUv).r);
+	// 점마다 구워 둔 가려진 정도(modules/look/core/bake.gd)
+	grade *= mix(1.0, smoothstep(0.05, 0.95, COLOR.r), _Hollow);
+	vec3 albedo = max(shade.rgb * _AmbientRate * grade, vec3(0.0001));
+	NORMAL = normalize(mix(up_normal, viewNormal, 0.6));
 
 	// Emission
 	emission = mix(emission, vec3(0, 0, 0), isOutline);
@@ -298,7 +262,7 @@ void fragment() {
 			lit.rgb *= outlineColor.rgb * _OutlineLightingMix;
 			shade.rgb = lit.rgb;
 			fragment_albedo_output = lit.rgb;
-			albedo = LIGHT_COME_FROM_UP_RATIO * fragment_albedo_output;
+			albedo = fragment_albedo_output;
 		}
 	}
 
@@ -312,7 +276,7 @@ void fragment() {
 		if (_DebugMode == 1.0) { //MTOON_DEBUG_NORMAL
 			emission = ((mat3(INV_VIEW_MATRIX) * viewNormal * vec3(1.0,1.0,-1.0)) * 0.5 + vec3(0.5));
 		} else if (_DebugMode == 2.0) { //MTOON_DEBUG_LITSHADERATE
-			albedo = vec3(1.0) * LIGHT_COME_FROM_UP_RATIO; // lightIntensity * lighting;
+			albedo = vec3(1.0);
 		} else if (_DebugMode == 3.0) { // Add pass lighting
 			emission = vec3(0.0); //addLightIntensity;
 		}
@@ -320,9 +284,18 @@ void fragment() {
 	//if (!LM_SCENEDATA_BOOL(lm_macro_system_enabled_)) {
 	//	col.rgb = vec3(0.5 + 0.5 * sin(TIME +UV.x+UV.y),0.0,1.0);4
 	//}
-	fragment_albedo_output = max(fragment_albedo_output.rgb, vec3(0.0001));
+	fragment_albedo_output = max(albedo, vec3(0.0001)); // light()에서 되돌려 나눌 값
+	occlusion = grade;
+	// 치마는 겉면에서 빛과 그림자를 받는다(bake.gd의 COLOR.b). 가랑이 사이의 골에 제 그림자가 지지 않는다
+	LIGHT_VERTEX = VERTEX + normalize(vec3(tspace0.z, tspace1.z, tspace2.z)) * (1.0 - COLOR.b) * LIFT;
+	soft_key = soft_key_from(LIGHT_VERTEX, VIEW_MATRIX);
+	soft_key_form = soft_key;
+	if (_FaceTurn.y > 0.0) soft_key_form = face_key(soft_key, normalize(vec3(tspace0.x, tspace1.x, tspace2.x)), up_normal, COLOR.g);
+	soft_axis = mat3(VIEW_MATRIX) * _KeyTo.xyz;
+	soft_back = mat3(VIEW_MATRIX) * _BackSun;
+	soft_blood = 1.0 - painted;
 
-	ALBEDO = albedo;
+	ALBEDO = fragment_albedo_output;
 	EMISSION = emission;
 
 	ROUGHNESS = 1.0;
@@ -338,65 +311,23 @@ void fragment() {
 	//SPECULAR = specular;
 }
 
-float SchlickFresnel(float u) {
-	float m = 1.0 - u;
-	float m2 = m * m;
-	return m2 * m2 * m; // pow(m,5)
-}
-
+// 해, 스탠드, 보조등을 모두 같은 식으로 셈한다. 거리에 따라 줄고, 그림자는 경계를 정한 뒤에 곱한다
 void light() {
-	bool isDirectional = true; // TODO: Generates clustered forward artifacts unless godotegnine/godot#48012 is applied
-	// isDirectional = (RIM == 1.0);
-	vec3 indirectLighting = vec3(0.0);
-	// TODO if isFirstLight:
-	//indirectLighting = DIFFUSE_LIGHT.rgb / fragment_albedo_output;
-	//indirectLighting = mix(indirectLighting, max(vec3(EPS_COL), max(indirectLighting.x, max(indirectLighting.y, indirectLighting.z))), _LightColorAttenuation); // color atten
-	// in light():
-
-	float addDotNL =  dot(normalize(viewNormal), LIGHT);
-
-	vec3 lighting = vec3(0.0);
-	float lightIntensity = 0.0;
-	vec3 addLightIntensity = vec3(0.0);
-	vec3 diffuse_output = vec3(0.0);
-
-	if (LIGHT_IS_DIRECTIONAL) {
-		//UNITY_LIGHT_ATTENUATION(shadowAttenuation, i, posWorld.xyz);
-		float lightAttenuation = mix(1.0, length(vec3(ATTENUATION))/length(vec3(1.0)), _ReceiveShadowRate * texture(_ReceiveShadowTexture, mainUv).r);
-
-		vec3 col;
-		// shade
-		lighting = calculateLighting(mainUv, addDotNL, lightAttenuation, shade, lit, LIGHT_COLOR, col, lightIntensity);
-
-		// base light does not darken.
-		diffuse_output = col * lighting + indirectLighting * lit.rgb;
-
-		//col = min(col, lit.rgb); // comment out if you want to PBR absolutely.
-
-		// parametric rim lighting
-		vec3 staticRimLighting = vec3(0.0);
-		vec3 mixedRimLighting = lighting + indirectLighting;
-
-		vec3 rimLighting = mix(staticRimLighting, mixedRimLighting, _RimLightingMix);
-		SPECULAR_LIGHT += mix(rim * rimLighting, vec3(0, 0, 0), isOutline);
-
+	if (isOutline == 1.0) {
+		if (_OutlineColorMode == 1.0) DIFFUSE_LIGHT += LIGHT_COLOR / 3.14159 * ATTENUATION * 0.5;
 	} else {
-		vec3 addCol = vec3(0.0);
-		float addTmp;
-		vec3 addLighting = calculateLighting(mainUv, addDotNL, 1.0, vec4(0.0), lit, LIGHT_COLOR, addCol, addTmp);
-		vec3 specLight;
-		// addLighting *= step(0, addDotNL); // darken if transparent. Because Unity's transparent material can't receive shadowAttenuation.
-		float attenuation_multiplier = pow(length(vec3(ATTENUATION))/length(vec3(1.0)), 0.1); // Godot specific code to prevent clustering artifacts.
-		diffuse_output = attenuation_multiplier * calculateAddLighting(mainUv, addDotNL, dot(viewNormal, VIEW), length(vec3(ATTENUATION))/length(vec3(1.0)), addLighting, addCol, specLight);
-		SPECULAR_LIGHT += attenuation_multiplier * specLight;
-	}
-	if (_DebugMode >= 1.0) {
-		if (_DebugMode == 2.0) { //MTOON_DEBUG_LITSHADERATE
-			diffuse_output = lightIntensity * lighting;
-		} else if (_DebugMode == 3.0) { // Add pass lighting
-			diffuse_output = addLightIntensity;
+		vec3 base = max(lit.rgb, vec3(0.0001));
+		vec3 n = normalize(viewNormal);
+		float receive = _ReceiveShadowRate * texture(_ReceiveShadowTexture, mainUv).r;
+		float edge_on = 1.0 - max(dot(n, VIEW), 0.0);
+		float rim_gain;
+		vec3 power = soft_lit(n, LIGHT, ATTENUATION, LIGHT_IS_DIRECTIONAL, receive, LIGHT_COLOR / 3.14159, shade.rgb / base, edge_on, occlusion, rim_gain);
+		vec3 ratio = base / fragment_albedo_output;
+		DIFFUSE_LIGHT = soft_add(DIFFUSE_LIGHT / ratio, power) * ratio;
+		SPECULAR_LIGHT += rim * _RimLightingMix * _Exposure * power * rim_gain;
+		if (_DebugMode >= 1.0) {
+			DIFFUSE_LIGHT = _DebugMode == 2.0 ? power : vec3(0.0);
+			SPECULAR_LIGHT = vec3(0.0);
 		}
-		SPECULAR_LIGHT = vec3(0.0);
 	}
-	DIFFUSE_LIGHT += diffuse_output / fragment_albedo_output;
 }

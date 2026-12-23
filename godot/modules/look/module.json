@@ -1,0 +1,16 @@
+{
+  "id": "look",
+  "version": "1.0.0",
+  "name": "공용 명암",
+  "entry": "look_module.gd",
+  "library": "look.gd",
+  "depends": [],
+  "emits": [],
+  "listens": [],
+  "data_version": 1,
+  "uses": {
+    "daylight": "res://app/scripts/stage/daylight.gd",
+    "film": "res://app/scripts/stage/film.gd",
+    "veil": "res://app/shaders/veil.gdshader"
+  }
+}

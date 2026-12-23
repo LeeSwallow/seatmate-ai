@@ -5,6 +5,9 @@ extends Node3D
 const Poser := preload("poser.gd")
 const Validator := preload("../schema/validator.gd")
 const RIG := "res://modules/character/core/character_rig.gd"
+const Look := preload("res://modules/look/look.gd")
+# 살에만 곱하는 색(선형). 상점에는 밝은 곳을 눌러 주는 본 앱의 필름이 없어서, 흰 옷이 희게 보일 만큼 비추면 살이 먼저 하얘진다
+const SKIN := Color(0.88, 0.82, 0.84)
 
 var skeleton: Skeleton3D
 var poser: Poser
@@ -67,6 +70,9 @@ func _make_private() -> void:
 				c.resource_name = m.resource_name
 				if m.next_pass:
 					c.next_pass = m.next_pass.duplicate()
+				if c is ShaderMaterial: # 본 앱이 그 시각의 노출을 원래 재질에 적어 둔다. 베낀 뒤 가운데 값으로 되돌린다
+					var t := Look.Tone.paint(c, c.resource_name)
+					Look.Tone.expose(t, Look.Tone.still(), SKIN if t.kind in ["face", "skin", "line"] else Color.WHITE)
 				copies[m] = c
 			var own: Material = copies[m]
 			node.set_surface_override_material(i, own)

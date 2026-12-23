@@ -11,8 +11,10 @@ const CLOTH := preload("../shaders/cloth.gdshader")
 const CLOTH_FUR := preload("../shaders/fur.gdshader")
 const OUTLINE := preload("../shaders/outline.gdshader")
 
+const Look := preload("res://modules/look/look.gd")
+
 ## 캐릭터 재질에서 옷으로 옮기는 값. 앱이 빛에 맞춰 노출을 바꾸면 옷도 따라간다
-const TONE := ["_Color", "_ShadeColor", "_ShadeShift", "_ShadeToony", "_ReceiveShadowRate", "_IndirectLightIntensity", "_RimColor", "_RimLightingMix", "_RimFresnelPower", "_RimLift"]
+const TONE := Look.Tone.SHARED
 ## 모델이 처음부터 입고 있는 옷. 자리마다 재질 이름에 들어 있는 글자
 const OWN := { top = "Tops", bottom = "Bottoms", shoes = "Shoes" }
 
@@ -109,6 +111,7 @@ func _put(piece: Dictionary) -> Dictionary:
 		n.mesh = m.mesh
 		n.skin = m.skin if springs else _rebind(m.skin, rig)
 		n.extra_cull_margin = 0.6
+		n.layers = body.layers # 인물만 비추는 빛이 옷에도 닿게
 		holder.add_child(n)
 		n.skeleton = n.get_path_to(holder)
 		for i in m.mesh.get_surface_count():
@@ -181,11 +184,11 @@ func _read_body() -> void:
 			if OWN[k] in name:
 				own = k
 		if own == "top" and mat is ShaderMaterial:
-			_tone = mat
+			_tone = body.get_active_material(i) # 미리보기는 제 사본을 덮어쓴다. 원래 재질에는 본 앱의 노출이 들어 있다
 		var arrays := _whole.surface_get_arrays(i)
 		_surfaces.append({ arrays = arrays, material = mat, name = name, own = own, cells = BodyMap.locate(arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_BONES], arrays[Mesh.ARRAY_WEIGHTS], _part_of_bind, _joints) if own == "" else PackedInt32Array() })
 	if _tone == null and _whole.surface_get_material(0) is ShaderMaterial:
-		_tone = _whole.surface_get_material(0)
+		_tone = body.get_active_material(0)
 
 func _has_surface(mesh: Mesh, text: String) -> bool:
 	for i in mesh.get_surface_count():

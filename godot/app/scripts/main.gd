@@ -53,6 +53,7 @@ func _ready() -> void:
 	harin.camera = rig
 	var model: Node3D = preload("res://assets/character/character.vrm").instantiate()
 	harin.setup(model, looks)
+	stage.contact.follow(harin.skeleton)
 	wardrobe = Wardrobe.new(model)
 	wardrobe.wear("campus")
 
@@ -78,7 +79,7 @@ func set_hour(value: float, theme := "auto") -> void:
 	hour = value
 	var light := Daylight.at(value, theme)
 	stage.apply(light)
-	wardrobe.expose(light)
+	wardrobe.expose(stage.rig.air)
 	film.grade(light.night)
 
 ## 효과를 하나씩 켜고 끈다. 비용을 잴 때 쓴다
@@ -94,7 +95,9 @@ func feature(name: String, value: bool) -> void:
 		"probe": stage.probe.visible = value
 		"ssao": env.ssao_enabled = value
 		"ssil": env.ssil_enabled = value
-		"shadow": stage.sun.shadow_enabled = value
+		"shadow":
+			stage.sun.shadow_enabled = value
+			stage.rig.key.shadow_enabled = value
 		"tablet": mine.render_target_update_mode = SubViewport.UPDATE_ALWAYS if value else SubViewport.UPDATE_DISABLED
 		"grade":
 			env.adjustment_enabled = value

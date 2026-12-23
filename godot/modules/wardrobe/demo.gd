@@ -19,6 +19,7 @@ const Module := preload("wardrobe_module.gd")
 const Closet := preload("core/closet.gd")
 const Poser := preload("core/poser.gd")
 const Fake := preload("tests/fake_ctx.gd")
+const Look := preload("res://modules/look/look.gd")
 const AVATAR := "res://assets/character/character.vrm"
 const DESK := "res://assets/props/lecture_desk.glb"
 const SIZE := Vector2i(1920, 1080)
@@ -54,6 +55,7 @@ const COLOR_VIEW := { top = "typing", outer = "typing", dress = "front", bottom 
 const THUMB_OF := { top = "upper", outer = "upper", dress = "full", bottom = "lower", socks = "ankle", shoes = "feet" }
 const KEYS := [KEY_Q, KEY_W, KEY_E, KEY_R, KEY_T, KEY_Y, KEY_U, KEY_I]
 
+var look := Look.Stage.new() # 빛과 색은 본 앱과 같은 한 벌
 var view := SubViewport.new()
 var world := Node3D.new()
 var seat := Node3D.new() # 하린이 앉는 자리. 모든 좌표의 기준
@@ -86,7 +88,7 @@ func _ready() -> void:
 		m.extra_cull_margin = 0.6
 	skeleton = model.find_child("GeneralSkeleton", true, false)
 	poser = Poser.new(skeleton)
-	_tone(model)
+	look.dress(model, false) # 옷장이 윗옷의 재질에서 톤을 베껴 가므로 가져온 재질을 그대로 고친다
 	ctx = Fake.make()
 	wardrobe = Module.new()
 	add_child(wardrobe)
@@ -190,39 +192,11 @@ func _build_stage() -> void:
 	layer.add_child(label)
 
 	view.add_child(world)
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#d8d1ca")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#efe6df")
-	env.ambient_light_energy = 0.32
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.ssao_enabled = true
-	env.ssao_radius = 0.6
-	env.ssao_intensity = 1.2
-	var we := WorldEnvironment.new()
-	we.environment = env
-	world.add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.light_color = Color("#fff4e8")
-	sun.light_energy = 0.62
-	sun.shadow_enabled = true
-	sun.shadow_blur = 1.5
-	sun.directional_shadow_max_distance = 8.0
-	sun.rotation = Vector3(deg_to_rad(-48), deg_to_rad(28), 0)
-	world.add_child(sun)
-	var fill := OmniLight3D.new()
-	fill.light_color = Color("#e9eefc")
-	fill.light_energy = 0.28
-	fill.omni_range = 6.0
-	fill.position = Vector3(-1.6, 1.8, 1.6)
-	world.add_child(fill)
-	var back := OmniLight3D.new()
-	back.light_color = Color("#fff1e2")
-	back.light_energy = 0.3
-	back.omni_range = 6.0
-	back.position = Vector3(1.2, 2.0, -2.2)
-	world.add_child(back)
+	world.add_child(look)
+	look.cover(Vector3(0, 0.8, 0.05), 1.15) # 머리끝에서 발끝까지
+	look.environment.ssao_enabled = true
+	look.environment.ssao_radius = 0.6
+	look.environment.ssao_intensity = 1.2
 
 	var floor_ := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
@@ -274,31 +248,6 @@ static func _paint(hex: String, rough: float, metal := 0.0) -> StandardMaterial3
 	return m
 
 
-## 본 앱과 같은 만화풍 그늘(app/scripts/character/wardrobe.gd의 _tone). 옷은 윗옷 재질에서 이 값을 베껴 간다
-static func _tone(root: Node) -> void:
-	var seen := {}
-	for node: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-		for i in node.mesh.get_surface_count():
-			var m := node.mesh.surface_get_material(i) as ShaderMaterial
-			if m == null or seen.has(m):
-				continue
-			seen[m] = true
-			var n := m.resource_name.to_lower()
-			if "eye" in n:
-				continue
-			var hair := "hair" in n
-			var skin := "skin" in n or "face" in n
-			var toony := 0.7 if hair else 0.85
-			var shift := 0.5 if "face" in n else 0.15 if skin else -0.05
-			m.set_shader_parameter("_ShadeColor", Color("#8a6f86") if hair else Color("#f3c4b4") if skin else Color("#c8b3b8"))
-			m.set_shader_parameter("_ShadeShift", -1 + toony - shift)
-			m.set_shader_parameter("_ShadeToony", (toony + shift) / (2 - toony + shift))
-			m.set_shader_parameter("_RimColor", Color("#5a4438") if hair else Color("#2c2420"))
-			m.set_shader_parameter("_RimFresnelPower", 3.2 if hair else 5.0)
-			m.set_shader_parameter("_RimLift", 0.02)
-			m.set_shader_parameter("_RimLightingMix", 1.0)
-
-
 # ── 구도 ──
 
 func show_view(name: String) -> void:
@@ -315,6 +264,7 @@ func show_view(name: String) -> void:
 	camera.fov = v.fov
 	camera.position = v.from
 	camera.look_at(v.to)
+	look.face_camera(camera)
 	var worn := ", ".join(wardrobe.garments) if not wardrobe.garments.is_empty() else "기본 옷"
 	label.text = "%s · %s" % [v.label, worn]
 	label.visible = not _args.has("shots")
@@ -389,6 +339,7 @@ func _thumbnail(path: String) -> void:
 	camera.fov = 30.0
 	camera.position = Vector3(frame.far * frame.get("side", 0.13), frame.eye, frame.far)
 	camera.look_at(Vector3(0, frame.at, 0))
+	look.face_camera(camera)
 	label.visible = false
 	for i in 6:
 		await RenderingServer.frame_post_draw

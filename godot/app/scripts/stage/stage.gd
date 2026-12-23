@@ -2,14 +2,20 @@ extends Node3D
 ## 스파이크용 세미나실. 좌표와 빛은 웹 room.ts와 같고, 책상과 태블릿은 블렌더에서 만든 GLB다.
 ## 방의 모양(벽, 창틀, 바닥)은 자리만 잡아 둔 것이다. 완성품은 블렌더에서 다시 만든다.
 
+const Look := preload("res://modules/look/look.gd")
+
 const WINDOW := { z = -1.6, bottom = 0.92, top = 2.45, left = -4.2, right = 3.8, pane = 1.0 }
 const DESK := 0.745
 const BELOW := 2 # 책상 아래의 물건이 놓이는 층. 책상에 비치는 그림에서는 뺀다
 const MINE := Vector3(-1.42, DESK, 0.36) # 내 태블릿이 서 있는 자리
 const HERS := Vector3(0, DESK, 0.56)
+const HAND_AREA := Rect2(-0.5, 0.17, 1.0, 0.5) # 손이 닿는 책상의 자리(자리 좌표의 x, z)
+const VIEW := 155.0 # 인물에서 보는 사람 쪽으로 가는 방위(도). 모든 구도가 이 언저리에 있다
 
 var seat := Node3D.new() # 앞이 +z, 우리 쪽이 -x
 var chair := Node3D.new()
+var rig := Look.Rig.new() # 인물의 주광
+var contact := Look.Contact.new(Look.Contact.HANDS, HAND_AREA.size) # 책상에 얹은 손의 그늘
 var sun := DirectionalLight3D.new()
 var fill := DirectionalLight3D.new()
 var lamp := OmniLight3D.new()
@@ -212,6 +218,10 @@ func _build_outside() -> void:
 	add_child(shafts)
 
 func _build_light() -> void:
+	add_child(rig)
+	contact.position = Vector3(HAND_AREA.get_center().x, DESK + contact.lift, HAND_AREA.get_center().y)
+	contact.layers = BELOW # 책상에 비치는 그림에는 넣지 않는다
+	seat.add_child(contact)
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 7.0
@@ -265,6 +275,8 @@ func apply(next: Dictionary) -> void:
 	sun.light_color = light.sun.linear_to_srgb()
 	sun.light_energy = light.sunPower / PI
 	fill.light_energy = light.fill / PI
+	rig.back = -dir
+	rig.light(light, VIEW)
 	lamp.light_energy = light.lamp * 0.55 / PI
 	var day := minf(1, light.sunPower / 6)
 	_sky.set_shader_parameter("room", _v(light.room) * light.roomPower / PI)

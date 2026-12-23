@@ -1,7 +1,8 @@
 shader_type spatial;
-// 옷감. 빛 계산은 캐릭터가 쓰는 MToon(Godot-MToon-Shader, MIT, V-Sekai와 Masataka SUMI)과 같은 식이라 함께 두어도 밝기가 맞는다.
-// 밑줄로 시작하는 값은 MToon과 이름이 같다. 캐릭터의 재질에서 그대로 베껴 온다(core/dresser.gd).
+// 옷감. 빛 셈은 몸과 얼굴이 쓰는 것과 같은 한 벌(modules/look)이라 함께 두어도 밝기와 그늘이 맞는다.
+// 밑줄로 시작하는 값은 캐릭터의 재질에서 그대로 베껴 온다(core/dresser.gd).
 render_mode cull_disabled;
+#include "res://modules/look/shaders/soft_light.gdshaderinc"
 
 uniform sampler2D albedo_tex : source_color, hint_default_white, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic;
@@ -18,10 +19,7 @@ uniform float gloss : hint_range(0.0, 1.0) = 1.0; // 가죽과 새틴의 반짝�
 
 uniform vec4 _Color : source_color = vec4(1.0);
 uniform vec4 _ShadeColor : source_color = vec4(0.78, 0.70, 0.72, 1.0);
-uniform float _ShadeShift : hint_range(-1.0, 1.0) = -0.10;
-uniform float _ShadeToony : hint_range(0.0, 1.0) = 0.727;
 uniform float _ReceiveShadowRate = 1.0;
-uniform float _IndirectLightIntensity : hint_range(0.0, 1.0) = 0.1;
 uniform vec4 _RimColor : source_color = vec4(0.173, 0.141, 0.125, 1.0);
 uniform float _RimLightingMix : hint_range(0.0, 1.0) = 1.0;
 uniform float _RimFresnelPower : hint_range(0.0, 100.0) = 5.0;
@@ -29,12 +27,16 @@ uniform float _RimLift : hint_range(0.0, 1.0) = 0.02;
 
 const float TINT_LEAK = 0.15; // tint의 합이 이만큼 모자라도 다 물든 것으로 본다. 시험이 이 값을 읽는다
 
+const float WRINKLE = 0.4; // 주름이 명암에 드는 몫
+
 varying vec3 face_normal;
+varying vec3 form_normal; // 명암을 셈하는 법선. 넓은 그늘은 옷의 큰 모양을 따르고 주름은 옅게만 얹는다. 그러지 않으면 얕은 주름이 얼룩처럼 보인다
 varying vec3 lit;
 varying vec3 shade;
 varying vec3 rim;
 varying float smoothness;
 varying float metal;
+varying vec3 room_lit;
 
 void fragment() {
 	vec4 tex = texture(albedo_tex, UV);
@@ -57,6 +59,7 @@ void fragment() {
 		n.xy *= -0.5;
 	}
 	face_normal = normalize(TANGENT * n.x + BINORMAL * n.y + around * n.z);
+	form_normal = normalize(mix(around, face_normal, WRINKLE));
 	smoothness = (1.0 - orm.g) * gloss;
 	metal = FRONT_FACING ? orm.b : 0.0;
 	if (metal > 0.5) {
@@ -69,35 +72,31 @@ void fragment() {
 	shade = base * _ShadeColor.rgb;
 	float edge = clamp(1.0 - dot(face_normal, VIEW) + _RimLift, 0.0, 1.0);
 	rim = pow(edge, max(_RimFresnelPower, 0.001)) * _RimColor.rgb + pow(edge, 2.6) * sheen * mix(lit, vec3(dot(lit, vec3(0.33))), 0.25) * 0.9;
-	ALBEDO = max(lit, vec3(0.0001)) * mix(0.8, 1.0, sin(_IndirectLightIntensity));
+	room_lit = max(shade * _AmbientRate, vec3(0.0001));
+	soft_key = soft_key_from(VERTEX, VIEW_MATRIX);
+	soft_key_form = soft_key;
+	soft_axis = mat3(VIEW_MATRIX) * _KeyTo.xyz;
+	soft_back = mat3(VIEW_MATRIX) * _BackSun;
+	soft_blood = 1.0;
+	ALBEDO = room_lit;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
-	// 방의 빛은 고르게 받는다. MToon처럼 위쪽을 섞은 방향을 쓴다
+	// 방의 빛은 고르게 받는다. 캐릭터처럼 위쪽을 섞은 방향을 쓴다
 	vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
-	NORMAL = normalize(mix(up, face_normal, _IndirectLightIntensity));
+	NORMAL = normalize(mix(up, face_normal, 0.6));
 }
 
 void light() {
-	float nl = dot(normalize(face_normal), LIGHT);
-	vec3 base = max(lit, vec3(0.0001));
-	float hi = mix(1.0, _ShadeShift, _ShadeToony);
-	vec3 power = LIGHT_COLOR / 3.14159;
+	vec3 n = normalize(face_normal);
+	vec3 body = max(lit, vec3(0.0001));
+	float rim_gain;
+	vec3 power = soft_lit(normalize(form_normal), LIGHT, ATTENUATION, LIGHT_IS_DIRECTIONAL, _ReceiveShadowRate, LIGHT_COLOR / 3.14159, shade / body, 1.0 - max(dot(n, VIEW), 0.0), 1.0, rim_gain);
 	float shine = 0.0;
 	if (smoothness > 0.02) {
-		float nh = max(dot(normalize(face_normal), normalize(LIGHT + VIEW)), 0.0);
+		float nh = max(dot(n, normalize(LIGHT + VIEW)), 0.0);
 		shine = smoothstep(0.35, 0.75, pow(nh, mix(12.0, 120.0, smoothness))) * smoothness;
 	}
-	if (LIGHT_IS_DIRECTIONAL) {
-		float seen = mix(1.0, ATTENUATION, _ReceiveShadowRate);
-		float t = ((nl * 0.5 + 0.5) * seen) * 2.0 - 1.0;
-		t = clamp((t - _ShadeShift) / max(0.00001, hi - _ShadeShift), 0.0, 1.0);
-		DIFFUSE_LIGHT += mix(shade, lit, t) * power / base;
-		SPECULAR_LIGHT += (rim * _RimLightingMix + vec3(shine * 0.30) * t) * power;
-	} else {
-		float a = clamp((ATTENUATION - _ShadeShift) / max(0.00001, hi - _ShadeShift), 0.0, 1.0);
-		float t = clamp((nl - _ShadeShift) / max(0.00001, hi - _ShadeShift), 0.0, 1.0);
-		vec3 l = power * 0.5 * (min(0.0, nl) + 1.0) * a * pow(ATTENUATION, 0.1);
-		DIFFUSE_LIGHT += lit * t * l / base;
-		SPECULAR_LIGHT += (rim * _RimLightingMix + vec3(shine * 0.25)) * l;
-	}
+	vec3 ratio = body / room_lit;
+	DIFFUSE_LIGHT = soft_add(DIFFUSE_LIGHT / ratio, power) * ratio;
+	SPECULAR_LIGHT += (rim * _RimLightingMix * rim_gain + vec3(shine * 0.30)) * power * _Exposure;
 }
