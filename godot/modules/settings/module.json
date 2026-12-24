@@ -1,0 +1,11 @@
+{
+  "id": "settings",
+  "version": "1.0.0",
+  "name": "설정",
+  "entry": "settings_module.gd",
+  "view": "ui/settings_view.gd",
+  "depends": ["theme", "platform"],
+  "emits": ["settings.changed", "settings.set", "theme.set", "chat.test"],
+  "listens": ["settings.set", "chat.tested"],
+  "data_version": 1
+}
