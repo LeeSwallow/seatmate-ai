@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils, type VRM, type VRMHumanBoneName } from '@pixiv/three-vrm';
 import type { Emotion, Gesture } from '../shared/rules.ts';
 import { Character } from './character/character.ts';
-import { ANGLES, MONITOR, SHOTS, type Cut, type Shot } from './config/camera.ts';
+import { ANGLES, FIT, MONITOR, SHOTS, type Cut, type Shot } from './config/camera.ts';
 import { FRAME } from './config/motion.ts';
 import { GESTURES, type Look } from './config/poses.ts';
 import { MachineManager } from './core/manager.ts';
@@ -48,6 +48,7 @@ export function createScene(canvas: HTMLCanvasElement, machines = new MachineMan
   const scene = new THREE.Scene();
   const room = createRoom(scene, canvas, place);
   const rig = new CameraRig(canvas, machines, room.seat);
+  rig.head = () => harin?.vrm.humanoid.getRawBoneNode('head')?.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, FIT.face, 0)) ?? null;
   const exposure = new Exposure();
   const hearts = new Hearts(scene);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

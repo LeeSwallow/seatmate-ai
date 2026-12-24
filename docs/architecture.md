@@ -147,7 +147,7 @@ node scripts/retarget.ts public/character.vrm 기준자세.glb public/motions.js
 
 캐릭터를 바꾸면 뼈의 방향이 달라지므로 이 명령을 다시 실행한다.
 
-**구도 추가:** `config/camera.ts`의 `SHOTS`. 세로 화면은 `PORTRAIT`, 둘러보는 범위는 `ORBIT`이고 움직임은 `stage/orbit.ts`에 있다. **장면 추가:** [장면 만드는 법](interaction-design.md).
+**구도 추가:** `config/camera.ts`의 `SHOTS`. 구도마다 `keep`(화면이 좁아져도 꼭 보여야 하는 것)을 적어 두면, 세로 화면처럼 그것이 잘릴 때만 `stage/framing.ts`가 화각을 넓히거나 옆으로 옮기거나 물러서서 맞춘다. 가로 화면에서는 적은 값을 그대로 쓴다. 둘러보는 범위는 `ORBIT`이고 움직임은 `stage/orbit.ts`에 있다. **장면 추가:** [장면 만드는 법](interaction-design.md).
 
 **하린이 할 수 있는 일 추가:** `shared/commands.ts`에 종류를 넣으면 타입 검사가 나머지 고칠 곳(`app/commands.ts`, `story.ts`)을 알려 준다.
 

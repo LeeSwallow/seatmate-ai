@@ -183,7 +183,7 @@ export class View {
     const drawer = this.drawer && $(this.drawer);
     const covered = { right: 0, bottom: 0 };
     if (drawer && !NARROW.matches) covered.right = drawer.offsetWidth;
-    else if (drawer) covered.bottom = 130; // 다 옮기면 얼굴이 화면 위로 나가 버린다
+    else if (drawer) covered.bottom = drawer.offsetHeight * 0.8; // 옷이나 배경을 바꾸면 바로 보이게, 하린이 서랍 위 남은 자리에 온다
     else if (this.planning && NARROW.matches) covered.bottom = Math.min($('task-card').offsetHeight, 260);
     else if (this.p.talk().form === 'box') covered.bottom = NARROW.matches ? 150 : 90;
     document.documentElement.style.setProperty('--covered', `${covered.right}px`);

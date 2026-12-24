@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { CAMERA, CUTS, MONITOR, ORBIT, PORTRAIT, SHOTS, VEIL, type Cut, type Shot } from '../config/camera.ts';
+import { CAMERA, CUTS, FIT, HEAD, MONITOR, ORBIT, SHOTS, VEIL, type Cut, type Shot } from '../config/camera.ts';
 import { Machine } from '../core/machine.ts';
 import type { MachineManager } from '../core/manager.ts';
 import { springs } from '../core/spring.ts';
+import { fit, follow } from './framing.ts';
 import { Orbit } from './orbit.ts';
 
 export type Rect = { left: number; top: number; width: number; height: number };
@@ -15,7 +16,9 @@ export class CameraRig {
   shot: Shot = 'seat';
   still = false; // 움직임을 줄인 화면
   near = 0; // 몸짓에 따라 다가가는 정도
+  head: () => THREE.Vector3 | null = () => null; // 하린의 얼굴이 있는 곳. 얼굴을 보는 구도가 화면이 좁을 때 따라간다
   inset = { right: 0, bottom: 0 }; // 화면을 덮은 창만큼 장면을 옮겨, 하린이 남은 자리의 가운데에 오게 한다
+  private anchor = new THREE.Vector3(...HEAD); // 얼굴을 보는 구도가 기준으로 삼는 곳. 얼굴을 여유를 두고 따라간다
   private jump = true;
   private turn = 0; // 늦게 도착한 전환이 새 구도를 덮어쓰지 않게 한다
   private aimed = new THREE.Vector3();
@@ -92,14 +95,10 @@ export class CameraRig {
     const { camera, shift } = this;
     this.machine.update(dt);
     const front = this.shot === 'monitor';
-    const tall = camera.aspect < PORTRAIT.below;
-    const framed = tall ? PORTRAIT.shots[this.shot] : undefined;
-    const { from, to, fov } = framed ?? SHOTS[this.shot];
+    const { from: spot, to: focus, fov } = front ? { from: new THREE.Vector3(...SHOTS.monitor.from), to: new THREE.Vector3(...SHOTS.monitor.to), fov: SHOTS.monitor.fov } : fit(SHOTS[this.shot], camera.aspect, this.face());
     this.orbit.on = ORBIT.shots.includes(this.shot);
     shift.zoom.to(front || this.still ? 0 : this.near, CAMERA.zoom.speed, dt);
     const zoom = shift.zoom.value;
-    const focus = new THREE.Vector3(...to);
-    const spot = new THREE.Vector3(...from);
     if (front) {
       // 모니터가 화면을 같은 비율로 채우는 거리
       const half = Math.tan(THREE.MathUtils.degToRad(fov / 2));
@@ -107,7 +106,6 @@ export class CameraRig {
       spot.x = focus.x - away;
     } else {
       focus.y += zoom * CAMERA.zoom.up;
-      if (tall && !framed) spot.sub(focus).multiplyScalar(PORTRAIT.back).add(focus);
       this.orbit.apply(spot, focus);
       if (!this.still) {
         const sway = Math.min(1, fov / SHOTS.seat.fov); // 가까이 볼수록 시점이 덜 흔들린다
@@ -126,6 +124,12 @@ export class CameraRig {
     shift.y.to(front ? 0 : this.inset.bottom / 2, CAMERA.inset, dt);
     camera.setViewOffset(innerWidth, innerHeight, shift.x.value, shift.y.value, innerWidth, innerHeight);
     this.reportMonitor(front && this.machine.is('steady'));
+  }
+
+  private face() {
+    const head = this.head();
+    if (!head) return this.anchor;
+    return this.jump ? this.anchor.copy(head) : follow(this.anchor, head, FIT.slack);
   }
 
   // 옮기기 시작할 때 갑자기 튀어 나가지 않게 빠르기를 서서히 올린다
