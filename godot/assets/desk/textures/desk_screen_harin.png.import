@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck2vm4ue56rmo"
 path.bptc="res://.godot/imported/desk_screen_harin.png-5f91e2dfa51dbad13ad210baeae3ab60.bptc.ctex"
+path.astc="res://.godot/imported/desk_screen_harin.png-5f91e2dfa51dbad13ad210baeae3ab60.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_screen_harin.png"
-dest_files=["res://.godot/imported/desk_screen_harin.png-5f91e2dfa51dbad13ad210baeae3ab60.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_screen_harin.png-5f91e2dfa51dbad13ad210baeae3ab60.bptc.ctex", "res://.godot/imported/desk_screen_harin.png-5f91e2dfa51dbad13ad210baeae3ab60.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3vdryy73p8tg"
 path.bptc="res://.godot/imported/xmas_frost.png-ca315c389d277f001a0743d9bcc9d70c.bptc.ctex"
+path.astc="res://.godot/imported/xmas_frost.png-ca315c389d277f001a0743d9bcc9d70c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/christmas/textures/xmas_frost.png"
-dest_files=["res://.godot/imported/xmas_frost.png-ca315c389d277f001a0743d9bcc9d70c.bptc.ctex"]
+dest_files=["res://.godot/imported/xmas_frost.png-ca315c389d277f001a0743d9bcc9d70c.bptc.ctex", "res://.godot/imported/xmas_frost.png-ca315c389d277f001a0743d9bcc9d70c.astc.ctex"]
 
 [params]
 

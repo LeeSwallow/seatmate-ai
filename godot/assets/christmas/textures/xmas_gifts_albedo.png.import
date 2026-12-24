@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg4nq31o7usfs"
 path.bptc="res://.godot/imported/xmas_gifts_albedo.png-57afb3fea492c980d40fc98c1a1b16ec.bptc.ctex"
+path.astc="res://.godot/imported/xmas_gifts_albedo.png-57afb3fea492c980d40fc98c1a1b16ec.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/christmas/textures/xmas_gifts_albedo.png"
-dest_files=["res://.godot/imported/xmas_gifts_albedo.png-57afb3fea492c980d40fc98c1a1b16ec.bptc.ctex"]
+dest_files=["res://.godot/imported/xmas_gifts_albedo.png-57afb3fea492c980d40fc98c1a1b16ec.bptc.ctex", "res://.godot/imported/xmas_gifts_albedo.png-57afb3fea492c980d40fc98c1a1b16ec.astc.ctex"]
 
 [params]
 

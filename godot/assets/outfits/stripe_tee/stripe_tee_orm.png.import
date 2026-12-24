@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxcg4qqde57wu"
 path.bptc="res://.godot/imported/stripe_tee_orm.png-ed5a760f6c17768d78e8ae2dec4a473d.bptc.ctex"
+path.astc="res://.godot/imported/stripe_tee_orm.png-ed5a760f6c17768d78e8ae2dec4a473d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/outfits/stripe_tee/stripe_tee_orm.png"
-dest_files=["res://.godot/imported/stripe_tee_orm.png-ed5a760f6c17768d78e8ae2dec4a473d.bptc.ctex"]
+dest_files=["res://.godot/imported/stripe_tee_orm.png-ed5a760f6c17768d78e8ae2dec4a473d.bptc.ctex", "res://.godot/imported/stripe_tee_orm.png-ed5a760f6c17768d78e8ae2dec4a473d.astc.ctex"]
 
 [params]
 

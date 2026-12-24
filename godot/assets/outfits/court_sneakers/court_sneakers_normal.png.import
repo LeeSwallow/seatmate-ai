@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwdlhcmotyuc1"
 path.s3tc="res://.godot/imported/court_sneakers_normal.png-e334bcfe4416632c3cdb1a40cfde2bd0.s3tc.ctex"
+path.etc2="res://.godot/imported/court_sneakers_normal.png-e334bcfe4416632c3cdb1a40cfde2bd0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/outfits/court_sneakers/court_sneakers_normal.png"
-dest_files=["res://.godot/imported/court_sneakers_normal.png-e334bcfe4416632c3cdb1a40cfde2bd0.s3tc.ctex"]
+dest_files=["res://.godot/imported/court_sneakers_normal.png-e334bcfe4416632c3cdb1a40cfde2bd0.s3tc.ctex", "res://.godot/imported/court_sneakers_normal.png-e334bcfe4416632c3cdb1a40cfde2bd0.etc2.ctex"]
 
 [params]
 

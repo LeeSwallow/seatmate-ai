@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpan8xd7lu3he"
 path.bptc="res://.godot/imported/campus_fixtures_orm.png-a82c67e0a0682f570de09687ae9b48b4.bptc.ctex"
+path.astc="res://.godot/imported/campus_fixtures_orm.png-a82c67e0a0682f570de09687ae9b48b4.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_fixtures_orm.png"
-dest_files=["res://.godot/imported/campus_fixtures_orm.png-a82c67e0a0682f570de09687ae9b48b4.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_fixtures_orm.png-a82c67e0a0682f570de09687ae9b48b4.bptc.ctex", "res://.godot/imported/campus_fixtures_orm.png-a82c67e0a0682f570de09687ae9b48b4.astc.ctex"]
 
 [params]
 

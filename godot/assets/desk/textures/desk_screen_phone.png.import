@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ho0ka8uvbrlo"
 path.bptc="res://.godot/imported/desk_screen_phone.png-2f0bd7049b74262dfbf5fe5e0dd91f63.bptc.ctex"
+path.astc="res://.godot/imported/desk_screen_phone.png-2f0bd7049b74262dfbf5fe5e0dd91f63.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_screen_phone.png"
-dest_files=["res://.godot/imported/desk_screen_phone.png-2f0bd7049b74262dfbf5fe5e0dd91f63.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_screen_phone.png-2f0bd7049b74262dfbf5fe5e0dd91f63.bptc.ctex", "res://.godot/imported/desk_screen_phone.png-2f0bd7049b74262dfbf5fe5e0dd91f63.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxlqvygednky1"
 path.bptc="res://.godot/imported/campus_outside_light.png-7ffeab80df5c60ef7b0e6489a2eff67f.bptc.ctex"
+path.astc="res://.godot/imported/campus_outside_light.png-7ffeab80df5c60ef7b0e6489a2eff67f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_outside_light.png"
-dest_files=["res://.godot/imported/campus_outside_light.png-7ffeab80df5c60ef7b0e6489a2eff67f.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_outside_light.png-7ffeab80df5c60ef7b0e6489a2eff67f.bptc.ctex", "res://.godot/imported/campus_outside_light.png-7ffeab80df5c60ef7b0e6489a2eff67f.astc.ctex"]
 
 [params]
 

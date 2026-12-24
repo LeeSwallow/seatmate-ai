@@ -43,3 +43,4 @@ textures/default_filters/anisotropic_filtering_level=3
 camera/depth_of_field/depth_of_field_bokeh_shape=2
 camera/depth_of_field/depth_of_field_bokeh_quality=1
 camera/depth_of_field/depth_of_field_use_jitter=true
+textures/vram_compression/import_etc2_astc=true

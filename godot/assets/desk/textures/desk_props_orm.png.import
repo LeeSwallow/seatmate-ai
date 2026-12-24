@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh4wl5vcesbss"
 path.bptc="res://.godot/imported/desk_props_orm.png-add691f4ec5a3bb6736c7d247a5b35c8.bptc.ctex"
+path.astc="res://.godot/imported/desk_props_orm.png-add691f4ec5a3bb6736c7d247a5b35c8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_props_orm.png"
-dest_files=["res://.godot/imported/desk_props_orm.png-add691f4ec5a3bb6736c7d247a5b35c8.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_props_orm.png-add691f4ec5a3bb6736c7d247a5b35c8.bptc.ctex", "res://.godot/imported/desk_props_orm.png-add691f4ec5a3bb6736c7d247a5b35c8.astc.ctex"]
 
 [params]
 

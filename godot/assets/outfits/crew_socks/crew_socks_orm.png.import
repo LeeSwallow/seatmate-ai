@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvduosw7x8mql"
 path.bptc="res://.godot/imported/crew_socks_orm.png-3f22dd54ec7e6d432244ffde7ff1547d.bptc.ctex"
+path.astc="res://.godot/imported/crew_socks_orm.png-3f22dd54ec7e6d432244ffde7ff1547d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/outfits/crew_socks/crew_socks_orm.png"
-dest_files=["res://.godot/imported/crew_socks_orm.png-3f22dd54ec7e6d432244ffde7ff1547d.bptc.ctex"]
+dest_files=["res://.godot/imported/crew_socks_orm.png-3f22dd54ec7e6d432244ffde7ff1547d.bptc.ctex", "res://.godot/imported/crew_socks_orm.png-3f22dd54ec7e6d432244ffde7ff1547d.astc.ctex"]
 
 [params]
 

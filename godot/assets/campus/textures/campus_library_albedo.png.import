@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://t7h5iyglvsy3"
 path.bptc="res://.godot/imported/campus_library_albedo.png-0411be558b29c732e2edcf5a0d03e667.bptc.ctex"
+path.astc="res://.godot/imported/campus_library_albedo.png-0411be558b29c732e2edcf5a0d03e667.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_library_albedo.png"
-dest_files=["res://.godot/imported/campus_library_albedo.png-0411be558b29c732e2edcf5a0d03e667.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_library_albedo.png-0411be558b29c732e2edcf5a0d03e667.bptc.ctex", "res://.godot/imported/campus_library_albedo.png-0411be558b29c732e2edcf5a0d03e667.astc.ctex"]
 
 [params]
 

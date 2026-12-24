@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgh11h524ajwp"
 path.bptc="res://.godot/imported/xmas_cutout_orm.png-6b70204e41cd7d6395166ff7e09e9ec8.bptc.ctex"
+path.astc="res://.godot/imported/xmas_cutout_orm.png-6b70204e41cd7d6395166ff7e09e9ec8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/christmas/textures/xmas_cutout_orm.png"
-dest_files=["res://.godot/imported/xmas_cutout_orm.png-6b70204e41cd7d6395166ff7e09e9ec8.bptc.ctex"]
+dest_files=["res://.godot/imported/xmas_cutout_orm.png-6b70204e41cd7d6395166ff7e09e9ec8.bptc.ctex", "res://.godot/imported/xmas_cutout_orm.png-6b70204e41cd7d6395166ff7e09e9ec8.astc.ctex"]
 
 [params]
 

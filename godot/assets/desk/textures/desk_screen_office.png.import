@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://3lye3l754ru4"
 path.bptc="res://.godot/imported/desk_screen_office.png-78dee6a0545a816fce001d233f2e0670.bptc.ctex"
+path.astc="res://.godot/imported/desk_screen_office.png-78dee6a0545a816fce001d233f2e0670.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_screen_office.png"
-dest_files=["res://.godot/imported/desk_screen_office.png-78dee6a0545a816fce001d233f2e0670.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_screen_office.png-78dee6a0545a816fce001d233f2e0670.bptc.ctex", "res://.godot/imported/desk_screen_office.png-78dee6a0545a816fce001d233f2e0670.astc.ctex"]
 
 [params]
 

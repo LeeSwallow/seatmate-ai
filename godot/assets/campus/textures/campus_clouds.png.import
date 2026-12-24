@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cded0q26ou7p5"
 path.bptc="res://.godot/imported/campus_clouds.png-694b298bf22190ea9593f61974a21979.bptc.ctex"
+path.astc="res://.godot/imported/campus_clouds.png-694b298bf22190ea9593f61974a21979.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_clouds.png"
-dest_files=["res://.godot/imported/campus_clouds.png-694b298bf22190ea9593f61974a21979.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_clouds.png-694b298bf22190ea9593f61974a21979.bptc.ctex", "res://.godot/imported/campus_clouds.png-694b298bf22190ea9593f61974a21979.astc.ctex"]
 
 [params]
 

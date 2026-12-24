@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7uno2c43md3e"
 path.bptc="res://.godot/imported/campus_leaves.png-1d001c5037ca4a82aef2e063b7fbb6e0.bptc.ctex"
+path.astc="res://.godot/imported/campus_leaves.png-1d001c5037ca4a82aef2e063b7fbb6e0.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_leaves.png"
-dest_files=["res://.godot/imported/campus_leaves.png-1d001c5037ca4a82aef2e063b7fbb6e0.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_leaves.png-1d001c5037ca4a82aef2e063b7fbb6e0.bptc.ctex", "res://.godot/imported/campus_leaves.png-1d001c5037ca4a82aef2e063b7fbb6e0.astc.ctex"]
 
 [params]
 

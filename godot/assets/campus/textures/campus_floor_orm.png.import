@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2sbr24jcpwi0"
 path.bptc="res://.godot/imported/campus_floor_orm.png-5aa0efda5357bd53a083d441b660e166.bptc.ctex"
+path.astc="res://.godot/imported/campus_floor_orm.png-5aa0efda5357bd53a083d441b660e166.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_floor_orm.png"
-dest_files=["res://.godot/imported/campus_floor_orm.png-5aa0efda5357bd53a083d441b660e166.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_floor_orm.png-5aa0efda5357bd53a083d441b660e166.bptc.ctex", "res://.godot/imported/campus_floor_orm.png-5aa0efda5357bd53a083d441b660e166.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5x85s32ugh3y"
 path.bptc="res://.godot/imported/campus_seating_albedo.png-c9ed4fc97a760b7aa5bf730cf6cab934.bptc.ctex"
+path.astc="res://.godot/imported/campus_seating_albedo.png-c9ed4fc97a760b7aa5bf730cf6cab934.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_seating_albedo.png"
-dest_files=["res://.godot/imported/campus_seating_albedo.png-c9ed4fc97a760b7aa5bf730cf6cab934.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_seating_albedo.png-c9ed4fc97a760b7aa5bf730cf6cab934.bptc.ctex", "res://.godot/imported/campus_seating_albedo.png-c9ed4fc97a760b7aa5bf730cf6cab934.astc.ctex"]
 
 [params]
 

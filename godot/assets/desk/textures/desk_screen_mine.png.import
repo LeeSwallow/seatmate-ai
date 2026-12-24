@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dch3bv2uwqt8u"
 path.bptc="res://.godot/imported/desk_screen_mine.png-17b3467297a1b6b19213d02cf7c8cd91.bptc.ctex"
+path.astc="res://.godot/imported/desk_screen_mine.png-17b3467297a1b6b19213d02cf7c8cd91.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_screen_mine.png"
-dest_files=["res://.godot/imported/desk_screen_mine.png-17b3467297a1b6b19213d02cf7c8cd91.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_screen_mine.png-17b3467297a1b6b19213d02cf7c8cd91.bptc.ctex", "res://.godot/imported/desk_screen_mine.png-17b3467297a1b6b19213d02cf7c8cd91.astc.ctex"]
 
 [params]
 

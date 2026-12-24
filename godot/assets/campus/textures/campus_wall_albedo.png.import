@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5c3tp6q5iue0"
 path.bptc="res://.godot/imported/campus_wall_albedo.png-8780005f69a28281e0d7318ef835d37c.bptc.ctex"
+path.astc="res://.godot/imported/campus_wall_albedo.png-8780005f69a28281e0d7318ef835d37c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_wall_albedo.png"
-dest_files=["res://.godot/imported/campus_wall_albedo.png-8780005f69a28281e0d7318ef835d37c.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_wall_albedo.png-8780005f69a28281e0d7318ef835d37c.bptc.ctex", "res://.godot/imported/campus_wall_albedo.png-8780005f69a28281e0d7318ef835d37c.astc.ctex"]
 
 [params]
 

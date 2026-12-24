@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxfot6cxfvx7x"
 path.bptc="res://.godot/imported/desk_office_albedo.png-f60e41ba3d2db4edc476b2d945eff761.bptc.ctex"
+path.astc="res://.godot/imported/desk_office_albedo.png-f60e41ba3d2db4edc476b2d945eff761.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_office_albedo.png"
-dest_files=["res://.godot/imported/desk_office_albedo.png-f60e41ba3d2db4edc476b2d945eff761.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_office_albedo.png-f60e41ba3d2db4edc476b2d945eff761.bptc.ctex", "res://.godot/imported/desk_office_albedo.png-f60e41ba3d2db4edc476b2d945eff761.astc.ctex"]
 
 [params]
 

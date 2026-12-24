@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dve3t1b1o3rhc"
 path.bptc="res://.godot/imported/xmas_desk_albedo.png-fd8ff56100ea2e8ccf12dc140075bae8.bptc.ctex"
+path.astc="res://.godot/imported/xmas_desk_albedo.png-fd8ff56100ea2e8ccf12dc140075bae8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/christmas/textures/xmas_desk_albedo.png"
-dest_files=["res://.godot/imported/xmas_desk_albedo.png-fd8ff56100ea2e8ccf12dc140075bae8.bptc.ctex"]
+dest_files=["res://.godot/imported/xmas_desk_albedo.png-fd8ff56100ea2e8ccf12dc140075bae8.bptc.ctex", "res://.godot/imported/xmas_desk_albedo.png-fd8ff56100ea2e8ccf12dc140075bae8.astc.ctex"]
 
 [params]
 

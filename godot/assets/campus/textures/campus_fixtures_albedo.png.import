@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv28qrr7cou4h"
 path.bptc="res://.godot/imported/campus_fixtures_albedo.png-1b3ef28855fae07b754bfa89fc1e5290.bptc.ctex"
+path.astc="res://.godot/imported/campus_fixtures_albedo.png-1b3ef28855fae07b754bfa89fc1e5290.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_fixtures_albedo.png"
-dest_files=["res://.godot/imported/campus_fixtures_albedo.png-1b3ef28855fae07b754bfa89fc1e5290.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_fixtures_albedo.png-1b3ef28855fae07b754bfa89fc1e5290.bptc.ctex", "res://.godot/imported/campus_fixtures_albedo.png-1b3ef28855fae07b754bfa89fc1e5290.astc.ctex"]
 
 [params]
 

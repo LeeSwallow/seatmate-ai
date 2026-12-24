@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ui72poo7yypd"
 path.bptc="res://.godot/imported/crew_socks_albedo.png-564db868461de0fe3e735cf8b41ab127.bptc.ctex"
+path.astc="res://.godot/imported/crew_socks_albedo.png-564db868461de0fe3e735cf8b41ab127.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/outfits/crew_socks/crew_socks_albedo.png"
-dest_files=["res://.godot/imported/crew_socks_albedo.png-564db868461de0fe3e735cf8b41ab127.bptc.ctex"]
+dest_files=["res://.godot/imported/crew_socks_albedo.png-564db868461de0fe3e735cf8b41ab127.bptc.ctex", "res://.godot/imported/crew_socks_albedo.png-564db868461de0fe3e735cf8b41ab127.astc.ctex"]
 
 [params]
 

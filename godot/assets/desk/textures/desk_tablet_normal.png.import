@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brp8pinmsq4yu"
 path.s3tc="res://.godot/imported/desk_tablet_normal.png-af35eabeedf68c56fb61821c563eeed9.s3tc.ctex"
+path.etc2="res://.godot/imported/desk_tablet_normal.png-af35eabeedf68c56fb61821c563eeed9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_tablet_normal.png"
-dest_files=["res://.godot/imported/desk_tablet_normal.png-af35eabeedf68c56fb61821c563eeed9.s3tc.ctex"]
+dest_files=["res://.godot/imported/desk_tablet_normal.png-af35eabeedf68c56fb61821c563eeed9.s3tc.ctex", "res://.godot/imported/desk_tablet_normal.png-af35eabeedf68c56fb61821c563eeed9.etc2.ctex"]
 
 [params]
 

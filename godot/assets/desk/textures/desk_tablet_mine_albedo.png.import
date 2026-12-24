@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://fnrel2wpwwm5"
 path.bptc="res://.godot/imported/desk_tablet_mine_albedo.png-d1dc0d1000b737b1d7af21954d08d735.bptc.ctex"
+path.astc="res://.godot/imported/desk_tablet_mine_albedo.png-d1dc0d1000b737b1d7af21954d08d735.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_tablet_mine_albedo.png"
-dest_files=["res://.godot/imported/desk_tablet_mine_albedo.png-d1dc0d1000b737b1d7af21954d08d735.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_tablet_mine_albedo.png-d1dc0d1000b737b1d7af21954d08d735.bptc.ctex", "res://.godot/imported/desk_tablet_mine_albedo.png-d1dc0d1000b737b1d7af21954d08d735.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://t30ch6ns6584"
 path.bptc="res://.godot/imported/straight_jeans_tint.png-7e794da908235e8f56782078e38422a6.bptc.ctex"
+path.astc="res://.godot/imported/straight_jeans_tint.png-7e794da908235e8f56782078e38422a6.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/outfits/straight_jeans/straight_jeans_tint.png"
-dest_files=["res://.godot/imported/straight_jeans_tint.png-7e794da908235e8f56782078e38422a6.bptc.ctex"]
+dest_files=["res://.godot/imported/straight_jeans_tint.png-7e794da908235e8f56782078e38422a6.bptc.ctex", "res://.godot/imported/straight_jeans_tint.png-7e794da908235e8f56782078e38422a6.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://coaiuac3iasmo"
 path.bptc="res://.godot/imported/campus_wall_orm.png-e11396b3876748c3950e8b716d9bd3c8.bptc.ctex"
+path.astc="res://.godot/imported/campus_wall_orm.png-e11396b3876748c3950e8b716d9bd3c8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_wall_orm.png"
-dest_files=["res://.godot/imported/campus_wall_orm.png-e11396b3876748c3950e8b716d9bd3c8.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_wall_orm.png-e11396b3876748c3950e8b716d9bd3c8.bptc.ctex", "res://.godot/imported/campus_wall_orm.png-e11396b3876748c3950e8b716d9bd3c8.astc.ctex"]
 
 [params]
 

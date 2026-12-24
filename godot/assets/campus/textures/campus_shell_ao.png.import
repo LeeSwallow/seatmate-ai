@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://u8n118tv8ei6"
 path.bptc="res://.godot/imported/campus_shell_ao.png-dc762dbd6e225b698d7eea5a1914a1c0.bptc.ctex"
+path.astc="res://.godot/imported/campus_shell_ao.png-dc762dbd6e225b698d7eea5a1914a1c0.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/campus/textures/campus_shell_ao.png"
-dest_files=["res://.godot/imported/campus_shell_ao.png-dc762dbd6e225b698d7eea5a1914a1c0.bptc.ctex"]
+dest_files=["res://.godot/imported/campus_shell_ao.png-dc762dbd6e225b698d7eea5a1914a1c0.bptc.ctex", "res://.godot/imported/campus_shell_ao.png-dc762dbd6e225b698d7eea5a1914a1c0.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brjvvqr5j74ex"
 path.bptc="res://.godot/imported/varsity_jacket_tint.png-21e84eb14f6f5ee5da736c07d639b02c.bptc.ctex"
+path.astc="res://.godot/imported/varsity_jacket_tint.png-21e84eb14f6f5ee5da736c07d639b02c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/outfits/varsity_jacket/varsity_jacket_tint.png"
-dest_files=["res://.godot/imported/varsity_jacket_tint.png-21e84eb14f6f5ee5da736c07d639b02c.bptc.ctex"]
+dest_files=["res://.godot/imported/varsity_jacket_tint.png-21e84eb14f6f5ee5da736c07d639b02c.bptc.ctex", "res://.godot/imported/varsity_jacket_tint.png-21e84eb14f6f5ee5da736c07d639b02c.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://g3dvum18ixpx"
 path.bptc="res://.godot/imported/desk_tablet_harin_albedo.png-23e4ece60c51a1cf858476d8ca8e8ceb.bptc.ctex"
+path.astc="res://.godot/imported/desk_tablet_harin_albedo.png-23e4ece60c51a1cf858476d8ca8e8ceb.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/desk/textures/desk_tablet_harin_albedo.png"
-dest_files=["res://.godot/imported/desk_tablet_harin_albedo.png-23e4ece60c51a1cf858476d8ca8e8ceb.bptc.ctex"]
+dest_files=["res://.godot/imported/desk_tablet_harin_albedo.png-23e4ece60c51a1cf858476d8ca8e8ceb.bptc.ctex", "res://.godot/imported/desk_tablet_harin_albedo.png-23e4ece60c51a1cf858476d8ca8e8ceb.astc.ctex"]
 
 [params]
 
