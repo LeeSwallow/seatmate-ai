@@ -1,0 +1,10 @@
+{
+  "id": "chat",
+  "version": "1.0.0",
+  "name": "하린과 글로 나누는 대화",
+  "entry": "chat_module.gd",
+  "depends": ["platform"],
+  "emits": ["dialogue.say", "chat.state", "chat.crisis", "chat.tested"],
+  "listens": ["chat.ask", "chat.context", "chat.test", "settings.changed"],
+  "data_version": 1
+}
