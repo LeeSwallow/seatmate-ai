@@ -127,8 +127,8 @@ export function createDialogue({ machines, scene, voice, focusing, home, handsFr
     const speech = aloud ? voice.say(text, emotion) : SILENT;
     if (next && isSpoken(next)) voice.prepare(next[1], next[0]);
     if (aloud) {
-      // 소리와 글자와 입이 함께 시작하게 잠깐 기다린다. 늦으면 글자부터 보여 준다
-      print('');
+      // 소리와 글자와 입이 함께 시작하게 잠깐 기다린다. 늦으면 글자부터 보여 준다. 그동안 빈 창이 떠 있지 않게 점을 찍어 둔다
+      $('line').replaceChildren(el('span', { className: 'dots' }, el('i'), el('i'), el('i')));
       await Promise.race([speech.started, wait(LATE), quiet]);
       if (id !== turn) return false;
       duck(true);

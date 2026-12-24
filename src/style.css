@@ -597,20 +597,20 @@ summary { padding: 8px 0; cursor: pointer; color: var(--muted); font-size: 0.937
 #care a { margin: 0 3px; color: var(--light); font-weight: 700; font-size: 1.375rem; }
 #care button { margin-top: 20px; }
 
+/* 집중이나 휴식 중에는 새로 시작할 수 없다 */
+body:not([data-mode='idle']) #first-ten { display: none; }
+
 /* 하린에게 뻗는 손. 커서를 대신하고, 손가락으로 누를 때도 나타난다 */
 #hand { position: fixed; z-index: 2; left: -32px; top: -34px; width: 64px; pointer-events: none; opacity: 0; transition: opacity 0.16s; }
 #hand[data-on] { opacity: 1; }
+/* 집중 중에 버튼이 숨으면 손도 함께 숨는다 */
+[data-mode='focus']:not([data-awake]) #hand { opacity: 0; }
 #hand[data-kind='finger'] { top: -10px; left: -15px; }
 #hand svg { display: block; width: 64px; height: 64px; fill: #fff9f2; stroke: rgb(var(--shade) / 0.42); stroke-width: 1.1; filter: drop-shadow(0 5px 9px rgb(var(--shade) / 0.32)); transform-origin: 50% 85%; transition: scale 0.14s, rotate 0.14s; }
 #hand[data-press] svg { scale: 0.88; }
-/* 집중 중에 버튼이 숨으면 손도 함께 숨는다 */
-[data-mode='focus']:not([data-awake]) #hand { opacity: 0; }
 #hand[data-kind='finger'] .fold { display: none; }
 #hand span { position: absolute; top: 68px; left: 50%; translate: -50% 0; padding: 3px 12px; border-radius: 13px; background: rgb(var(--shade) / 0.5); color: #fff; font-size: 0.8125rem; white-space: nowrap; }
 #hand:is([data-kind='finger'], [data-press], [data-known]) span { display: none; }
-
-/* 키보드로도 하린을 부를 수 있다. 초점이 왔을 때만 보인다 */
-.touch button { position: fixed; left: var(--middle); top: 40%; translate: -50% 0; background: var(--glass); clip-path: inset(50%); }
 /* 한 번 쓸 때마다 손 양옆에 쓱 하는 선이 번진다 */
 #hand::before, #hand::after { content: ''; position: absolute; top: 6px; width: 16px; height: 30px; border: 3px solid transparent; border-radius: 50%; opacity: 0; }
 #hand::before { left: -15px; border-left-color: #fff; }
@@ -624,6 +624,9 @@ body[data-petting] #spots { opacity: 0; pointer-events: none; }
 /* 마음이 놓이면 손에서 하트가 떠오른다 */
 .puff { position: fixed; z-index: 2; left: -12px; top: -48px; width: 24px; height: 24px; pointer-events: none; background: #ff7d8c; clip-path: path('M12 20C4 14.5 3 10.5 3.5 8.2 4.3 4.5 9.3 3.5 12 7.5c2.7-4 7.7-3 8.5.7.5 2.3-.5 6.3-8.5 11.8z'); animation: puff 0.95s ease-out forwards; }
 @keyframes puff { from { opacity: 0; transform: translate(0, 6px) scale(calc(var(--size) * 0.5)); } 18% { opacity: 0.95; transform: translate(calc(var(--drift) * 0.2), -6px) scale(var(--size)); } to { opacity: 0; transform: translate(var(--drift), -64px) scale(calc(var(--size) * 0.9)); } }
+
+/* 키보드로도 하린을 부를 수 있다. 초점이 왔을 때만 보인다 */
+.touch button { position: fixed; left: var(--middle); top: 40%; translate: -50% 0; background: var(--glass); clip-path: inset(50%); }
 .touch button:focus-visible { clip-path: none; }
 body:is([data-talk='box'], [data-bare], [data-hold]) .touch { display: none; }
 

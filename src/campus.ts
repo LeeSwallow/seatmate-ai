@@ -23,8 +23,8 @@ export const CAMPUS_SCENES: Scene[] = [
       ['smirk', '집중할 땐 조용히 할게. 대신 쉴 땐 말 걸어도 되지?', 'none', { look: 'user', shot: 'close' }],
     ],
     choices: [
-      { text: '지정석이 있었어?', emotion: 'smirk', reply: '응, 있어. 방금 들었잖아. 아래에서 시간 고르고 시작하면, 끝날 때까지 조용히 할게.' },
-      { text: '응, 편하게 말 걸어', emotion: 'surprised', reply: '오, 진짜지? 그럼 이따 쉴 때 말 걸게. 아래에서 시간 고르고 시작하면 돼.', bonus: 2 },
+      { text: '지정석이 있었어?', emotion: 'smirk', reply: '응, 있어. 방금 들었잖아. 할 일에서 시간 고르고 시작하면, 끝날 때까지 조용히 할게.' },
+      { text: '응, 편하게 말 걸어', emotion: 'surprised', reply: '오, 진짜지? 그럼 이따 쉴 때 말 걸게. 할 일에서 시간 고르고 시작하면 돼.', bonus: 2 },
     ],
   },
   {

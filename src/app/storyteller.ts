@@ -198,7 +198,7 @@ export class Storyteller {
     const { close } = this.p.records;
     return {
       id: 'task-check', trigger: 'complete', type: 'ambient',
-      beats: [['neutral', close ? `"${text}", 이건 다 끝났어?` : `"${text}", 이건 다 끝났어요?`, 'none', { look: 'tasks' }]],
+      beats: [['neutral', close ? `"${text}", 이건 다 끝났어?` : `"${text}", 이건 다 끝났어요?`]],
       choices: [
         { text: close ? '응, 다 끝냈어' : '네, 다 끝냈어요', emotion: 'happy', reply: close ? '오, 잘했다. 목록에도 체크해 둘게.' : '오, 잘됐네요. 목록에도 체크해 둘게요.', bonus: 2, act: { type: 'todo_done', id } },
         { text: close ? '아직 남았어' : '아직 남았어요', emotion: 'neutral', reply: close ? '그래, 좀 쉬고 이어서 하자.' : '네, 좀 쉬고 이어서 해요.', bonus: 0 },

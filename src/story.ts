@@ -28,8 +28,8 @@ export const SCENES: Scene[] = [
       ['smirk', '대신 쉬는 시간에는 말 걸어도 되죠?', 'none', { look: 'user', shot: 'close' }],
     ],
     choices: [
-      { text: '조용한 편 맞아요?', emotion: 'laugh', reply: '맞아요, 진짜예요. 한번 보실래요? 아래에서 시간 고르고 시작하면, 끝날 때까지 조용히 있을게요.' },
-      { text: '그럼요, 편하게 말 거세요', emotion: 'surprised', reply: '어, 진짜죠? 그럼 이따 쉴 때 말 걸게요. 아래에서 시간 고르고 시작하면 돼요.', bonus: 2 },
+      { text: '조용한 편 맞아요?', emotion: 'laugh', reply: '맞아요, 진짜예요. 한번 보실래요? 할 일에서 시간 고르고 시작하면, 끝날 때까지 조용히 있을게요.' },
+      { text: '그럼요, 편하게 말 거세요', emotion: 'surprised', reply: '어, 진짜죠? 그럼 이따 쉴 때 말 걸게요. 할 일에서 시간 고르고 시작하면 돼요.', bonus: 2 },
     ],
   },
   {
