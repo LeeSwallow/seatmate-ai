@@ -1,0 +1,10 @@
+{
+  "id": "voice",
+  "version": "1.0.0",
+  "name": "정해진 문구의 목소리",
+  "entry": "voice_module.gd",
+  "depends": [],
+  "emits": ["dialogue.say"],
+  "listens": ["voice.cue", "settings.changed"],
+  "data_version": 1
+}
