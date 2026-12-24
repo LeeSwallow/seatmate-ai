@@ -5,7 +5,13 @@ config_version=5
 [application]
 
 config/name="SeatMate"
+config/version="0.1.0"
 run/main_scene="res://app/main.tscn"
+run/max_fps=60
+run/max_fps.mobile=30
+config/icon="res://packaging/icon/icon.png"
+boot_splash/bg_color=Color(0.957, 0.945, 0.918, 1)
+boot_splash/image="res://packaging/icon/splash.png"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [audio]
@@ -18,6 +24,7 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [editor_plugins]
 
@@ -40,7 +47,7 @@ lights_and_shadows/positional_shadow/soft_shadow_filter_quality=2
 environment/screen_space_reflection/half_size=false
 environment/defaults/default_clear_color=Color(0.1, 0.1, 0.12, 1)
 textures/default_filters/anisotropic_filtering_level=3
+textures/vram_compression/import_etc2_astc=true
 camera/depth_of_field/depth_of_field_bokeh_shape=2
 camera/depth_of_field/depth_of_field_bokeh_quality=1
 camera/depth_of_field/depth_of_field_use_jitter=true
-textures/vram_compression/import_etc2_astc=true
