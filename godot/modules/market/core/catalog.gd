@@ -17,10 +17,15 @@ var problems: Array[Dictionary] = [] # 읽지 못한 항목. 화면의 '문제 �
 var collections: Dictionary = {}
 var kinds: Dictionary = {}
 var scan_ms := 0.0
+var _hidden: Array
 
 
-func _init() -> void:
-	kinds = Validator.kinds()
+## hidden: 본 앱이 아직 쓰지 못하는 갈래. 골라도 아무 일이 없는 것을 보여 주지 않는다
+func _init(hidden: Array = []) -> void:
+	_hidden = hidden
+	kinds = Validator.kinds().duplicate()
+	for kind: String in hidden:
+		kinds.erase(kind)
 	var read: Variant = JSON.parse_string(FileAccess.get_file_as_string(Validator.HOME.path_join("collections.json")))
 	collections = read if read is Dictionary else {}
 	collections.erase("_")
@@ -76,6 +81,8 @@ func _take(result: Dictionary) -> void:
 		problems.append(result)
 		return
 	var item: Dictionary = result.item
+	if item.kind in _hidden:
+		return
 	# 다른 모듈의 진짜 항목이 들어오기 전까지 자리를 지키는 항목은 조용히 물러난다
 	if entries.has(item.id) and item.get("x-standin", false):
 		return

@@ -15,7 +15,9 @@ func _init(model: Node) -> void:
 			if not m is ShaderMaterial or seen.has(m):
 				continue
 			seen[m] = true
-			_slots.append({ name = m.resource_name, material = m, main = m.get_shader_parameter("_MainTex"), shade = m.get_shader_parameter("_ShadeTexture") })
+			if not m.has_meta(&"plain"): # 이 재질은 앱 전체가 함께 쓴다. 칠하기 전의 그림을 적어 두어야 마켓의 인형이 지금 입은 옷을 원래 옷으로 알지 않는다
+				m.set_meta(&"plain", [m.get_shader_parameter("_MainTex"), m.get_shader_parameter("_ShadeTexture")])
+			_slots.append({ name = m.resource_name, material = m, main = m.get_meta(&"plain")[0], shade = m.get_meta(&"plain")[1] })
 
 
 ## textures: { 재질 이름에 든 글자: Texture2D }. 칠한 재질의 수를 돌려준다

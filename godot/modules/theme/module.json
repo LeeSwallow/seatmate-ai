@@ -6,6 +6,6 @@
   "library": "ui.gd",
   "depends": [],
   "emits": ["theme.changed"],
-  "listens": ["theme.set"],
+  "listens": ["theme.set", "market.use"],
   "data_version": 1
 }

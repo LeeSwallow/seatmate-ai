@@ -20,7 +20,9 @@ func _init(model: Node3D) -> void:
 				continue
 			if not _materials.has(m.resource_name):
 				_materials[m.resource_name] = []
-				_original[m.resource_name] = [m.get_shader_parameter("_MainTex"), m.get_shader_parameter("_ShadeTexture")]
+				if not m.has_meta(&"plain"): # 재질은 앱 전체가 함께 쓴다. 칠하기 전의 그림을 적어 둔다(modules/wardrobe, modules/market도 이것을 읽는다)
+					m.set_meta(&"plain", [m.get_shader_parameter("_MainTex"), m.get_shader_parameter("_ShadeTexture")])
+				_original[m.resource_name] = m.get_meta(&"plain")
 			if m not in _materials[m.resource_name]:
 				_materials[m.resource_name].append(m)
 	coat = Look.Coat.new(model, false) # 그림을 재질째로 갈아 끼우므로 가져온 재질을 그대로 고친다

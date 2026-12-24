@@ -2,10 +2,12 @@ extends Node
 ## 글자 크기, 밝기, 고대비 설정을 기억하고 그에 맞는 Theme을 알린다.
 ##   bus.publish(&"theme.set", {scale = 1.25})       바꾸고 저장한다
 ##   bus.subscribe(&"theme.changed", func(d): root.theme = d.theme)
+##   market.use { kind = "theme", payload }         마켓에서 고른 색을 입힌다
 
 const Tokens := preload("tokens.gd")
 const Builder := preload("theme_builder.gd")
 const Icons := preload("icons.gd")
+const Recolor := preload("recolor.gd")
 const ID := "theme"
 const VERSION := 1
 const MODES := ["auto", "light", "dark"]
@@ -15,6 +17,8 @@ const NIGHT := [19, 7]
 
 var theme: Theme
 var options: Dictionary = DEFAULTS.duplicate()
+var _base: Theme # 색을 바꾸기 전의 것
+var _colors: Dictionary = {} # 마켓에서 고른 색
 var _ctx: Dictionary = {}
 var _wait := 0.0
 
@@ -25,14 +29,17 @@ func setup(ctx: Dictionary) -> void:
 	options = clean(saved if saved is Dictionary else {})
 	if ctx.get("bus"):
 		ctx.bus.subscribe(&"theme.set", _on_set)
+		ctx.bus.subscribe(&"market.use", _on_use)
 	_apply()
 
 
 func teardown() -> void:
 	if _ctx.get("bus") and _ctx.bus.has_method("unsubscribe"):
 		_ctx.bus.unsubscribe(&"theme.set", _on_set)
+		_ctx.bus.unsubscribe(&"market.use", _on_use)
 	_ctx = {}
 	theme = null
+	_base = null
 	Builder.release()
 	Icons.release()
 
@@ -46,6 +53,8 @@ static func clean(saved: Dictionary) -> Dictionary:
 	out.scale = snappedf(clampf(scale, 1.0, 1.5), 0.05) if scale is float or scale is int else DEFAULTS.scale
 	for key: String in ["contrast", "motion"]:
 		out[key] = saved.get(key) if saved.get(key) is bool else DEFAULTS[key]
+	if not saved.get("skin") is Dictionary:
+		out.erase("skin")
 	return out
 
 
@@ -76,11 +85,28 @@ func _process(delta: float) -> void:
 		_apply()
 
 
+## 마켓에서 고른 테마는 색만 바꾼다. 밝기, 글자 크기, 대비는 쓰던 그대로다
+func _on_use(data: Dictionary) -> void:
+	if data.get("kind") == "theme":
+		var p: Dictionary = data.get("payload", {})
+		set_options({skin = {id = data.get("id", ""), colors = p.get("colors", {}), dark_colors = p.get("dark_colors", {})}})
+
+
 func _apply() -> void:
-	var made := Builder.build({dark = is_dark(), contrast = options.contrast, scale = options.scale, motion = options.motion})
-	if made == theme:
+	var base := Builder.build({dark = is_dark(), contrast = options.contrast, scale = options.scale, motion = options.motion})
+	var colors: Variant = options.get("skin", {}).get("dark_colors" if is_dark() else "colors")
+	if not colors is Dictionary or options.contrast: # 대비를 높였으면 읽기 좋은 색이 먼저다
+		colors = {}
+	if base == _base and colors == _colors:
 		return
-	theme = made
+	_base = base
+	_colors = colors
+	theme = Recolor.apply(base, colors) if colors else base
+	tell()
+
+
+## 지금 테마를 알린다. 나중에 붙은 모듈에도 알려야 하면 본 앱이 한 번 더 부른다
+func tell() -> void:
 	if _ctx.get("bus"):
 		_ctx.bus.publish(&"theme.changed", {theme = theme, dark = is_dark(), scale = options.scale, contrast = options.contrast})
 

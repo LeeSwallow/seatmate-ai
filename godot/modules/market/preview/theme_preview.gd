@@ -34,7 +34,7 @@ static func make_theme(item: Dictionary, dark: bool, scale: float) -> Theme:
 	var colors: Dictionary = item.payload.get("dark_colors" if dark else "colors", {})
 	if colors.is_empty():
 		return made
-	return load("res://modules/market/preview/recolor.gd").apply(made, colors)
+	return load("res://modules/theme/recolor.gd").apply(made, colors)
 
 
 func _paint() -> void:

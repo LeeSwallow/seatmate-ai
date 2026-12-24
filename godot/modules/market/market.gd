@@ -39,7 +39,7 @@ func setup(ctx: Dictionary) -> void:
 	config = _read_config()
 	if ctx.get("settings") is Dictionary: # 시험과 본 앱에서 config.json을 덮어쓸 수 있다
 		config.merge(ctx.settings.get("market", {}), true)
-	catalog = Catalog.new()
+	catalog = Catalog.new(config.get("hide", []))
 	shelf = Shelf.new(ctx.get("store"), catalog.kinds)
 	gate = Entitlement.new(catalog, shelf, config.get("free_mode", true) == true, now)
 	loader = Loader.new()

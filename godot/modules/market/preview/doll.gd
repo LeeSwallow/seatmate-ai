@@ -73,6 +73,8 @@ func _make_private() -> void:
 				if c is ShaderMaterial: # 본 앱이 그 시각의 노출을 원래 재질에 적어 둔다. 베낀 뒤 가운데 값으로 되돌린다
 					var t := Look.Tone.paint(c, c.resource_name)
 					Look.Tone.expose(t, Look.Tone.still(), SKIN if t.kind in ["face", "skin", "line"] else Color.WHITE)
+				if m.has_meta(&"plain"): # 하린이 다른 옷을 입고 있다. 처음 입고 온 옷으로 되돌려 두고 시작한다
+					_paint(c, m.get_meta(&"plain")[0], m.get_meta(&"plain")[1])
 				copies[m] = c
 			var own: Material = copies[m]
 			node.set_surface_override_material(i, own)
