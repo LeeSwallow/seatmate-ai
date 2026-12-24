@@ -143,7 +143,7 @@ function bindStage({ session, talk, conversation, story, view, scene }: Parts) {
     $('stage').style.cursor = handAt({ scene, talk }, ev.clientX, ev.clientY) ? 'none' : over && talk.form !== 'box' ? 'pointer' : '';
     if (over && at !== 'tasks' && at !== 'mine') scene.notice();
   };
-  bindPetting({ scene, story, talk });
+  bindPetting({ scene, story, talk, close: () => story.close });
   $('touch-head').onclick = () => story.touch('headpat');
   $('touch-shoulder').onclick = () => story.touch('poke');
   $('touch-cheek').onclick = () => story.touch('cheek');

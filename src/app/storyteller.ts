@@ -1,4 +1,6 @@
 import { dayKey, type Task } from '../../shared/data.ts';
+import { LEVELS } from '../../shared/rules.ts';
+import { stageOf } from '../../shared/stats.ts';
 import type { Bus } from '../core/bus.ts';
 import { NUDGES, TIME } from '../constants.ts';
 import { untilVisible, wait, type Dialogue } from '../dialogue.ts';
@@ -137,21 +139,33 @@ export class Storyteller {
     return id === talk.turn && session.mode !== 'focus' && !this.occupied;
   }
 
+  // 얼마나 가까운 사이인지(0~1). 손길을 받아들이는 정도가 이것으로 달라진다
+  get close() {
+    return (stageOf(this.state) - 1) / (LEVELS.length - 1);
+  }
+
   // 쓰다듬기로는 호감도가 오르지 않는다. 호감도는 함께 집중해서 쌓는다.
-  touch(kind: Touch) {
+  // more: 한마디 한 뒤에도 계속 쓰다듬고 있다. 반응했으면 true를 돌려준다
+  touch(kind: Touch, more = false): boolean {
     const { conversation, talk, session } = this.p;
     const now = Date.now();
-    if (conversation.busy || talk.choosing || now - this.lastTouch < TIME.touchGap || now < this.noTouchUntil) return;
+    if (conversation.busy || talk.choosing || now - this.lastTouch < TIME.touchGap || now < this.noTouchUntil) return false;
     this.cheeks = kind === 'cheek' && now - this.lastTouch < TIME.teasing ? this.cheeks + 1 : 1;
     this.lastTouch = now;
     // 몸에 손대는 건 장난으로 받아 주지 않는다. 분명히 거절하고 한동안 손길을 받지 않는다
     if (kind === 'refuse') {
       this.noTouchUntil = now + TIME.noTouch;
-      return void this.run('refuse');
+      void this.run('refuse');
+    } else if (session.mode === 'focus') {
+      if (more) return false; // 집중 중에는 한 번만 말린다
+      void this.run('focusTouch');
+    } else if (more) {
+      void this.run('headpatMore');
+    } else {
+      pushHistory(this.state, { role: 'event', event: kind });
+      void this.run(kind === 'cheek' && this.cheeks > 2 ? 'cheekMad' : kind);
     }
-    if (session.mode === 'focus') return void this.run('focusTouch');
-    pushHistory(this.state, { role: 'event', event: kind });
-    void this.run(kind === 'cheek' && this.cheeks > 2 ? 'cheekMad' : kind);
+    return true;
   }
 
   // 휴식 중 조용하면 하린이 먼저 말을 건다. 부담스럽지 않게 휴식마다 한 번만.

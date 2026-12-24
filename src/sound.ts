@@ -80,6 +80,29 @@ export function chime(): void {
   }
 }
 
+// 머리를 쓸어 줄 때 나는 사각거리는 소리. 편안해질수록(calm 0~1) 낮고 부드러워진다
+let rustle: AudioBuffer | null = null;
+export function pat(calm = 0): void {
+  if (audio?.state !== 'running' || !effects) return;
+  if (!rustle) {
+    rustle = audio.createBuffer(1, Math.round(audio.sampleRate * 0.2), audio.sampleRate);
+    const data = rustle.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  const source = Object.assign(audio.createBufferSource(), { buffer: rustle });
+  const filter = Object.assign(audio.createBiquadFilter(), { type: 'bandpass' as const });
+  const gain = audio.createGain();
+  const now = audio.currentTime;
+  filter.frequency.value = 2600 - calm * 1100;
+  filter.Q.value = 0.7;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.045 * effects, now + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+  source.connect(filter).connect(gain).connect(audio.destination);
+  source.start(now);
+  source.stop(now + 0.2);
+}
+
 function createNoise(ctx: AudioContext) {
   const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
   const data = buffer.getChannelData(0);

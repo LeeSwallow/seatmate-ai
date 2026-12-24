@@ -17,7 +17,8 @@ export type Hand = { space: 'desk' | 'body' | 'head'; wrist: Vec; point: Vec; pa
 export type Clip = { name: string; arms: Arm[]; from: number; loop?: boolean; head: number; mirror?: boolean; fingers?: false };
 // hand: 손 모양, lean: 몸 기울기, zoom: 카메라 접근(0~1), time: 이어지는 시간(초)
 // pulse: 두 손을 벌렸다 모으는 움직임(미터, 빠르기)
-export type Pose = Record<Arm, Hand> & { hand: HandShape; pulse?: { size: number; speed: number }; lean: number; zoom: number; time?: number; clip?: Clip };
+// curl: 등을 말고 고개를 떨구는 만큼. 몸을 숙이기만 하면(lean) 허리만 꺾여 인형처럼 보인다
+export type Pose = Record<Arm, Hand> & { hand: HandShape; pulse?: { size: number; speed: number }; lean: number; curl?: number; zoom: number; time?: number; clip?: Clip };
 
 // 손가락마다 [첫 마디, 가운데 마디, 끝마디를 굽히는 각도, 엄지 쪽으로 벌리는 각도]. 엄지는 [검지 쪽으로 모으기, 굽히기, 손 옆에 눕히기]
 // 눕히기가 0이면 서 있는 사람의 엄지(손바닥 앞으로 나온다), 1이면 손바닥과 나란히 편 엄지다. 바닥에 얹은 손은 1에 가까워야 쥔 손처럼 보이지 않는다
@@ -42,10 +43,10 @@ const restRight: Hand = { space: 'desk', wrist: [-0.098, 0.795, 0.205], point: [
 const restLeft: Hand = { space: 'desk', wrist: [0.085, 0.762, 0.205], point: [-0.9, -0.02, 0.42], palm: [-0.04, -1, 0], pole: [0.7, -1, -0.2], touch: true };
 const onKeys: Hand = { space: 'desk', wrist: [-0.085, 0.797, 0.325], point: [0.2, -0.04, 1], palm: [0.08, -1, -0.05], pole: [-0.5, -1, -0.15], touch: true };
 const onMouse: Hand = { space: 'desk', wrist: [-0.262, 0.792, 0.325], point: [-0.02, -0.06, 1], palm: [0.1, -1, 0], pole: [-0.7, -1, -0.15], touch: true };
-const onMouth: Hand = { space: 'head', wrist: [-0.062, -0.045, 0.122], point: [0.72, 0.68, -0.12], palm: [0.1, 0, -1], pole: [-0.35, -1, 0.1] };
-const onCheek: Hand = { space: 'head', wrist: [-0.05, -0.085, 0.11], point: [-0.25, 1, -0.35], palm: [0.7, 0.3, -0.8], pole: [-0.7, -1, 0.5] };
+const onMouth: Hand = { space: 'head', wrist: [-0.066, -0.062, 0.12], point: [0.9, 0.45, -0.12], palm: [0.1, 0, -1], pole: [-0.35, -1, 0.1] };
+const onCheek: Hand = { space: 'head', wrist: [-0.05, -0.085, 0.11], point: [-0.25, 1, -0.35], palm: [0.7, 0.3, -0.8], pole: [-0.25, -1, 0.9] };
 const onEyes: Hand = { space: 'head', wrist: [-0.06, -0.05, 0.125], point: [0.26, 0.96, -0.1], palm: [0.12, 0, -1], pole: [-0.4, -1, 0.15] };
-const together: Hand = { space: 'body', wrist: [-0.022, 0.86, 0.235], point: [0.1, 0.72, 0.7], palm: [1, -0.05, -0.1], pole: [-1, -0.8, 0] };
+const together: Hand = { space: 'body', wrist: [-0.04, 0.88, 0.235], point: [-0.02, 0.72, 0.7], palm: [1, -0.05, 0], pole: [-1, -0.8, 0] };
 const overHead: Hand = { space: 'body', wrist: [-0.23, 1.4, -0.06], point: [0.3, 1, 0], palm: [0.2, 0, 1], pole: [-1, 0, -0.5] };
 
 export const REST: Pose = { right: restRight, left: restLeft, hand: 'rest', lean: 0, zoom: 0 };
@@ -58,7 +59,7 @@ export const GESTURES: Record<Gesture, Pose & { label: string }> = {
   giggle: { ...REST, right: onMouth, hand: 'cover', lean: 0.1, time: 3, label: '입 가리고 웃기' },
   lean_in: { ...REST, lean: 0.24, zoom: 0.5, time: 6, label: '몸 기울이기' },
   stretch: { ...REST, hand: 'open', right: overHead, left: mirror(overHead), lean: -0.08, time: 3, label: '기지개' },
-  slump: { ...REST, lean: 0.42, time: 4.5, label: '축 늘어지기' },
+  slump: { ...REST, lean: 0.34, curl: 0.2, time: 4.5, label: '축 늘어지기' },
   hide_face: { ...REST, hand: 'cover', right: onEyes, left: mirror(onEyes), lean: 0.12, time: 3.5, label: '얼굴 가리기' },
   nod: { ...REST, time: 1.1, label: '끄덕이기' },
   shake: { ...REST, hand: 'open', time: 2.5, label: '손사래', clip: { name: 'reject', arms: ['right', 'left'], from: 0.4, head: 0, fingers: false } },

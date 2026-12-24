@@ -263,9 +263,9 @@ export function createScene(canvas: HTMLCanvasElement, machines = new MachineMan
     touchAt,
     // 화면에서 머리 가운데가 있는 자리
     headAt: () => boneAt('head', 0.1),
-    // 머리에 손을 얹었다. sway: 손이 머리 가운데에서 좌우로 벗어난 정도(-1~1)
-    pet(on: boolean, sway = 0) {
-      if (harin) harin.petted = { press: on ? 1 : 0, sway };
+    // 머리에 얹은 손. sway, dip: 손이 머리 가운데에서 옆과 아래로 벗어난 정도(-1~1), comfort: 편안해진 정도(0~1). 손을 떼면 null
+    pet(hand: { sway: number; dip: number; comfort: number } | null) {
+      if (harin) harin.petted = hand ? { press: 1, ...hand } : { ...harin.petted, press: 0 };
     },
     hold: (on: boolean): void => void (rig.orbit.held = on),
     setTheme: room.setTheme,

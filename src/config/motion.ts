@@ -31,7 +31,20 @@ export const DESK_REST = { wrist: 0.016, tip: 0.008, edge: [0.03, 0.11] as [numb
 // 손끝 대기. range: 더 굽히거나 펴는 각도, follow: 가운데 마디가 따라 굽는 비율, tip: 끝마디의 길이, skin: 손끝의 두께
 export const TOUCH = { range: [-0.6, 0.9] as [number, number], follow: 0.45, tip: 0.8, skin: 0.006, speed: 30, lift: 0.013 };
 export const APART = 0.075; // 사람 모션을 따라 할 때 두 손이 몸 한가운데에서 떨어져 있는 거리. 체형이 달라 손이 겹치는 것을 막는다
-// 쓰다듬기. nod, tilt: 손을 얹으면 숙이고 손 쪽으로 기울이는 고개, stroke: 한 번 쓰는 길이(화면 짧은 쪽의 비율),
-// strokes: 이만큼 쓸어야 쓰다듬은 것이다, reach: 손이 머리 가운데에서 이만큼 가면 고개가 끝까지 기운다(화면 높이의 비율)
-export const PET = { nod: 0.1, tilt: 0.16, blush: 0.4, stroke: 0.03, strokes: 3, reach: 0.07 };
+// 쓰다듬기. 손의 움직임과 하린이 편안해지는 정도(app/comfort.ts)를 몸에 옮기는 값
+export const PET = {
+  nod: 0.1, tilt: 0.16, // 손을 얹으면 숙이고 손 쪽으로 기울이는 고개
+  dip: 0.05, // 손이 이마 쪽으로 내려오면 더 숙이는 만큼
+  blush: 0.4,
+  stroke: 0.03, // 한 번 쓰는 길이(화면 짧은 쪽의 비율)
+  strokes: 3, // 이만큼 쓸어야 쓰다듬은 것이다. 이때 한마디 한다
+  reach: 0.07, // 손이 머리 가운데에서 이만큼 가면 고개가 끝까지 기운다(화면 높이의 비율)
+  more: 8, wait: 3500, // 한마디 한 뒤 이만큼 더 쓸고 이만큼(밀리초) 지나면 한 번 더 반응한다
+  gain: 0.2, // 한 번 쓸 때 편안해지는 만큼. 덜 가까우면 절반까지 줄어든다
+  fade: 0.35, // 손을 떼면 1초에 가라앉는 만큼
+  shy: 0.3, // 처음 만난 사이에서 편안해지는 한계. 이보다 편안해져야 눈을 감는다
+  eyes: 0.72, smile: 0.7, glow: 0.35, sink: 0.07, // 마음을 다 놓았을 때 감기는 눈, 웃음, 더 붉어지는 볼, 손에 기대는 고개
+};
+// 눈을 감고 손에 기댈 만큼 마음이 놓였는지(0~1). 어색함을 넘어선 뒤에야 오른다
+export const meltOf = (comfort: number) => Math.min(1, Math.max(0, (comfort - PET.shy) / (1 - PET.shy)));
 export const TALK = { open: 0.2, swing: 0.35 };

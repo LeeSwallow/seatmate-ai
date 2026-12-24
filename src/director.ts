@@ -13,7 +13,7 @@ export type Cue = { before?: number; after?: number; look?: Look; shot?: Shot; c
 export type Line = [emotion: Emotion, text: string, gesture?: Gesture, cue?: Cue];
 export type Choice = { text: string; emotion: Emotion; reply: string; gesture?: Gesture; bonus?: number; note?: { topic: NoteTopic; pick: 'hit' | 'miss' }; act?: Command; cue?: Cue };
 
-export const TRIGGERS = ['arrive', 'start', 'complete', 'quit', 'reveal', 'breakEnd', 'back', 'silence', 'headpat', 'poke', 'cheek', 'cheekMad', 'refuse', 'focusTouch'] as const;
+export const TRIGGERS = ['arrive', 'start', 'complete', 'quit', 'reveal', 'breakEnd', 'back', 'silence', 'headpat', 'headpatMore', 'poke', 'cheek', 'cheekMad', 'refuse', 'focusTouch'] as const;
 export type Trigger = (typeof TRIGGERS)[number];
 export type SceneType = 'note' | 'story' | 'special' | 'ambient';
 export type Repeat = 'once' | 'daily' | 'always';

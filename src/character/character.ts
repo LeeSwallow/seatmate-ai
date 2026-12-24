@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { VRM, VRMHumanBoneName } from '@pixiv/three-vrm';
 import type { Emotion, Gesture } from '../../shared/rules.ts';
 import { groundAt } from '../config/desk.ts';
-import { APART, BLINK, BREATH, DESK_REST, DRIFT, FADE, FOLLOW, PET, SPEED, TALK, TOUCH } from '../config/motion.ts';
+import { APART, BLINK, BREATH, DESK_REST, DRIFT, FADE, FOLLOW, PET, SPEED, TALK, TOUCH, meltOf } from '../config/motion.ts';
 import { ARMS, BROWSING, GESTURES, GRIPS, HANDS, HAND_REST, LIFTED, REST, TALK_CLIP, TYPING, type Arm, type Look, type Pose } from '../config/poses.ts';
 import { Machine } from '../core/machine.ts';
 import type { MachineManager } from '../core/manager.ts';
@@ -30,7 +30,7 @@ export class Character {
   readonly gestures: GesturePlayer;
   readonly typist: Typist;
   private blink: Machine<'open' | 'shut', 'BLINK'>;
-  private pose = springs('tilt', 'nod', 'lean', 'turn', 'body', 'chair', 'lift');
+  private pose = springs('tilt', 'nod', 'lean', 'turn', 'body', 'chair', 'lift', 'curl');
   private led = { right: new Spring(1), left: new Spring(1) }; // 1이면 손이 갈 곳을 따르고, 0이면 사람 모션을 따른다
   private arms: Record<Arm, Turn[]>;
   private fingers: Record<Arm, Turn[]>;
@@ -43,7 +43,9 @@ export class Character {
   private handed = -HAND_REST.gap; // 마지막으로 손짓한 때
   private face: Record<FaceKey, number> = { happy: 0, angry: 0, sad: 0, relaxed: 0, surprised: 0, blink: 0, smirk: 0, grin: 0, pout: 0, soft: 0 };
   private blush = 0;
-  petted = { press: 0, sway: 0 }; // 머리에 얹은 손. press는 0이나 1, sway는 손이 좌우로 벗어난 정도
+  // 머리에 얹은 손. press는 0이나 1, sway와 dip은 손이 머리 가운데에서 옆과 아래로 벗어난 정도(-1~1), comfort는 편안해진 정도(0~1)
+  petted = { press: 0, sway: 0, dip: 0, comfort: 0 };
+  private calm = 0; // 지금 얼굴과 고개에 드러난 편안함. 손을 떼면 천천히 가라앉는다
   private mouth = 0;
   private clock = 0;
   private side: number; // VRM 0.x는 뼈의 축 방향이 반대다
@@ -211,19 +213,22 @@ export class Character {
     if (gaze.held >= FOLLOW.head) p.turn.to(aim.turn, SPEED.turn, dt);
     if (gaze.held >= FOLLOW.body) p.body.to(aim.turn, SPEED.body, dt);
     if (gaze.held >= FOLLOW.chair) p.chair.to(working ? 0 : aim.chair, SPEED.chair, dt);
-    p.tilt.to((mood.tilt ?? 0) + this.petted.press * this.petted.sway * PET.tilt, SPEED.tilt, dt);
-    p.nod.to(aim.nod + (mood.nod ?? 0) + this.petted.press * PET.nod, SPEED.nod, dt);
+    const { press, sway, dip } = this.petted;
+    p.tilt.to((mood.tilt ?? 0) + press * sway * PET.tilt, SPEED.tilt, dt);
+    p.nod.to(aim.nod + (mood.nod ?? 0) + press * (PET.nod + dip * PET.dip) + meltOf(this.calm) * PET.sink, SPEED.nod, dt);
     p.lean.to(pose.lean + (mood.lean ?? 0), SPEED.lean, dt);
     p.lift.to(LIFTED.includes(gestures.current) ? pose.lean * 0.8 : 0, SPEED.lean, dt);
+    p.curl.to(pose.curl ?? 0, SPEED.lean, dt);
     this.vrm.scene.rotation.y = this.front + p.chair.value;
     this.place.chair.rotation.y = p.chair.value;
 
     const breath = still ? 0 : Math.sin(clock * BREATH.speed);
     const drift = still ? 0 : Math.sin(clock * 0.43) * 0.6 + Math.sin(clock * 0.71 + 2) * 0.4;
     const beat = (name: Parameters<GesturePlayer['beat']>[0]) => (still ? 0 : gestures.beat(name));
-    const [lean, turn, tilt, nod] = [p.lean.value, p.turn.value, p.tilt.value, p.nod.value];
+    const [lean, turn, tilt, curl] = [p.lean.value, p.turn.value, p.tilt.value, p.curl.value];
+    const nod = p.nod.value + curl; // 등을 말면 고개도 따라 떨어진다
     this.bone('spine', lean, p.body.value * 0.28);
-    this.bone('chest', -breath * BREATH.chest, 0, tilt * 0.2);
+    this.bone('chest', curl * 0.45 - breath * BREATH.chest, 0, tilt * 0.2);
     this.bone('rightShoulder', 0, 0, -breath * BREATH.shoulder);
     this.bone('leftShoulder', 0, 0, breath * BREATH.shoulder);
     this.bone('neck', nod * 0.4 - p.lift.value + breath * BREATH.chest + beat('nod'), turn * 0.35 + beat('shake'), tilt * 0.4);
@@ -291,8 +296,12 @@ export class Character {
     this.blink.update(dt);
     const speed = this.emotion === 'surprised' ? FADE.startle : FADE.face;
     const caught = gaze.machine.is('caught');
-    for (const key of FACE_KEYS) face[key] = approach(face[key], caught ? (key === 'soft' ? 0.8 : 0) : working ? 0 : (mood.face[key] ?? 0), speed, dt);
-    face.blink = approach(face.blink, working ? 0 : (mood.face.blink ?? 0), FADE.sleepy, dt);
+    const { press, comfort } = this.petted;
+    this.calm = press ? approach(this.calm, comfort, FADE.face, dt) : Math.max(0, this.calm - PET.fade * dt);
+    // 쓰다듬어 주면 눈을 감고 웃는다. 무언가 말하는 동안에는 그 표정이 먼저다
+    const melt = working || caught || this.emotion !== 'neutral' ? 0 : meltOf(this.calm);
+    for (const key of FACE_KEYS) face[key] = approach(face[key], caught ? (key === 'soft' ? 0.8 : 0) : working ? 0 : Math.max(mood.face[key] ?? 0, key === 'soft' ? melt * PET.smile : 0), speed, dt);
+    face.blink = approach(face.blink, working ? 0 : Math.max(mood.face.blink ?? 0, melt * PET.eyes), FADE.sleepy, dt);
     const lids = this.blink.is('shut') ? Math.sin(Math.PI * Math.min(1, this.blink.time / BLINK.shut)) ** 0.5 : 0;
     // 웃는 눈과 깜빡임이 겹치면 눈이 깨져 보인다
     this.setFace({ ...face, blink: face.happy > 0.5 ? 0 : Math.max(face.blink, lids) });
@@ -300,7 +309,7 @@ export class Character {
     const open = this.talking ? TALK.open + TALK.swing * Math.abs(Math.sin(this.clock * 13) * Math.sin(this.clock * 5.3)) : 0;
     this.mouth = approach(this.mouth, open, FADE.mouth, dt);
     this.vrm.expressionManager?.setValue('aa', this.mouth);
-    this.blush = approach(this.blush, working ? 0 : Math.max(mood.blush ?? 0, this.petted.press * PET.blush), FADE.blush, dt);
+    this.blush = approach(this.blush, working ? 0 : Math.max(mood.blush ?? 0, press * PET.blush + this.calm * PET.glow), FADE.blush, dt);
     this.setBlush(this.blush);
   }
 

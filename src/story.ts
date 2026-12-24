@@ -744,6 +744,11 @@ export const SCENES: Scene[] = [
   { id: 'headpat-2', trigger: 'headpat', type: 'ambient', when: { onlyLevel: 2 }, variants: [['pout', '저 지금 칭찬받은 거예요, 놀림받은 거예요?'], ['smirk', '대리님, 저 강아지 아니에요.']] },
   { id: 'headpat-3', trigger: 'headpat', type: 'ambient', when: { onlyLevel: 3 }, variants: [['flustered', '깜짝이야. 갑자기 그러면 놀라잖아.'], ['shy', '...뭐야, 갑자기.']] },
   { id: 'headpat-4', trigger: 'headpat', type: 'ambient', when: { onlyLevel: 4 }, variants: [['shy', '...조금만 더 해 줘. 아니야, 못 들은 걸로 해.'], ['happy', '뭐야, 나 잘했다고 해 주는 거야?']] },
+  // 한마디 한 뒤에도 계속 쓰다듬으면: 덜 가까우면 말리고, 가까우면 받아 준다
+  { id: 'headpat-more-1', trigger: 'headpatMore', type: 'ambient', when: { onlyLevel: 1 }, variants: [['flustered', '저, 대리님... 언제까지 하실 거예요?'], ['huffy', '이제 그만요! 머리 다 헝클어졌잖아요.']] },
+  { id: 'headpat-more-2', trigger: 'headpatMore', type: 'ambient', when: { onlyLevel: 2 }, variants: [['shy', '...생각보다 나쁘진 않네요. 딱 오늘만이에요.'], ['flustered', '아직도요? 누가 보면 어쩌려고요.']] },
+  { id: 'headpat-more-3', trigger: 'headpatMore', type: 'ambient', when: { onlyLevel: 3 }, variants: [['shy', '...계속할 거야? 나 이러다 졸겠다.'], ['smirk', '뭐야, 은근히 잘하네. 어디서 배웠어?']] },
+  { id: 'headpat-more-4', trigger: 'headpatMore', type: 'ambient', when: { onlyLevel: 4 }, variants: [['sleepy', '이러다 나 잠들면 네가 책임져.'], ['touched', '...있잖아, 이거 좋다. 오늘 좀 힘들었거든.']] },
   { id: 'poke-1', trigger: 'poke', type: 'ambient', when: { onlyLevel: 1 }, variants: [['neutral', '네, 부르셨어요?'], ['smirk', '네? 그냥 찔러 본 거죠, 지금?']] },
   { id: 'poke-2', trigger: 'poke', type: 'ambient', when: { onlyLevel: 2 }, variants: [['smirk', '왜요, 심심해요?'], ['laugh', '아, 하지 마요. 저 간지럼 많이 타요.']] },
   { id: 'poke-3', trigger: 'poke', type: 'ambient', when: { onlyLevel: 3 }, variants: [['smirk', '왜, 심심해?'], ['laugh', '하지 마, 나 간지럼 많이 탄단 말이야.']] },
