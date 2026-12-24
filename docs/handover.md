@@ -5,7 +5,9 @@
 ## 지금 켤 수 있는 것
 
 ```sh
-pwsh godot/run.ps1 -Screen 0           # Godot 본 앱
+node scripts/godot.ts run              # Godot 본 앱(macOS, Linux, Windows)
+node scripts/godot.ts export           # 설치 파일(Mac, Windows, Android). godot/README.md의 '설치 파일'
+pwsh godot/run.ps1 -Screen 0           # Godot 본 앱(Windows)
 pwsh godot/run.ps1 market -Screen 0    # 모듈 시연: market, wardrobe, notes, tasks, minigames, theme
 pwsh godot/run.ps1 -Check -Screen 0    # 켜서 몇 초 뒤 스스로 끄고 스크립트 오류를 센다
 npm run dev                            # 웹 버전
@@ -26,7 +28,7 @@ npm run dev                            # 웹 버전
 
 ## 꼭 알아야 할 것
 
-- **본 앱에는 아직 모듈이 붙어 있지 않다.** `godot/app/`은 세미나실, 하린, 태블릿의 할 일과 타이머까지다. 마켓, 노트, 할 일, 미니게임, 옷장, 달력, 기억은 시연 화면에서만 열린다. 붙이는 일은 `r4-host-wiring`이고, 이것이 끝나야 다른 많은 일이 풀린다. **가장 먼저 할 일이다.**
+- **본 앱에는 모듈이 넷만 붙어 있다.** `theme`, `settings`, `voice`, `chat`이고, 붙이는 곳은 `godot/app/scripts/main.gd`의 `MODULES`와 `core/ctx.gd`다. `ctx.gd`는 `feat/maid-cafe`에도 같은 이름으로 있으니 합칠 때 하나로 맞춘다. 마켓, 노트, 할 일, 미니게임, 옷장, 달력, 기억은 시연 화면에서만 열린다. 붙이는 일은 `r4-host-wiring`이고, 이것이 끝나야 다른 많은 일이 풀린다. **가장 먼저 할 일이다.**
 - **아직 팔 수 있는 수준이 아니다.** 요청 54줄 가운데 완료는 6줄이다. 상태는 `requirements.md`를 따른다.
 - 로컬 `main`은 `origin/main`보다 앞서 있고 올리지 않았다. 올리기 전에 사용자에게 묻는다. `gh`는 다시 로그인해야 하므로, 그때까지는 이슈와 PR 대신 [CONTRIBUTING의 'GitHub에 올리기 전'](../CONTRIBUTING.md#github에-올리기-전)을 따른다.
 

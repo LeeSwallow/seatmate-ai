@@ -187,7 +187,7 @@ Vulkan, MSAA 4배, 세로 동기화 끔, `seat` 구도, 배경 흐림 품질 '�
 awk -F' *[|] *' '/^[|] [0-9]+ [|]/ { n[$(NF-1)]++; all++ } END { for (s in n) print s, n[s]; print "모두", all }' godot/docs/port-map.md
 ```
 
-2026-12-23: 모두 62줄. 있음 4, 부분 27, 없음 26, 뺌(확인 대기) 4, 뺌(사용자 확인) 0, 뺌(기능 아님) 1
+2026-12-23: 모두 62줄. 있음 4, 부분 29, 없음 26, 뺌(확인 대기) 2, 뺌(사용자 확인) 0, 뺌(기능 아님) 1
 
 '맡은 일'은 할 일 아이디이고, 제목은 [맡은 일 목록](#맡은-일-목록)에 있다. **정함 필요**는 그 부분을 맡은 할 일이 아직 없다는 뜻이고, [표 아래](#맡은-일이-아직-없는-것)에 모아 두었다.
 
@@ -249,9 +249,9 @@ awk -F' *[|] *' '/^[|] [0-9]+ [|]/ { n[$(NF-1)]++; all++ } END { for (s in n) pr
 | 47 | 빠른 시간(`?fast`), 시각 정하기(`hour`) | `main.ts` | 찍기 도구(`tests/run.gd`)의 `hour=`만 | r4-dev-tools | 부분 |
 | 48 | 개발용 패널(`?debug`) | `debug.ts` | `tests/run.gd`, `modules/diagnostics/ui/dev_overlay.gd`. 앱에서 열 수 없다 | r4-dev-tools | 부분 |
 | 49 | 서버 동기화, '동기화 대기 중' 표시 | `sync.ts`, `server/*` | 서버가 없어진다 | r4-parity-doc | 뺌(확인 대기) |
-| 50 | 유료 AI의 하루 한도와 비용, 대사 평가 | `server/handler.ts`, `metrics.ts`, `scripts/eval.ts` | 로컬 LLM으로 바뀐다 | r4-parity-doc | 뺌(확인 대기) |
+| 50 | 유료 AI의 하루 한도와 비용, 대사 평가 | `server/handler.ts`, `metrics.ts`, `scripts/eval.ts` | 2026-12-23에 사용자가 API도 되게 하라고 했다. 자기 API 키로 대답하는 것은 `modules/chat`에 있다. 하루 한도와 비용 표시, 유료 대사 평가는 없다 | r4-parity-doc | 부분 |
 | 51 | 가려진 탭에서도 시계가 가게 하는 워커 | `ticker.ts` | 앱은 브라우저 탭이 아니라서 필요 없다. 창을 가려도 시계가 가는지는 17에서 확인한다 | r4-focus-session | 뺌(기능 아님) |
-| 52 | 주소만 열면 되는 것, 휴대폰과 좁은 화면 | `style.css`(900px 이하), `config/camera.ts` PORTRAIT | 윈도우에 설치한다 | r4-parity-doc | 뺌(확인 대기) |
+| 52 | 주소만 열면 되는 것, 휴대폰과 좁은 화면 | `style.css`(900px 이하), `config/camera.ts` PORTRAIT | 2026-12-23에 사용자가 Android 앱을 만들라고 했다. 가로 화면의 APK가 있다(`export_presets.cfg`). 세로 화면과 주소만 여는 것은 없다 | r4-parity-doc | 부분 |
 | 53 | 화면 안 알림(세 개까지, 끝내기와 지우기는 8초 안에 되돌리기) | `dom.ts` | `modules/tasks`에만 되돌리기(`undo_entry`)와 알림이 있다 | r4-toasts-undo | 부분 |
 | 54 | 집중이 끝난 뒤 "다 끝났어?"라고 묻고 할 일에 체크, 한 줄 일지 칸 | `app/storyteller.ts` `askAbout`, `app/hud.ts` `jot` | 묻는 장면만 있다(`modules/events/data/*/45_flow.json`). 한 줄 일지 칸은 없다 | r4-dialogue-ui(묻기), 정함 필요(일지 칸) | 부분 |
 | 55 | 집중 중에 떠오른 일을 그 자리에서 적어 두기 | `index.html` `park`, `app/controls.ts` | `modules/tasks`의 빠른 추가(`quick_add.gd`)가 있다. 집중 화면이 없다 | 정함 필요 | 부분 |
