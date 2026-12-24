@@ -3,17 +3,31 @@ extends SubViewport
 ## 화면 면(tablet_screen)은 모서리가 둥근 판이고 UV가 0~1이라, 광선이 닿은 곳을 그대로 화면 좌표로 바꾼다.
 
 const Look := preload("look.gd")
+const Icons := preload("res://modules/theme/icons.gd")
 
 const PIXELS := Vector2i(1280, 871) # 화면 면의 비율 0.244 × 0.166
 const FACE := Vector2(0.244, 0.166)
+const DAYS := ["일", "월", "화", "수", "목", "금", "토"]
+const APPS := [["tasks", "list", "할 일"], ["notes", "pen", "노트"], ["market", "bag", "마켓"], ["minigames", "game", "게임"]]
 
-signal submitted(text: String)
+signal submitted(text: String) # 할 일을 적었다
+signal ticked(id: String, on: bool) # 할 일에 표시하거나 지웠다
+signal focus_pressed # 집중을 시작하거나 멈추는 단추
+signal length_picked(minutes: int)
+signal wrote(text: String) # 일지를 고쳤다
+signal app_wanted(name: String)
 
 var surface: MeshInstance3D
 var memo := TextEdit.new()
 var entry := LineEdit.new()
 var start := Button.new()
 var tasks := VBoxContainer.new()
+var lengths := HBoxContainer.new()
+var _date: Label
+var _clock: Label
+var _timer: Label
+var _focus_title: Label
+var _empty: Label
 var clicks := 0 # 시험에서 센다
 var last_at := Vector2.ZERO
 var _inside := false
@@ -39,17 +53,27 @@ func attach(face: MeshInstance3D, live: bool) -> void:
 
 ## 입력기 창(한자 고르기)을 글자 옆에 띄운다. 엔진은 3D 표면에 놓인 입력 칸의 자리를 모른다(고도 이슈 103555)
 func _place_ime() -> void:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_IME): # Android는 자판이 스스로 자리를 잡는다
+		return
 	var box := gui_get_focus_owner()
 	var camera := get_parent().get_viewport().get_camera_3d() if get_parent() else null
 	if camera == null or not (box is LineEdit or box is TextEdit):
 		return
 	var area := box.get_global_rect()
-	var caret := area.position + Vector2(box.get_caret_draw_pos()) if box is TextEdit else area.position + Vector2(20, area.size.y)
 	var to_window := get_parent().get_window().get_final_transform()
 	var low: Vector2 = to_window * camera.unproject_position(world_of(area.position))
 	var high: Vector2 = to_window * camera.unproject_position(world_of(area.end))
-	DisplayServer.window_set_ime_position(to_window * camera.unproject_position(world_of(caret)))
+	DisplayServer.window_set_ime_position(to_window * camera.unproject_position(world_of(_caret(box))))
 	DisplayServer.window_set_ime_rect(Rect2i(low, high - low).abs())
+
+func _caret(box: Control) -> Vector2:
+	var area := box.get_global_rect()
+	return area.position + (Vector2((box as TextEdit).get_caret_draw_pos()) if box is TextEdit else Vector2(20, area.size.y))
+
+## 지금 적고 있는 줄의 자리(3D). 적고 있지 않으면 null
+func typing_at() -> Variant:
+	var box := gui_get_focus_owner()
+	return world_of(_caret(box)) if box is LineEdit or box is TextEdit else null
 
 ## 기울어진 면의 가운데와 축을 꼭짓점과 UV에서 읽는다. 태블릿 각도를 블렌더에서 바꿔도 여기는 그대로다
 func _find_plane(face: MeshInstance3D) -> void:
@@ -140,10 +164,11 @@ func _build() -> void:
 	bar.add_theme_constant_override("separation", 14)
 	rows.add_child(bar)
 	bar.add_child(_text("오늘", 30, 700))
-	var date := _text("12월 22일 화요일", 20, 400, Look.MUTED)
-	date.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.add_child(date)
-	bar.add_child(_text("오후 4:04", 20, 500))
+	_date = _text("", 20, 400, Look.MUTED)
+	_date.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(_date)
+	_clock = _text("", 20, 500)
+	bar.add_child(_clock)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 16)
@@ -151,17 +176,21 @@ func _build() -> void:
 
 	var left := _card(columns, 1.1)
 	left.add_child(_text("할 일", 24, 700))
-	left.add_child(tasks)
+	_empty = _text("아직 적은 일이 없어요.\n오늘 할 일을 하나 적어 보세요.", 20, 400, Look.MUTED)
+	left.add_child(_empty)
+	var roll := ScrollContainer.new()
+	roll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	roll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(roll)
+	roll.add_child(tasks)
 	tasks.add_theme_constant_override("separation", 6)
-	tasks.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for one in ["논문 서론 쓰기", "세미나 발표 자료 만들기", "중앙도서관 책 반납"]:
-		add_task(one)
+	tasks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	entry.placeholder_text = "할 일 추가"
 	entry.custom_minimum_size.y = 58
+	entry.keep_editing_on_text_submit = true # 이어서 적는다. 끄면 Android에서 자판을 닫으라는 말이 두 번 가서 어두운 막이 남는다
 	entry.text_submitted.connect(func(text: String):
 		if text.strip_edges():
-			add_task(text.strip_edges())
-			submitted.emit(text)
+			submitted.emit(text.strip_edges())
 		entry.clear())
 	left.add_child(entry)
 
@@ -170,8 +199,16 @@ func _build() -> void:
 	right.add_theme_constant_override("separation", 16)
 	columns.add_child(right)
 	var focus := _card(right, 1.0, false)
-	focus.add_child(_text("집중", 24, 700))
-	focus.add_child(_text("25:00", 74, 300))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	focus.add_child(head)
+	_focus_title = _text("집중", 24, 700)
+	_focus_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(_focus_title)
+	head.add_child(lengths)
+	lengths.add_theme_constant_override("separation", 6)
+	_timer = _text("25:00", 74, 300)
+	focus.add_child(_timer)
 	start.text = "집중 시작"
 	start.custom_minimum_size.y = 62
 	start.add_theme_font_override("font", Look.weight(700))
@@ -181,7 +218,7 @@ func _build() -> void:
 		start.add_theme_color_override(state, Color.WHITE)
 	start.pressed.connect(func():
 		clicks += 1
-		start.text = "멈춤" if start.text == "집중 시작" else "집중 시작")
+		focus_pressed.emit())
 	focus.add_child(start)
 	var diary := _card(right, 1.0)
 	diary.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -190,15 +227,87 @@ func _build() -> void:
 	memo.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	memo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	diary.add_child(memo)
+	memo.text_changed.connect(func() -> void: wrote.emit(memo.text))
 
-func add_task(text: String) -> void:
+	var shelf := HBoxContainer.new()
+	shelf.add_theme_constant_override("separation", 12)
+	rows.add_child(shelf)
+	for app: Array in APPS:
+		var b := Button.new()
+		b.text = app[2]
+		b.icon = Icons.get_icon(StringName(app[1]), 28)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_constant_override("h_separation", 12)
+		b.add_theme_font_override("font", Look.weight(600))
+		for state in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+			b.add_theme_color_override(state, Look.FILL)
+		b.custom_minimum_size.y = 66
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void: app_wanted.emit(app[0]))
+		shelf.add_child(b)
+
+## 화면에 닿은 자리인지. 옆에서 보면 얇으니 grow만큼 넉넉하게 본다
+func covers(camera: Camera3D, mouse: Vector2, grow := 12.0) -> bool:
+	var area := Rect2()
+	for i in 4:
+		var at := world_of(Vector2(i % 2, i / 2) * Vector2(size))
+		if camera.is_position_behind(at):
+			return false
+		var seen := camera.unproject_position(at)
+		area = Rect2(seen, Vector2.ZERO) if i == 0 else area.expand(seen)
+	return area.grow(grow).has_point(mouse)
+
+## list: [{ id, text, done }]
+func show_tasks(list: Array) -> void:
+	for old in tasks.get_children():
+		tasks.remove_child(old)
+		old.queue_free()
+	for one: Dictionary in list:
+		_add_task(one)
+	_empty.visible = list.is_empty()
+
+func show_time(unix: float) -> void:
+	var now := Time.get_datetime_dict_from_unix_time(int(unix) + Time.get_time_zone_from_system().bias * 60)
+	_date.text = "%d월 %d일 %s요일" % [now.month, now.day, DAYS[now.weekday]]
+	_clock.text = "%s %d:%02d" % ["오전" if now.hour < 12 else "오후", (now.hour + 11) % 12 + 1, now.minute]
+
+## session: session.gd와 같은 값을 가진 것
+func show_session(session: Node) -> void:
+	_timer.text = session.clock()
+	_focus_title.text = "쉬는 시간" if session.mode == "rest" else "집중"
+	start.text = { idle = "집중 시작", focus = "멈춤", rest = "바로 집중" }[session.mode]
+	lengths.visible = session.mode == "idle"
+	if lengths.get_child_count() == 0:
+		for minutes: int in session.LENGTHS:
+			var b := Button.new()
+			b.text = "%d분" % minutes
+			b.set_meta(&"minutes", minutes)
+			b.toggle_mode = true
+			b.add_theme_font_size_override("font_size", 18)
+			b.add_theme_stylebox_override("pressed", Look.box(Color(Look.FILL, 0.16), 12, 9))
+			for state in ["normal", "hover"]:
+				b.add_theme_stylebox_override(state, Look.box(Look.FIELD if state == "normal" else Color(Look.FILL, 0.1), 12, 9))
+			b.pressed.connect(func() -> void: length_picked.emit(minutes))
+			lengths.add_child(b)
+	for b: Button in lengths.get_children():
+		b.set_pressed_no_signal(b.get_meta(&"minutes") == session.length)
+
+func _add_task(one: Dictionary) -> void:
 	var box := CheckBox.new()
-	box.text = text
+	box.text = one.text
+	box.button_pressed = one.done
+	box.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if one.done:
+		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+			box.add_theme_color_override(state, Look.MUTED)
 	box.add_theme_constant_override("h_separation", 14)
 	box.custom_minimum_size.y = 52
 	for state in ["unchecked", "checked"]:
 		box.add_theme_icon_override(state, _tick(state == "checked"))
-	box.toggled.connect(func(_on): clicks += 1)
+	box.toggled.connect(func(on: bool) -> void:
+		clicks += 1
+		ticked.emit(one.id, on))
 	tasks.add_child(box)
 
 func _tick(on: bool) -> Texture2D:

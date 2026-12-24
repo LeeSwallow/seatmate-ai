@@ -8,6 +8,7 @@ const Spring := preload("../core/spring.gd")
 var shot := "seat"
 var near_by := 0.0 # 몸짓에 따라 다가가는 정도
 var focus := 1.5 # 초점까지의 거리
+var lift := 0.0 # 휴대폰 자판이 가린 만큼 그림을 올린다. 화면 높이를 1로 센다
 var shots: Dictionary = Data.of("camera").shots.duplicate(true)
 var machine: Machine
 var _config: Dictionary = Data.of("camera").camera
@@ -54,3 +55,17 @@ func _process(dt: float) -> void:
 	fov = lerpf(fov, s.fov, k)
 	look_at(_aimed)
 	focus = position.distance_to(_aimed)
+	v_offset = lerpf(v_offset, -lift * _tall(), 1 - exp(-dt * 10.0))
+
+## 초점 거리에서 화면에 들어오는 높이(m)
+func _tall() -> float:
+	return 2.0 * focus * tan(deg_to_rad(fov) / 2)
+
+## 지금 얼마나 올라가 있는지
+func lifted() -> float:
+	return -v_offset / _tall()
+
+## 적고 있는 줄이 자판 위 남은 곳의 가운데에 오려면 얼마나 올려야 하는지
+##   at: 올리지 않았을 때 그 줄의 높이(위 0, 아래 1), keyboard: 자판이 차지한 높이(0~1)
+static func lift_for(at: float, keyboard: float) -> float:
+	return clampf(at - (1.0 - keyboard) * 0.55, 0.0, 0.8) if keyboard > 0.0 else 0.0

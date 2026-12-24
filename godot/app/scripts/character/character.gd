@@ -13,6 +13,7 @@ const HumanRig := preload("human_rig.gd")
 const Minds := preload("minds.gd")
 const MotionLibrary := preload("motion_library.gd")
 const Mouth := preload("mouth.gd")
+const Stroke := preload("stroke.gd")
 
 const SEAT_HEIGHT := 0.605
 const SIDES: Array[String] = ["Right", "Left"]
@@ -23,7 +24,10 @@ const FACE_KEYS: Array[String] = ["happy", "angry", "sad", "relaxed", "surprised
 var emotion := "neutral"
 var still := false # 움직임을 줄인 화면
 var pet_press := 0.0
-var pet_sway := 0.0
+var pet_sway := 0.0 # 손이 머리 가운데에서 옆으로 벗어난 만큼(-1~1)
+var pet_dip := 0.0 # 아래로 벗어난 만큼
+var pet_comfort := 0.0 # 손을 얹은 동안 편안해진 정도(stroke.gd의 Comfort)
+var model: Node3D
 var chair: Node3D # 하린이 몸을 돌릴 때 같이 돈다
 var camera: Camera3D
 var fake_talk := false # 소리 없이 입만 움직인다. 음성을 끈 때
@@ -53,6 +57,7 @@ var _rigs := {}
 var _hands := {}
 var _core: Array[Spring.Turn] = []
 var _face := {}
+var _calm := 0.0
 var _blush := 0.0
 var _blush_material: StandardMaterial3D
 var _clock := 0.0
@@ -60,7 +65,8 @@ var _handed := -1e9
 var _eye := Vector3.ZERO
 var _spring_bones: Node
 
-func setup(model: Node3D, looks: Dictionary) -> void:
+func setup(body: Node3D, looks: Dictionary) -> void:
+	model = body
 	add_child(model)
 	skeleton = model.find_child("GeneralSkeleton")
 	_spring_bones = model.find_child("secondary")
@@ -165,7 +171,7 @@ func _move_body(dt: float, pose: Dictionary, working: bool) -> void:
 	if gaze.held >= _m.FOLLOW.body: _s.body.to(aim.turn, speed.body, dt)
 	if gaze.held >= _m.FOLLOW.chair: _s.chair.to(0.0 if working else aim.chair, speed.chair, dt)
 	_s.tilt.to(mood.get("tilt", 0.0) + pet_press * pet_sway * _m.PET.tilt, speed.tilt, dt)
-	_s.nod.to(aim.nod + mood.get("nod", 0.0) + pet_press * _m.PET.nod, speed.nod, dt)
+	_s.nod.to(aim.nod + mood.get("nod", 0.0) + pet_press * (_m.PET.nod + pet_dip * _m.PET.dip) + Stroke.melt(_calm) * _m.PET.sink, speed.nod, dt)
 	_s.lean.to(pose.lean + mood.get("lean", 0.0), speed.lean, dt)
 	_s.lift.to(pose.lean * 0.8 if gestures.current in _pose.lifted else 0.0, speed.lean, dt)
 	rotation.y = _s.chair.value
@@ -285,10 +291,14 @@ func _move_face(dt: float, working: bool) -> void:
 	_blink.update(dt)
 	var speed: float = _m.FADE.startle if emotion == "surprised" else _m.FADE.face
 	var caught := gaze.machine.state == "caught"
+	_calm = lerpf(_calm, pet_comfort, 1 - exp(-dt * _m.FADE.face)) if pet_press > 0.0 else maxf(0.0, _calm - _m.PET.fade * dt)
+	var melt := 0.0 if working or caught or emotion != "neutral" else Stroke.melt(_calm) # 손길에 마음을 놓으면 눈을 감고 웃는다
 	for key in FACE_KEYS:
 		var want: float = (0.8 if key == "soft" else 0.0) if caught else 0.0 if working else mood.face.get(key, 0.0)
+		if key == "soft":
+			want = maxf(want, melt * _m.PET.smile)
 		_face[key] = lerpf(_face[key], want, 1 - exp(-dt * speed))
-	_face.blink = lerpf(_face.blink, 0.0 if working else mood.face.get("blink", 0.0), 1 - exp(-dt * _m.FADE.sleepy))
+	_face.blink = lerpf(_face.blink, 0.0 if working else maxf(mood.face.get("blink", 0.0), melt * _m.PET.eyes), 1 - exp(-dt * _m.FADE.sleepy))
 	var lids := sin(PI * minf(1, _blink.time / _m.BLINK.shut)) ** 0.5 if _blink.state == "shut" else 0.0
 	mouth.update(dt)
 	var shown := _face.duplicate()
@@ -298,7 +308,7 @@ func _move_face(dt: float, working: bool) -> void:
 	if fake_talk and talking():
 		shown.aa = maxf(shown.aa, _m.TALK.open + _m.TALK.swing * absf(sin(_clock * 13) * sin(_clock * 5.3)))
 	face.show_face(shown)
-	_blush = lerpf(_blush, 0.0 if working else maxf(mood.get("blush", 0.0), pet_press * _m.PET.blush), 1 - exp(-dt * _m.FADE.blush))
+	_blush = lerpf(_blush, 0.0 if working else maxf(mood.get("blush", 0.0), pet_press * _m.PET.blush + _calm * _m.PET.glow), 1 - exp(-dt * _m.FADE.blush))
 	_blush_material.albedo_color.a = _blush * 0.72
 
 ## VRM 0.x의 눈: 90도를 볼 때 안쪽 8도, 바깥쪽 12도, 위아래 10도만 돈다 (character.vrm의 firstPerson 값)

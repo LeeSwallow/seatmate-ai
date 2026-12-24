@@ -616,7 +616,7 @@ func set_thumb(id: String, png: PackedByteArray) -> void:
 
 func thumb(id: String) -> Image:
 	var got: Variant = store.read("notes-thumb-" + id)
-	if not got is Dictionary:
+	if not got is Dictionary or not got.has("png"): # 없는 것을 null로 주는 저장도, 빈 사전으로 주는 저장도 있다
 		return null
 	var image := Image.new()
 	return image if image.load_png_from_buffer(Marshalls.base64_to_raw(got.png)) == OK else null

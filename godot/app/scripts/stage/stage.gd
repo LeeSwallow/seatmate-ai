@@ -85,6 +85,7 @@ func _build_room() -> void:
 	floor_mat.uv1_scale = Vector3(1.2, 1.2, 0.9)
 	floor_mat.roughness = 0.6
 	_box(Vector3(11, 0.06, 6), Vector3(-0.4, -0.031, 0.6), floor_mat, BELOW)
+	_box(Vector3(11, 0.06, 2), Vector3(-0.4, -0.031, 4.6), floor_mat, BELOW) # 가로로 긴 화면에서는 뒤쪽 바닥의 끝까지 보인다
 	var w := WINDOW
 	_box(Vector3(11, w.bottom, 0.12), Vector3(-0.4, w.bottom / 2, w.z), wall, BELOW)
 	_box(Vector3(11, 0.9, 0.12), Vector3(-0.4, w.top + 0.45, w.z), wall)

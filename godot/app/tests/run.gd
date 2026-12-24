@@ -2,6 +2,7 @@ extends Node
 ## 시험을 돌리고 끝낸다: godot --path godot res://app/tests/run.tscn -- shots out=폴더 ...
 const MAIN := preload("res://app/main.tscn")
 const Data := preload("../scripts/core/data.gd")
+const Ctx := preload("../scripts/core/ctx.gd")
 const Character := preload("../scripts/character/character.gd")
 const TabletScreen := preload("../scripts/ui/tablet_screen.gd")
 var args := {}
@@ -23,6 +24,7 @@ func _ready() -> void:
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	seed(5)
 	main = MAIN.instantiate()
+	main.ctx = Ctx.make("user://run-%d" % Time.get_ticks_usec()) # 쓰는 사람의 할 일과 옷을 건드리지 않는다
 	add_child(main)
 	view = get_viewport()
 	await frames(5)
@@ -138,6 +140,10 @@ func check(what: String, ok: bool) -> void:
 
 func ui() -> void:
 	var t: TabletScreen = main.mine
+	var book: RefCounted = main.modules.tasks.book
+	for one in ["논문 서론 쓰기", "세미나 발표 자료 만들기", "중앙도서관 책 반납"]:
+		book.add(one, { state = "next" })
+	await frames(2)
 	for shot in ["tablet", "monitor"]:
 		main.rig.set_shot(shot, true)
 		await wait(0.4)
@@ -148,11 +154,11 @@ func ui() -> void:
 		check("%s 구도: 화면 좌표를 되돌린 오차 %.3f화소" % [shot, worst], worst < 0.5)
 		var before := t.clicks
 		await click(t, center(t.start))
-		check("%s 구도: 집중 단추를 눌렀다 → %s" % [shot, t.start.text], t.clicks == before + 1)
-		var box := t.tasks.get_child(0) as CheckBox
-		var was := box.button_pressed
-		await click(t, center(box))
-		check("%s 구도: 할 일에 표시했다" % shot, box.button_pressed != was)
+		check("%s 구도: 집중 단추를 눌렀다 → %s" % [shot, main.session.mode], t.clicks == before + 1)
+		var done: int = book.tasks.filter(func(one: Dictionary) -> bool: return one.done != null).size()
+		await click(t, center(t.tasks.get_child(0)))
+		await frames(2)
+		check("%s 구도: 할 일에 표시했다" % shot, book.tasks.filter(func(one: Dictionary) -> bool: return one.done != null).size() == done + 1)
 	await click(t, center(t.entry))
 	check("입력 칸에 초점이 갔다", t.entry.has_focus())
 	await type("졸업 논문 목차 정리하기 뷁쀍")
@@ -162,6 +168,7 @@ func ui() -> void:
 	await press(KEY_BACKSPACE)
 	check("지우기: " + t.entry.text, t.entry.text == "졸업 논문 목차 정리하기")
 	await press(KEY_ENTER)
+	await frames(2)
 	check("엔터로 할 일이 늘었다", t.tasks.get_child_count() == 4 and t.entry.text == "")
 	await click(t, center(t.memo))
 	await type("오늘은 세미나실에서 하린이랑 참고 문헌을 정리했다. 다음 주까지 서론을 고쳐야 한다.")
