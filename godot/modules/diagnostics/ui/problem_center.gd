@@ -4,6 +4,7 @@ extends Control
 
 signal closed
 
+const Platform := preload("../../platform/platform.gd")
 const Look := preload("look.gd")
 const Mark := preload("mark.gd")
 const Wording := preload("../core/wording.gd")
@@ -435,7 +436,7 @@ func _show_report(with_notes: bool) -> void:
 		var path: String = diag.save_report(view.text)
 		told.text = "%s에 저장했어요." % path.get_file() if path else "저장하지 못했어요. 글을 골라 복사해 주세요."
 		if path:
-			OS.shell_show_in_file_manager(ProjectSettings.globalize_path(path))))
+			Platform.here().reveal(path)))
 	row.add_child(Look.button("내가 적은 메모 %s" % ("빼기" if with_notes else "넣기"), &"Quiet", _show_report.bind(not with_notes)))
 	row.add_child(told)
 	_extra.add_child(row)

@@ -4,7 +4,7 @@
   "name": "마켓",
   "entry": "market.gd",
   "view": "ui/market_view.gd",
-  "depends": ["theme"],
+  "depends": ["theme", "platform"],
   "emits": ["market.ask_providers", "market.unlocked", "market.use", "market.closed", "market.preview", "minigame.start", "notes.open"],
   "listens": ["market.provide", "market.current", "market.open", "focus.finished"],
   "data_version": 1

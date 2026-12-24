@@ -4,6 +4,7 @@ extends Control
 
 signal _sorted # 미뤄 둔 자리 잡기가 한 겹 끝났다
 
+const Platform := preload("../../platform/platform.gd")
 const UI := preload("../../theme/ui.gd")
 const Day := preload("../core/day.gd")
 const Book := preload("../core/book.gd")
@@ -59,7 +60,7 @@ func _init() -> void:
 func _ready() -> void:
 	if theme == null and _own_theme() == null:
 		theme = UI.Builder.build()
-	touch = DisplayServer.is_touchscreen_available() and not OS.has_feature("pc")
+	touch = DisplayServer.is_touchscreen_available() and Platform.here().touch_first()
 	view = book.settings.view if TABS.any(func(t: Array) -> bool: return t[0] == book.settings.view) else "today"
 	_back.theme_type_variation = &"Screen"
 	_back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -102,7 +103,7 @@ func _frame() -> void:
 	_tabs.chosen.connect(func(i: int) -> void:
 		if TABS[i][0] != view: # 화면이 먼저 바뀌어 탭이 따라온 것이면 다시 그리지 않는다
 			show_view(TABS[i][0]))
-	_undo = UI.icon_button(&"undo", "실행 취소 (Ctrl+Z)", undo)
+	_undo = UI.icon_button(&"undo", Platform.here().key_text("실행 취소 (Ctrl+Z)"), undo)
 	_undo.set_meta(&"key", "undo")
 	var help := UI.icon_button(&"keyboard", "글쇠 안내 (?)", open_help)
 	help.set_meta(&"key", "help")
@@ -239,7 +240,8 @@ func refresh() -> void:
 	_title.text = _heading()
 	_show_focus()
 	_undo.disabled = not book.can_undo()
-	_undo.tooltip_text = "실행 취소: %s (Ctrl+Z)" % book.last_change().title if book.can_undo() else "실행 취소 (Ctrl+Z)"
+	var undo_key: String = Platform.here().key_text("(Ctrl+Z)")
+	_undo.tooltip_text = "실행 취소: %s %s" % [book.last_change().title, undo_key] if book.can_undo() else "실행 취소 " + undo_key
 	if _tabs.index != _tab_index():
 		_tabs.select(_tab_index())
 	if key != "":
@@ -796,7 +798,7 @@ func open_help() -> void:
 		["Ctrl + 위  아래", "순서 바꾸기"], ["Ctrl + 왼쪽  오른쪽", "보드에서 옆 칸으로"], ["Delete", "삭제"],
 		["Ctrl + Z", "실행 취소"], ["Ctrl + Shift + Z", "다시 하기"], ["Esc", "닫기, 적는 칸에서 카드로"],
 	]:
-		var key := UI.badge(pair[0], &"slate", &"Small")
+		var key := UI.badge(Platform.here().key_text(pair[0]), &"slate", &"Small")
 		var holder := UI.row(0, [key])
 		holder.custom_minimum_size = Vector2(180, 34)
 		rows.add_child(UI.row(12, [holder, UI.label(pair[1], &"Body", true)]))
@@ -815,12 +817,13 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if not (ev is InputEventKey and ev.pressed) or not is_visible_in_tree():
 		return
 	var used := true
-	if ev.ctrl_pressed and ev.keycode == KEY_Z:
+	var command: bool = Platform.here().command_held(ev)
+	if command and ev.keycode == KEY_Z:
 		if ev.shift_pressed:
 			redo()
 		else:
 			undo()
-	elif ev.ctrl_pressed and ev.keycode == KEY_Y:
+	elif command and ev.keycode == KEY_Y:
 		redo()
 	elif ev.ctrl_pressed or ev.alt_pressed or ev.meta_pressed or is_instance_valid(_sheet):
 		used = false

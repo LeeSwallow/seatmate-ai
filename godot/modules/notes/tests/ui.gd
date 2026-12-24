@@ -3,6 +3,7 @@ extends "window_script.gd"
 ##   pwsh -File tests/dev.ps1 test   (run.gd 다음에 이것도 돈다)
 ##   pwsh -File tests/dev.ps1 run -s res://modules/notes/tests/ui.gd   (창을 띄우고 이것만)
 
+const Platform := preload("../../platform/platform.gd")
 const Stroke := preload("../core/stroke.gd")
 const PageView := preload("../view/page_view.gd")
 const TextLayout := preload("../core/text_layout.gd")
@@ -87,7 +88,7 @@ func key(code: Key, ctrl := false, shift := false, unicode := 0) -> void:
 	for down: bool in [true, false]:
 		var e := InputEventKey.new()
 		e.keycode = code
-		e.ctrl_pressed = ctrl
+		Platform.here().hold_command(e, ctrl)
 		e.shift_pressed = shift
 		e.pressed = down
 		e.unicode = unicode
@@ -383,7 +384,7 @@ func test_typing_ends() -> void:
 func test_view() -> void:
 	var before: float = view.zoom
 	var p := at(Vector2(900, 700))
-	wheel(p, MOUSE_BUTTON_WHEEL_UP, {&"ctrl_pressed": true})
+	wheel(p, MOUSE_BUTTON_WHEEL_UP, {(&"meta_pressed" if OS.get_name() == "macOS" else &"ctrl_pressed"): true})
 	check(view.zoom > before, "Ctrl+휠은 확대")
 	near(at(Vector2(900, 700)).distance_to(p), 0.0, 1.5, "가리킨 자리는 그대로")
 	var y: float = view.origin.y

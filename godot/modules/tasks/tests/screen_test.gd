@@ -1,6 +1,7 @@
 extends RefCounted
 ## 화면을 진짜 입력으로 눌러 본다. 글쇠와 마우스 사건을 창에 그대로 밀어 넣는다.
 
+const Platform := preload("../../platform/platform.gd")
 const Module := preload("../tasks_module.gd")
 const Theming := preload("../../theme/theme_module.gd")
 const Fake := preload("fake_ctx.gd")
@@ -54,7 +55,7 @@ func key(code: Key, ctrl := false, shift := false, unicode := 0) -> void:
 		var ev := InputEventKey.new()
 		ev.keycode = code
 		ev.physical_keycode = code
-		ev.ctrl_pressed = ctrl
+		Platform.here().hold_command(ev, ctrl)
 		ev.shift_pressed = shift
 		ev.unicode = unicode if down else 0
 		ev.pressed = down

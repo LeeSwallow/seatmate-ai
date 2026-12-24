@@ -3,6 +3,7 @@ extends SceneTree
 ## godot_console --headless --path modules/market/dev -s res://modules/market/tests/run_ui.gd
 ## 실패하면 1로 끝난다.
 
+const Platform := preload("../../platform/platform.gd")
 const Fake := preload("fake_ctx.gd")
 const Demo := preload("../demo.gd")
 const Doll := preload("../preview/doll.gd")
@@ -95,7 +96,7 @@ func _key(code: Key, ctrl := false, shift := false) -> void:
 		ev.keycode = code
 		ev.physical_keycode = code
 		ev.pressed = down
-		ev.ctrl_pressed = ctrl
+		Platform.here().hold_command(ev, ctrl)
 		ev.shift_pressed = shift
 		root.push_input(ev)
 	await process_frame

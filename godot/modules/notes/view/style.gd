@@ -46,7 +46,7 @@ func theme() -> Theme:
 	var t := Theme.new()
 	if _font == null:
 		var font := SystemFont.new()
-		font.font_names = ["Pretendard", "Pretendard Variable", "Malgun Gothic", "Noto Sans KR", "sans-serif"]
+		font.font_names = ["Pretendard", "Pretendard Variable", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "sans-serif"]
 		font.font_weight = 500
 		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
 		_font = font

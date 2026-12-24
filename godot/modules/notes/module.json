@@ -6,7 +6,7 @@
   "screen": "view/notebook_view.gd",
   "world_screen": "view/world_tablet.gd",
   "demo": "demo.tscn",
-  "depends": [],
+  "depends": ["platform"],
   "emits": ["note.saved", "note.deleted", "notes.linked", "notes.link_opened", "notes.writing", "notes.full_wanted", "notes.close_wanted", "task.request"],
   "listens": ["notes.open", "calendar.day_opened", "task.created", "task.changed", "task.completed", "task.listed", "theme.changed"],
   "data_version": 1

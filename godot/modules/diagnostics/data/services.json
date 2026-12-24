@@ -5,7 +5,7 @@
 			"url": "", "health": "/health", "command": "", "args": [], "instead": "scripted",
 			"start_limit": 180, "probe_every": 10, "fails_allowed": 3, "backoff": [2, 8, 30],
 			"signs": [
-				{ "reason": "memory", "has": ["out of memory", "ErrorOutOfDeviceMemory", "failed to allocate", "unable to allocate"] },
+				{ "reason": "memory", "has": ["out of memory", "ErrorOutOfDeviceMemory", "failed to allocate", "unable to allocate", "Insufficient Memory"] },
 				{ "reason": "port", "has": ["couldn't bind", "address already in use", "bind: Only one usage"] },
 				{ "reason": "no_model", "kind": "tensors", "has": ["wrong number of tensors"] },
 				{ "reason": "no_model", "kind": "architecture", "has": ["unknown model architecture"] },

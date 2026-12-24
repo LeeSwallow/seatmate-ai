@@ -7,6 +7,7 @@ signal recovered(data: Dictionary)
 signal fallback(on: bool)
 signal restart_wanted(data: Dictionary)
 
+const Platform := preload("../../platform/platform.gd")
 const Watch := preload("service_watch.gd")
 ## 대화를 파일이나 화면에 남기는 옵션. 이런 옵션으로는 켜지 않는다.
 const LEAKY: PackedStringArray = ["-v", "--verbose", "--log-verbose", "--log-prompts-dir", "--log-file", "--log-jsonl"]
@@ -120,7 +121,7 @@ func _start() -> void:
 
 func _launch() -> void:
 	var command := str(config.get("command", ""))
-	if command == "":
+	if command == "" or not Platform.here().can(Platform.SERVERS):
 		restart_wanted.emit({ service = watch.id, attempt = watch.attempts.size(), low_memory = watch.low_memory })
 		return
 	var args := PackedStringArray(config.get("args_low" if watch.low_memory and config.has("args_low") else "args", []))
@@ -170,13 +171,11 @@ static func end_orphans(children: Array) -> int:
 		if not child is Dictionary:
 			continue
 		var left := int(child.get("pid", 0))
-		if left <= 0 or not OS.is_process_running(left) or OS.get_name() != "Windows":
-			continue
-		var out: Array = []
-		OS.execute("tasklist", ["/FI", "PID eq %d" % left, "/FO", "CSV", "/NH"], out)
 		var program := str(child.get("exe", ""))
-		if program != "" and str(out[0]).to_lower().begins_with("\"%s\"" % program.to_lower()):
-			OS.execute("taskkill", ["/PID", str(left), "/T", "/F"])
+		if left <= 0 or program == "" or not OS.is_process_running(left):
+			continue
+		if Platform.here().program_of(left).to_lower() == program.to_lower():
+			Platform.here().end_tree(left, true)
 			ended += 1
 	return ended
 
@@ -187,13 +186,6 @@ func stop(quitting: bool) -> void:
 	if pid <= 0:
 		return
 	# uv처럼 다른 프로그램을 거쳐 켜면 자식이 따로 있다. 자식까지 함께 끝내야 그래픽 메모리가 빈다
-	if OS.get_name() == "Windows":
-		var args := ["/PID", str(pid), "/T", "/F"]
-		if quitting:
-			OS.execute("taskkill", args)
-		else:
-			OS.create_process("taskkill", args)
-	else:
-		OS.kill(pid)
+	Platform.here().end_tree(pid, quitting)
 	pid = 0
 	_pipes.clear()

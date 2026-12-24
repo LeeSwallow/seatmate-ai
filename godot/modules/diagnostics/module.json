@@ -2,7 +2,7 @@
   "id": "diagnostics",
   "version": "1.0.0",
   "entry": "diagnostics.gd",
-  "depends": [],
+  "depends": ["platform"],
   "data_version": 1,
   "listens": [
     "diagnostics.log",

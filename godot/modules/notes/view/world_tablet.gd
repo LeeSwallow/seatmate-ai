@@ -141,6 +141,8 @@ func _process(delta: float) -> void:
 
 ## 한글은 글자칸 안에서 조합되지만 한자 목록은 따로 뜬다. 그 자리를 실제로 보이는 커서 옆으로 옮긴다.
 func _place_ime() -> void:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_IME):
+		return
 	var field := viewport.gui_get_focus_owner()
 	if field == null or not is_instance_valid(_camera) or not (field is TextEdit or field is LineEdit):
 		return

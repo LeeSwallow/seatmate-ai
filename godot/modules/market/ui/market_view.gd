@@ -4,6 +4,7 @@ extends Control
 
 signal closed
 
+const Platform := preload("../../platform/platform.gd")
 const UI := preload("../../theme/ui.gd")
 const Builder := preload("../../theme/theme_builder.gd")
 const Icons := preload("icons.gd")
@@ -575,7 +576,9 @@ func _broken_card(p: Dictionary) -> Control:
 	var box: VBoxContainer = UI.column(8, [head])
 	for words in _say_trouble(p):
 		box.add_child(UI.label(words, &"Body", true))
-	var open: Button = UI.button("폴더 열기", &"Quiet", func() -> void: OS.shell_open(ProjectSettings.globalize_path(p.folder)))
+	var open: Button = UI.button("폴더 열기", &"Quiet", func() -> void:
+		if not Platform.here().reveal(p.folder):
+			toasts.say("이 기기에서는 폴더를 열 수 없습니다"))
 	Icons.dress(open, "folder", 18)
 	open.accessibility_name = "%s 폴더 열기" % (title if title != "" else p.folder.get_file())
 	var copy: Button = UI.button("고칠 내용 복사", &"Quiet", func() -> void:
@@ -718,6 +721,6 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		step_back()
-	elif ev is InputEventKey and ev.pressed and detail == null and ((ev.keycode == KEY_F and ev.ctrl_pressed) or ev.keycode == KEY_SLASH):
+	elif ev is InputEventKey and ev.pressed and detail == null and ((ev.keycode == KEY_F and Platform.here().command_held(ev)) or ev.keycode == KEY_SLASH):
 		get_viewport().set_input_as_handled()
 		_find.grab_focus()

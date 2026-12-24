@@ -2,6 +2,7 @@ extends PanelContainer
 ## 할 일 한 장. 어느 화면에서나 같은 카드를 쓰고 모양만 셋이다: big(오늘의 세 가지), row(목록), board(보드).
 ## 글쇠: Space 완료, Enter 자세히, F 집중, T 오늘, B 시간표, I 중요, Delete 삭제, Ctrl+화살표 옮기기
 
+const Platform := preload("../../platform/platform.gd")
 const UI := preload("../../theme/ui.gd")
 const Day := preload("../core/day.gd")
 const Book := preload("../core/book.gd")
@@ -168,9 +169,10 @@ func _gui_input(ev: InputEvent) -> void:
 	if not (ev is InputEventKey and ev.pressed):
 		return
 	var used := true
-	if ev.ctrl_pressed and ev.keycode in [KEY_UP, KEY_DOWN]:
+	var command: bool = Platform.here().command_held(ev)
+	if command and ev.keycode in [KEY_UP, KEY_DOWN]:
 		_shift(-1 if ev.keycode == KEY_UP else 1)
-	elif ev.ctrl_pressed and ev.keycode in [KEY_LEFT, KEY_RIGHT] and side.is_valid():
+	elif command and ev.keycode in [KEY_LEFT, KEY_RIGHT] and side.is_valid():
 		side.call(task.id, -1 if ev.keycode == KEY_LEFT else 1)
 	elif ev.ctrl_pressed or ev.alt_pressed or ev.meta_pressed:
 		used = false

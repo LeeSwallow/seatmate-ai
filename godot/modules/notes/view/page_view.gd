@@ -7,6 +7,7 @@ extends Control
 ## - 손가락은 device가 -1인 마우스로도 온다. 이것은 버리고 터치 소식만 쓴다.
 ## - 펜을 쓸 때 get_mouse_position()은 예전 자리를 준다. 소식에 든 자리만 쓴다.
 
+const Platform := preload("../../platform/platform.gd")
 const Stroke := preload("../core/stroke.gd")
 const InkMath := preload("../core/ink_math.gd")
 const Shapes := preload("../core/shapes.gd")
@@ -388,7 +389,7 @@ func _button(e: InputEventMouseButton) -> void:
 				return
 			var way := 1.0 if e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_LEFT] else -1.0
 			way *= e.factor if e.factor > 0.0 else 1.0
-			if e.ctrl_pressed:
+			if Platform.here().command_held(e):
 				zoom_at(e.position, pow(1.12, way))
 			elif e.shift_pressed or e.button_index in [MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
 				pan(Vector2(way * 70, 0))
@@ -978,7 +979,7 @@ func _key(e: InputEventKey) -> bool:
 		return true
 	if not e.pressed:
 		return false
-	if e.is_command_or_control_pressed():
+	if Platform.here().command_held(e):
 		match e.keycode:
 			KEY_Z:
 				if e.shift_pressed:

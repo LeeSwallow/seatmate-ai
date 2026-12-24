@@ -44,7 +44,7 @@ func machine(sample: Dictionary) -> void:
 	var disk := { &"ok": &"ok", &"low": &"warn", &"full": &"fail" }.get(judged.disk, &"warn") as StringName
 	add("disk", disk, "저장 공간", "%.1fGB 남음" % (free / 1024.0) if free >= 0 else "알 수 없어요")
 	if judged.gpu == &"unknown":
-		add("gpu", &"warn", "그래픽 메모리", "NVIDIA 그래픽 카드가 아니거나 드라이버가 없어서 재지 못했어요")
+		add("gpu", &"warn", "그래픽 메모리", "이 컴퓨터에서는 얼마나 남았는지 알 수 없어요. 앱은 그대로 쓸 수 있어요")
 	else:
 		add("gpu", &"ok" if judged.gpu == &"ok" else &"warn", "그래픽 메모리", "%.1fGB 남음" % (sample.gpu_free_mb / 1024.0))
 

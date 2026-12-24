@@ -5,6 +5,7 @@ extends RefCounted
 
 const WordList: JSON = preload("../data/safe_words.json")
 const Codes: JSON = preload("../data/codes.json")
+const Platform := preload("../../platform/platform.gd")
 const MASK := "…"
 const LONGEST := 300
 
@@ -145,11 +146,9 @@ static func text_of(value: Variant) -> String:
 ## 마지막 문. 계정 이름, 집 폴더, 컴퓨터 이름이 남아 있으면 지운다.
 static func gate(text: String) -> String:
 	if _names.is_empty():
-		for key: String in ["USERPROFILE", "HOME", "HOMEPATH", "APPDATA", "LOCALAPPDATA", "OneDrive"]:
+		for key: String in Platform.here().private_variables():
 			_add_name(OS.get_environment(key))
 		_add_name(OS.get_data_dir())
-		for key: String in ["USERNAME", "USER", "LOGNAME", "COMPUTERNAME", "HOSTNAME"]:
-			_add_name(OS.get_environment(key))
 		_names.append("") # 아무것도 못 찾아도 다시 찾지 않는다
 	var out := text
 	for name in _names:

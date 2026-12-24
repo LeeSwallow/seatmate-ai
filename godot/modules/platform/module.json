@@ -1,0 +1,11 @@
+{
+  "id": "platform",
+  "version": "1.0.0",
+  "name": "OS마다 다른 일",
+  "entry": "platform_module.gd",
+  "library": "platform.gd",
+  "depends": [],
+  "emits": [],
+  "listens": [],
+  "data_version": 1
+}

@@ -1,6 +1,8 @@
 extends RefCounted
 ## 그래픽 메모리와 저장 공간을 잰다. 재는 일은 다른 스레드에서 하고, 판단은 judge() 한 곳에서 한다.
 
+const Platform := preload("../../platform/platform.gd")
+
 const LIMITS := {
 	gpu_low_mb = 900, # 이보다 적게 남으면 캐시를 비워 달라고 한다
 	gpu_full_mb = 350,
@@ -37,22 +39,13 @@ func finish() -> void:
 
 
 static func measure_now(folder: String) -> Dictionary:
-	var out := { ram_free_mb = int(OS.get_memory_info().get("available", -1)) / 1048576 }
+	var out := { ram_free_mb = Platform.here().ram_free_mb() }
 	var dir := DirAccess.open(folder)
 	if dir:
 		out.disk_free_mb = dir.get_space_left() / 1048576
-	# 다른 프로그램(LLM, 음성)이 쓰는 것까지 보려면 드라이버에 물어야 한다. NVIDIA가 아니면 건너뛴다
-	var lines: Array = []
-	if OS.get_name() in ["Windows", "Linux"] and OS.execute("nvidia-smi", ["--query-gpu=memory.used,memory.total,utilization.gpu", "--format=csv,noheader,nounits"], lines) == 0:
-		out.merge(read_gpu(str(lines[0])))
+	# 다른 프로그램(LLM, 음성)이 쓰는 것까지 본다. 재는 법은 OS마다 다르고, 잴 수 없으면 비어 있다
+	out.merge(Platform.here().gpu())
 	return out
-
-
-static func read_gpu(text: String) -> Dictionary:
-	var parts := text.get_slice("\n", 0).split_floats(",")
-	if parts.size() < 3 or parts[1] <= 0:
-		return {}
-	return { gpu_used_mb = int(parts[0]), gpu_total_mb = int(parts[1]), gpu_free_mb = int(parts[1] - parts[0]), gpu_busy = int(parts[2]) }
 
 
 ## 잰 값으로 무엇이 모자란지 정한다. { gpu: "ok|low|full|unknown", disk: ... }

@@ -4,7 +4,7 @@
   "name": "할 일",
   "entry": "tasks_module.gd",
   "screen": "ui/tasks_screen.gd",
-  "depends": ["theme"],
+  "depends": ["theme", "platform"],
   "emits": ["task.created", "task.changed", "task.completed", "task.listed", "task.refused", "task.focus_requested", "task.block_started"],
   "listens": ["task.request", "focus.started", "focus.finished", "focus.stopped", "theme.changed"],
   "data_version": 1

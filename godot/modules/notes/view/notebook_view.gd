@@ -2,6 +2,7 @@ extends Control
 ## 노트 화면. 왼쪽에 노트와 페이지, 위에 도구, 가운데에 종이가 있다.
 ## 화면 전체에도, 3D 태블릿의 작은 화면(SubViewport)에도 같은 것을 쓴다. 옮길 때는 부모만 바꾸면 된다.
 
+const Platform := preload("../../platform/platform.gd")
 const Style := preload("style.gd")
 const Icons := preload("icons.gd")
 const PageView := preload("page_view.gd")
@@ -252,8 +253,8 @@ func _build_tools() -> Control:
 	_tools.add_child(_icon_button("side", "페이지 목록", func() -> void:
 		_side_forced = -1 if _side.visible else 1
 		_fold()))
-	_undo = _icon_button("undo", "실행 취소 (Ctrl+Z)", func() -> void: page_view.undo())
-	_redo = _icon_button("redo", "다시 실행 (Ctrl+Shift+Z)", func() -> void: page_view.redo())
+	_undo = _icon_button("undo", Platform.here().key_text("실행 취소 (Ctrl+Z)"), func() -> void: page_view.undo())
+	_redo = _icon_button("redo", Platform.here().key_text("다시 실행 (Ctrl+Shift+Z)"), func() -> void: page_view.redo())
 	_tools.add_child(_undo)
 	_tools.add_child(_redo)
 	_tools.add_child(_bar())
@@ -331,7 +332,7 @@ func _build_where() -> Control:
 	row.add_child(_bar())
 	_zoom = Button.new()
 	_zoom.custom_minimum_size = Vector2(64, Style.TARGET)
-	_zoom.tooltip_text = "너비에 맞추기 (Ctrl+0)"
+	_zoom.tooltip_text = Platform.here().key_text("너비에 맞추기 (Ctrl+0)")
 	_zoom.pressed.connect(func() -> void: page_view.fit())
 	row.add_child(_zoom)
 	return panel
@@ -837,9 +838,9 @@ func _refresh_pick_bar() -> void:
 		now = page_view.selected[0].color
 	_add_colors(row, Stroke.Tool.MARKER if only_marker else 0, func(c: Color) -> void: page_view.recolor_selection(c), now)
 	row.add_child(_bar())
-	row.add_child(_icon_button("double", "복제 (Ctrl+D)", func() -> void: page_view.paste(page_view.copy_selection())))
-	row.add_child(_icon_button("copy", "복사 (Ctrl+C)", copy))
-	row.add_child(_icon_button("cut", "잘라내기 (Ctrl+X)", func() -> void:
+	row.add_child(_icon_button("double", Platform.here().key_text("복제 (Ctrl+D)"), func() -> void: page_view.paste(page_view.copy_selection())))
+	row.add_child(_icon_button("copy", Platform.here().key_text("복사 (Ctrl+C)"), copy))
+	row.add_child(_icon_button("cut", Platform.here().key_text("잘라내기 (Ctrl+X)"), func() -> void:
 		copy()
 		page_view.delete_selection()))
 	row.add_child(_icon_button("trash", "삭제 (Delete)", func() -> void: page_view.delete_selection()))
@@ -1112,7 +1113,7 @@ func _shortcut_input(event: InputEvent) -> void:
 	if focus is LineEdit or focus is TextEdit:
 		return
 	var used := true
-	if event.is_command_or_control_pressed():
+	if Platform.here().command_held(event):
 		match event.keycode:
 			KEY_C: copy()
 			KEY_X:

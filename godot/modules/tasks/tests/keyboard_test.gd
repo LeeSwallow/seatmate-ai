@@ -2,6 +2,7 @@ extends RefCounted
 ## 글쇠만으로 처음부터 써 본다. 마우스는 끌어 놓기를 볼 때만 쓴다.
 ## 빈 화면의 안내, 빠른 추가에서 Esc로 나오기, 알림이 버튼을 가리지 않는지, 시간표가 새 칸을 따라가는지를 본다.
 
+const Platform := preload("../../platform/platform.gd")
 const Module := preload("../tasks_module.gd")
 const Theming := preload("../../theme/theme_module.gd")
 const Fake := preload("fake_ctx.gd")
@@ -49,7 +50,7 @@ func key(code: Key, ctrl := false, shift := false) -> void:
 		var ev := InputEventKey.new()
 		ev.keycode = code
 		ev.physical_keycode = code
-		ev.ctrl_pressed = ctrl
+		Platform.here().hold_command(ev, ctrl)
 		ev.shift_pressed = shift
 		ev.pressed = down
 		view.push_input(ev, true)

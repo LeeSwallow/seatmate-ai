@@ -244,7 +244,7 @@ class Block extends Control:
 				KEY_SPACE: app.toggle(id)
 				KEY_DELETE, KEY_BACKSPACE: app.run(app.book.drop_block(id, item.block.id), "시간표에서 뺌: %s" % item.task.text)
 				_: used = false
-			if used and not (ev.ctrl_pressed or ev.alt_pressed):
+			if used and not (ev.ctrl_pressed or ev.meta_pressed or ev.alt_pressed):
 				accept_event()
 
 	func _get_drag_data(at: Vector2) -> Variant:

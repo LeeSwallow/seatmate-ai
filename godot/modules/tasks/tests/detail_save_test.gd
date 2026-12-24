@@ -3,6 +3,7 @@ extends RefCounted
 ## 모듈을 내릴 때, 화면만 닫을 때, 움직임을 끄고 Esc로 판을 닫을 때, 다른 일로 판을 다시 그릴 때.
 ## 다시 그린 뒤에도 적던 글자 자리와 보던 자리에서 이어 적고, 고친 뒤 처음 누른 버튼이 바로 듣는지도 본다.
 
+const Platform := preload("../../platform/platform.gd")
 const Module := preload("../tasks_module.gd")
 const Theming := preload("../../theme/theme_module.gd")
 const Fake := preload("fake_ctx.gd")
@@ -51,7 +52,7 @@ func key(code: Key, ctrl := false) -> void:
 		var ev := InputEventKey.new()
 		ev.keycode = code
 		ev.physical_keycode = code
-		ev.ctrl_pressed = ctrl
+		Platform.here().hold_command(ev, ctrl)
 		ev.pressed = down
 		view.push_input(ev, true)
 	await wait()

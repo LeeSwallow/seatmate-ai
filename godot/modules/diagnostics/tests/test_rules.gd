@@ -4,6 +4,7 @@ extends RefCounted
 const Kit := preload("kit.gd")
 const Watch := preload("../core/service_watch.gd")
 const MachineCheck := preload("../core/machine_check.gd")
+const Nvidia := preload("../../platform/core/gpu/nvidia.gd")
 const FrameWatch := preload("../core/frame_watch.gd")
 const LogBook := preload("../core/log_book.gd")
 
@@ -91,8 +92,8 @@ func test_restart_rules() -> void:
 
 
 func test_graphics_memory_and_disk() -> void:
-	kit.ok("드라이버의 답을 읽는다", MachineCheck.read_gpu("9500, 16303, 41\r\n") == { gpu_used_mb = 9500, gpu_total_mb = 16303, gpu_free_mb = 6803, gpu_busy = 41 })
-	kit.ok("이상한 답은 모르는 것", MachineCheck.read_gpu("[N/A], [N/A], 3").is_empty() and MachineCheck.judge({}).gpu == &"unknown")
+	kit.ok("드라이버의 답을 읽는다", Nvidia.read("9500, 16303, 41\r\n") == { gpu_used_mb = 9500, gpu_total_mb = 16303, gpu_free_mb = 6803, gpu_busy = 41 })
+	kit.ok("이상한 답은 모르는 것", Nvidia.read("[N/A], [N/A], 3").is_empty() and MachineCheck.judge({}).gpu == &"unknown")
 	var real := MachineCheck.measure_now("user://")
 	kit.ok("이 컴퓨터의 저장 공간을 잰다", int(real.get("disk_free_mb", 0)) > 0, real)
 	var diag := kit.start()
